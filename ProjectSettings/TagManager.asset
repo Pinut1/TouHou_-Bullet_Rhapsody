@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Enemy
+  - Wall
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - TileSet
+  - Enemy_Bullet
+  - Player_Bullet
+  - Player
+  - Enemy
+  - PlayerHitbox
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Player
+    uniqueID: 1371613321
+    locked: 0
+  - name: Enemy
+    uniqueID: 923858439
+    locked: 0
+  - name: Item
+    uniqueID: 2792257273
+    locked: 0
+  - name: Hitbox
+    uniqueID: 987966343
+    locked: 0
+  m_RenderingLayers:
+  - Default

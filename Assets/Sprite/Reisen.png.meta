@@ -1,0 +1,1917 @@
+fileFormatVersion: 2
+guid: 6ce5aebc3f2ff8148ae1a857af23ec35
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 371342214922769293
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_0
+  - first:
+      213: 8838158262389104902
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_1
+  - first:
+      213: 4496360896427479
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_2
+  - first:
+      213: -4780066935463997102
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_3
+  - first:
+      213: 5784895855171795428
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_4
+  - first:
+      213: 5089513026820682555
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_5
+  - first:
+      213: -3591889240806843020
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_6
+  - first:
+      213: -8599942847592074463
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_7
+  - first:
+      213: 5456043969991803150
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_8
+  - first:
+      213: -1339576788621635329
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_9
+  - first:
+      213: -6959926302438016721
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_10
+  - first:
+      213: -1431107872463431065
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_11
+  - first:
+      213: 2930866926369945857
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_12
+  - first:
+      213: -7491143871500256474
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_13
+  - first:
+      213: 2366995179107754246
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_14
+  - first:
+      213: 4809351380882971905
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_15
+  - first:
+      213: -4181339146899958538
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_16
+  - first:
+      213: -5112186182696016940
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_17
+  - first:
+      213: -2794376154194535119
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_18
+  - first:
+      213: 2513627901659053077
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_19
+  - first:
+      213: 8997919370444627049
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_20
+  - first:
+      213: 7312050634982335657
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_21
+  - first:
+      213: -7120075481871492226
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_22
+  - first:
+      213: -340110287969518398
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_23
+  - first:
+      213: 8347281391049267938
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_24
+  - first:
+      213: -6001549673210321034
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_25
+  - first:
+      213: -8406583745175658168
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_26
+  - first:
+      213: 5949810111036167147
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_27
+  - first:
+      213: -3796875011740520444
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_28
+  - first:
+      213: -7626985240185879812
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_29
+  - first:
+      213: 1515415021759126402
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_30
+  - first:
+      213: -5672293210049818392
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_31
+  - first:
+      213: -3487547493600241238
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_32
+  - first:
+      213: -9061141265474574346
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_33
+  - first:
+      213: -7893729950392283039
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_34
+  - first:
+      213: -781493241600435170
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_35
+  - first:
+      213: 1943555621789269966
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_36
+  - first:
+      213: 1629311775505310118
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_37
+  - first:
+      213: 5805436734827096855
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_38
+  - first:
+      213: -4771938992548393541
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_39
+  - first:
+      213: -4288845822777015713
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_40
+  - first:
+      213: -8043775217797685727
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_41
+  - first:
+      213: 894764292509562766
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_42
+  - first:
+      213: -4804390840918527134
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_43
+  - first:
+      213: 300326442652361936
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_44
+  - first:
+      213: 1136429178788545301
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_45
+  - first:
+      213: 1992227787022521674
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_46
+  - first:
+      213: -6975003788575720483
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_47
+  - first:
+      213: -8251187697845332051
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_48
+  - first:
+      213: 6101845859771815869
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_49
+  - first:
+      213: -4595113523242682179
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_50
+  - first:
+      213: 8009009055713437410
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_51
+  - first:
+      213: -1834388104302672642
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_52
+  - first:
+      213: 802768269631260245
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_53
+  - first:
+      213: -8812879479799332391
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_54
+  - first:
+      213: 1428577766153338760
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_55
+  - first:
+      213: 5367019098765831816
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_56
+  - first:
+      213: 449341395728014709
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_57
+  - first:
+      213: -4100274628752131984
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_58
+  - first:
+      213: -5428454638428324696
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_59
+  - first:
+      213: 344027027953943062
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_60
+  - first:
+      213: 2089506735655764482
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_61
+  - first:
+      213: -4862542187094266767
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_62
+  - first:
+      213: -7876904769347964842
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_63
+  - first:
+      213: 836306231761619166
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_64
+  - first:
+      213: -3100804776122344537
+    second: PC _ Computer - Shin Touhou Musou - Playable Characters - Reisen Udongein
+      Inaba (1)_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reisen_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 226
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc42b9898db6ce9469173b386b236fb1
+      internalID: -838110375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_1
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 226
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78b756441d30ab1429e4c4b1ec4900a2
+      internalID: -331443554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_2
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 226
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78580d10b21ec45409bf491a0863ff68
+      internalID: 1462112800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_3
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 226
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66bca1ede2fdbbf4783616800b68eba0
+      internalID: -393994005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_4
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 226
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2c6908c37635bc4cb8baf2c473fd2e0
+      internalID: -222250616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_5
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 226
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c2ad900f633cdd409da52c77ba1d644
+      internalID: -1304814893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_6
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 226
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 120dcacd585f65649b35d8ffb1ed1885
+      internalID: 2097149670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_7
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 226
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4048a94d385467646b8c20f4a094a194
+      internalID: 1607534291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 225
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad3336573c866f04384f4e54a122c27d
+      internalID: -64654308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_9
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 194
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ba4467bbb90ec4ab9b7b418e96823e
+      internalID: -1768536489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_10
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 194
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce92c99217516e344ae4822e9cdacf5c
+      internalID: 1965379296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_11
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 194
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed70a2ed8dc4d764f80d2b5749146052
+      internalID: 466349537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 194
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7fb2f276b193664f94d9d7991c187d1
+      internalID: -1588759403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_13
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 194
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19b9bfe53062e914487d67e19dc3fcff
+      internalID: 602755587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_14
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 194
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f600422a2efd4e14a9915761c5215983
+      internalID: -136659401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_15
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 193
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3565f255d0a1e0346ad894eb97ba1044
+      internalID: 822945469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_16
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 194
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac97e517932290241ac016e1a09e7e56
+      internalID: -1061350004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_17
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 162
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d817f34355aaf24e833fecd3932baa0
+      internalID: -2023436090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_18
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 162
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c952cb5c790d7f4797f8852afb3c52e
+      internalID: -2078340026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_19
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 162
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68916b2012d82d348af18498bd1d3ced
+      internalID: -604059436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_20
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 162
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37e383e5c8b53644dad4ff32c549f715
+      internalID: -853144362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_21
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 167
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807bf0279dcd26f4da8809fd808a0889
+      internalID: 448659352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_22
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 162
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82dcbc5bee8ce9e4b8ef3297c9b6dc17
+      internalID: -1276692995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_23
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 162
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 211ccc3e8f675d841a37cefaa60a5be1
+      internalID: 585088549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_24
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 161
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a9765276406ff3439a7d57ae81ab41f
+      internalID: -1371661114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_25
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 162
+        width: 8
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44203715cf9ba69409d1a5157bef2c81
+      internalID: -1922842193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_26
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 130
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8de6941d4febf4094ccaf128f50c6a
+      internalID: -2073373370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_27
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 130
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dc4a2f14c8377b41acbe2f58e95ea46
+      internalID: -543915460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_28
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 130
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4c0adcb89b0734dad6c8d5e964a564
+      internalID: -1085169577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_29
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 130
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8926d3261d0cade428f835283bcdbc92
+      internalID: -1136624040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_30
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 130
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdefd8d4ce45df440ab80874b11e850a
+      internalID: 1388908048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_31
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 130
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 474191a6376e5be4ea3b6476d3a7766e
+      internalID: 434964604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_32
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 130
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f076657c3936ba045b1675d8f8985562
+      internalID: -1928071442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_33
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 130
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb1c0b3bcb87614f8e3d9879bdd1b5d
+      internalID: 84377618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_34
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 98
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b22a66ddb04ca740a0f9408376f8c2c
+      internalID: 1089481397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_35
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 98
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f910658a65d0b014f8a03297c4a2c448
+      internalID: 905983226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_36
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 98
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45ec895b5c40a5040a93da2dc241dceb
+      internalID: 2016100709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_37
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 98
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3583668a72e4f41822a459b23e9303
+      internalID: -594506269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_38
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 98
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b21cc4aafeba6248bba7bfaede4d849
+      internalID: -1753237246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_39
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 98
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cce782a8c4fdc5444b90afde151ae896
+      internalID: -75591099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_40
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 98
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e321b8d182727d64d93e7fd6c057bd0d
+      internalID: -881201501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_41
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 98
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d147a39880e12ab499e045053a0824d8
+      internalID: -1626466185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_42
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 66
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f371bd90486e8674d91f6142dabf59db
+      internalID: 314942067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_43
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 66
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3857b9c7720be094d9d8b51d76a39533
+      internalID: 11659806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_44
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 66
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f93189c19c31f84bb5cf4b5b6f226ea
+      internalID: -407395671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_45
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 66
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b732adaa621e7854e8f27cfbce6f9cc3
+      internalID: 2011948579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_46
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 66
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d20365a17a0fea46904ab43a9c10192
+      internalID: -51672419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_47
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 66
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8407009195c5174d96beb05f68e9c7b
+      internalID: -1423270709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_48
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 66
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c05cacde5c3586d44a8c3d45be15dc31
+      internalID: -1877884346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_49
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 66
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e318db0284cedb14fb772c5028223564
+      internalID: -281748201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_50
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 34
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a3bbc917ffb68428cdf55718ffe76e
+      internalID: 2064516501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_51
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 34
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a5fdc3b87584f244aa858452b039910
+      internalID: 338921027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_52
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 34
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a99b6a463a0fafa4386c4dd8811005f2
+      internalID: 1519163326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_53
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 34
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acaf1660882fb464589d59c91470e021
+      internalID: -1009276710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_54
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 39
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b732ccb7e88c844a9c1ec544da4bd8b
+      internalID: -1778533088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_55
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 34
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f601906e1d4ce4645b8152c4287e198f
+      internalID: -1432612367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_56
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 33
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb9f94ee619f56449a4ca5bc1f2c874e
+      internalID: -438901938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_58
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dcd8f8aea1a43d41b37c6f6b0d41b10
+      internalID: -497726747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_59
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 2
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b3b1f0ed251316489c42aaf55465ded
+      internalID: 941226935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_60
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 2
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff8931a84a2eb0545ab3d9c766346b8f
+      internalID: -1457860848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_61
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 2
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52b0fd82663643d4cbd5cf3f62d1edc5
+      internalID: -1385812323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_62
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 2
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae5911d7c0439e4e8ba267e059533ca
+      internalID: -564983071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_63
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 2
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ecf5c5b70f1cae44b95ff1ff440ca3a
+      internalID: 1472846918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_64
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 1
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7db2f513527f2e41bea302dcb424308
+      internalID: 1024236678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_65
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 2
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dbf63c70c0fcee48bc21b254f32ed4a
+      internalID: 739519865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reisen_66
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 33
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d8505035b827724ab3b90e01060a7ea
+      internalID: 1001924823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2f07701a0f0b8724e8b9c2fe0ac270d5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+      - key: SpriteEditor.SliceOnImport
+        value: False
+    nameFileIdTable:
+      Reisen_0: -838110375
+      Reisen_1: -331443554
+      Reisen_10: 1965379296
+      Reisen_11: 466349537
+      Reisen_12: -1588759403
+      Reisen_13: 602755587
+      Reisen_14: -136659401
+      Reisen_15: 822945469
+      Reisen_16: -1061350004
+      Reisen_17: -2023436090
+      Reisen_18: -2078340026
+      Reisen_19: -604059436
+      Reisen_2: 1462112800
+      Reisen_20: -853144362
+      Reisen_21: 448659352
+      Reisen_22: -1276692995
+      Reisen_23: 585088549
+      Reisen_24: -1371661114
+      Reisen_25: -1922842193
+      Reisen_26: -2073373370
+      Reisen_27: -543915460
+      Reisen_28: -1085169577
+      Reisen_29: -1136624040
+      Reisen_3: -393994005
+      Reisen_30: 1388908048
+      Reisen_31: 434964604
+      Reisen_32: -1928071442
+      Reisen_33: 84377618
+      Reisen_34: 1089481397
+      Reisen_35: 905983226
+      Reisen_36: 2016100709
+      Reisen_37: -594506269
+      Reisen_38: -1753237246
+      Reisen_39: -75591099
+      Reisen_4: -222250616
+      Reisen_40: -881201501
+      Reisen_41: -1626466185
+      Reisen_42: 314942067
+      Reisen_43: 11659806
+      Reisen_44: -407395671
+      Reisen_45: 2011948579
+      Reisen_46: -51672419
+      Reisen_47: -1423270709
+      Reisen_48: -1877884346
+      Reisen_49: -281748201
+      Reisen_5: -1304814893
+      Reisen_50: 2064516501
+      Reisen_51: 338921027
+      Reisen_52: 1519163326
+      Reisen_53: -1009276710
+      Reisen_54: -1778533088
+      Reisen_55: -1432612367
+      Reisen_56: -438901938
+      Reisen_57: -489763189
+      Reisen_58: -497726747
+      Reisen_59: 941226935
+      Reisen_6: 2097149670
+      Reisen_60: -1457860848
+      Reisen_61: -1385812323
+      Reisen_62: -564983071
+      Reisen_63: 1472846918
+      Reisen_64: 1024236678
+      Reisen_65: 739519865
+      Reisen_66: 1001924823
+      Reisen_7: 1607534291
+      Reisen_8: -64654308
+      Reisen_9: -1768536489
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

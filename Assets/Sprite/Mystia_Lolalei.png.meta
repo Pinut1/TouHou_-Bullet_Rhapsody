@@ -1,0 +1,1848 @@
+fileFormatVersion: 2
+guid: 2b4b245c8fdbdb84f9ca15d4a9b94653
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8006890845824915910
+    second: Mystia_Lolalei-_0
+  - first:
+      213: 4787648025578567561
+    second: Mystia_Lolalei-_1
+  - first:
+      213: 7870725728082477792
+    second: Mystia_Lolalei-_2
+  - first:
+      213: -1616431912806096765
+    second: Mystia_Lolalei-_3
+  - first:
+      213: 8281303134779670179
+    second: Mystia_Lolalei-_4
+  - first:
+      213: -5264826279358409531
+    second: Mystia_Lolalei-_5
+  - first:
+      213: 2605467266674571273
+    second: Mystia_Lolalei-_6
+  - first:
+      213: -8251765121669210656
+    second: Mystia_Lolalei-_7
+  - first:
+      213: -9221639472638201840
+    second: Mystia_Lolalei-_8
+  - first:
+      213: 7122429324581848661
+    second: Mystia_Lolalei-_9
+  - first:
+      213: 8719940085228510428
+    second: Mystia_Lolalei-_10
+  - first:
+      213: 294627571179043785
+    second: Mystia_Lolalei-_11
+  - first:
+      213: 7079466335944623240
+    second: Mystia_Lolalei-_12
+  - first:
+      213: -7603385801600348591
+    second: Mystia_Lolalei-_13
+  - first:
+      213: 7189038821693349009
+    second: Mystia_Lolalei-_14
+  - first:
+      213: 4375920623448731937
+    second: Mystia_Lolalei-_15
+  - first:
+      213: 6167685277349421700
+    second: Mystia_Lolalei-_16
+  - first:
+      213: -3000073802045460006
+    second: Mystia_Lolalei-_17
+  - first:
+      213: -5707814588910343017
+    second: Mystia_Lolalei-_18
+  - first:
+      213: -3029079934656634830
+    second: Mystia_Lolalei-_19
+  - first:
+      213: -759328604913715354
+    second: Mystia_Lolalei-_20
+  - first:
+      213: -4534721697793185788
+    second: Mystia_Lolalei-_21
+  - first:
+      213: -6149830883496479813
+    second: Mystia_Lolalei-_22
+  - first:
+      213: -7608381815632690574
+    second: Mystia_Lolalei-_23
+  - first:
+      213: -1530366796132843657
+    second: Mystia_Lolalei-_24
+  - first:
+      213: 5225117321185051670
+    second: Mystia_Lolalei-_25
+  - first:
+      213: -3931141791074010889
+    second: Mystia_Lolalei-_26
+  - first:
+      213: -2160255826584249470
+    second: Mystia_Lolalei-_27
+  - first:
+      213: 301878470833386927
+    second: Mystia_Lolalei-_28
+  - first:
+      213: 645884821696009880
+    second: Mystia_Lolalei-_29
+  - first:
+      213: 1231844409471413224
+    second: Mystia_Lolalei-_30
+  - first:
+      213: 9062300758973699882
+    second: Mystia_Lolalei-_31
+  - first:
+      213: -2686125329858331275
+    second: Mystia_Lolalei-_32
+  - first:
+      213: -7941686507393533623
+    second: Mystia_Lolalei-_33
+  - first:
+      213: 7387131693096542505
+    second: Mystia_Lolalei-_34
+  - first:
+      213: -5478773891316403839
+    second: Mystia_Lolalei-_35
+  - first:
+      213: -7809211499029505163
+    second: Mystia_Lolalei-_36
+  - first:
+      213: -3702173803906540571
+    second: Mystia_Lolalei-_37
+  - first:
+      213: 527246645795718086
+    second: Mystia_Lolalei-_38
+  - first:
+      213: -1812100548052961506
+    second: Mystia_Lolalei-_39
+  - first:
+      213: -4015205779076436126
+    second: Mystia_Lolalei-_40
+  - first:
+      213: -297125849385471616
+    second: Mystia_Lolalei-_41
+  - first:
+      213: 4447200338937381638
+    second: Mystia_Lolalei-_42
+  - first:
+      213: 2329058622601679402
+    second: Mystia_Lolalei-_43
+  - first:
+      213: 1497311877370960572
+    second: Mystia_Lolalei-_44
+  - first:
+      213: 5056544894656967221
+    second: Mystia_Lolalei-_45
+  - first:
+      213: -2739459699202829343
+    second: Mystia_Lolalei-_46
+  - first:
+      213: 332966333636162991
+    second: Mystia_Lolalei-_47
+  - first:
+      213: 3598413397051183094
+    second: Mystia_Lolalei-_48
+  - first:
+      213: 7865723944875130120
+    second: Mystia_Lolalei-_49
+  - first:
+      213: 1541479624064087749
+    second: Mystia_Lolalei-_50
+  - first:
+      213: -229318173905400829
+    second: Mystia_Lolalei-_51
+  - first:
+      213: -324770917843529005
+    second: Mystia_Lolalei-_52
+  - first:
+      213: 7417642729006142946
+    second: Mystia_Lolalei-_53
+  - first:
+      213: 534714175499821673
+    second: Mystia_Lolalei-_54
+  - first:
+      213: 1331199182987958402
+    second: Mystia_Lolalei-_55
+  - first:
+      213: -6760512912552321730
+    second: Mystia_Lolalei-_56
+  - first:
+      213: 1537675430819473707
+    second: Mystia_Lolalei-_57
+  - first:
+      213: 7485904732221092245
+    second: Mystia_Lolalei-_58
+  - first:
+      213: 2208993355407459946
+    second: Mystia_Lolalei-_59
+  - first:
+      213: 4372678571149970975
+    second: Mystia_Lolalei-_60
+  - first:
+      213: 6606931446126642564
+    second: Mystia_Lolalei-_61
+  - first:
+      213: 2588239263343731030
+    second: Mystia_Lolalei-_62
+  - first:
+      213: -5070393696941030985
+    second: Mystia_Lolalei-_63
+  - first:
+      213: -7581227094681000970
+    second: Mystia_Lolalei-_64
+  - first:
+      213: -3616982217013971906
+    second: Mystia_Lolalei-_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 45
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c998bc4dc03e1f60800000000000000
+      internalID: 8006890845824915910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 485
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987f5326384217240800000000000000
+      internalID: 4787648025578567561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 487
+        width: 45
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e242ea495f6a3d60800000000000000
+      internalID: 7870725728082477792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 485
+        width: 44
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38066915db74199e0800000000000000
+      internalID: -1616431912806096765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_4
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 487
+        width: 45
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aefed923591de270800000000000000
+      internalID: 8281303134779670179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 489
+        width: 44
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c453b6a4649fe6b0800000000000000
+      internalID: -5264826279358409531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_6
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 485
+        width: 46
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908bb08bcaa782420800000000000000
+      internalID: 2605467266674571273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_7
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 485
+        width: 45
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0edd2f07757db7d80800000000000000
+      internalID: -8251765121669210656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_8
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 483
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010fdaa02c7260080800000000000000
+      internalID: -9221639472638201840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 418
+        width: 37
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556c6850cb3f7d260800000000000000
+      internalID: 7122429324581848661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_10
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 418
+        width: 36
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc1cbaae43730970800000000000000
+      internalID: 8719940085228510428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_11
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 418
+        width: 37
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbb929073ab61400800000000000000
+      internalID: 294627571179043785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_12
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 418
+        width: 36
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884c059bf115f3260800000000000000
+      internalID: 7079466335944623240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_13
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 418
+        width: 42
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ecc5dd5e85b7690800000000000000
+      internalID: -7603385801600348591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_14
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 417
+        width: 35
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c568b18b894c360800000000000000
+      internalID: 7189038821693349009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_15
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 415
+        width: 41
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121b7f55f946abc30800000000000000
+      internalID: 4375920623448731937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_16
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 417
+        width: 36
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482a1daf415089550800000000000000
+      internalID: 6167685277349421700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 349
+        width: 36
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1ff19a5c89d56d0800000000000000
+      internalID: -3000073802045460006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_18
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 349
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ce4386fd4c9c0b0800000000000000
+      internalID: -5707814588910343017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_19
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 349
+        width: 36
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230278229db86f5d0800000000000000
+      internalID: -3029079934656634830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_20
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 349
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667335c28a25675f0800000000000000
+      internalID: -759328604913715354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_21
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 359
+        width: 48
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 408e7cf44ae6111c0800000000000000
+      internalID: -4534721697793185788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_22
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 348
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb33778056967aaa0800000000000000
+      internalID: -6149830883496479813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_23
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 350
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2720ca3bc09996690800000000000000
+      internalID: -7608381815632690574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_24
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 348
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ff274d18b03cae0800000000000000
+      internalID: -1530366796132843657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_25
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 346
+        width: 37
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614c9fe0588538840800000000000000
+      internalID: 5225117321185051670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_26
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 281
+        width: 37
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8375d7e57c179c0800000000000000
+      internalID: -3931141791074010889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_27
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 281
+        width: 37
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b5a7075ca3502e0800000000000000
+      internalID: -2160255826584249470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_28
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 283
+        width: 37
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5bc5baedc703400800000000000000
+      internalID: 301878470833386927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_29
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 280
+        width: 37
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896d103c2d4a6f800800000000000000
+      internalID: 645884821696009880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_30
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 280
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb281db6f3681110800000000000000
+      internalID: 1231844409471413224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_31
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 280
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a275162b682c3cd70800000000000000
+      internalID: 9062300758973699882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_32
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 282
+        width: 41
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d7d938e37f8bad0800000000000000
+      internalID: -2686125329858331275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_33
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 280
+        width: 38
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949bb49c23679c190800000000000000
+      internalID: -7941686507393533623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_34
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 211
+        width: 44
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921ac0cd22d548660800000000000000
+      internalID: 7387131693096542505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_35
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 211
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181b6637c2c77f3b0800000000000000
+      internalID: -5478773891316403839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_36
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 213
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b5370448b10a390800000000000000
+      internalID: -7809211499029505163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_37
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 211
+        width: 44
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ebd4615a8c3f9cc0800000000000000
+      internalID: -3702173803906540571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_38
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 211
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c38ba7e708215700800000000000000
+      internalID: 527246645795718086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_39
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 211
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17330807202ad6e0800000000000000
+      internalID: -1812100548052961506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_40
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 211
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fad0e0e9f1748c0800000000000000
+      internalID: -4015205779076436126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_41
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 211
+        width: 45
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081facd3d9560ebf0800000000000000
+      internalID: -297125849385471616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_42
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 143
+        width: 39
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6030c5f5521a7bd30800000000000000
+      internalID: 4447200338937381638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_43
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 143
+        width: 37
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22db353a7a725020800000000000000
+      internalID: 2329058622601679402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_44
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 142
+        width: 38
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba5ba8283587c410800000000000000
+      internalID: 1497311877370960572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_45
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 142
+        width: 38
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532f7dc7ac47c2640800000000000000
+      internalID: 5056544894656967221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_46
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 142
+        width: 44
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e35488faeb7bf9d0800000000000000
+      internalID: -2739459699202829343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_47
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 142
+        width: 35
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa53c86cd1fee9400800000000000000
+      internalID: 332966333636162991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_48
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 142
+        width: 42
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff0e3e5be120f130800000000000000
+      internalID: 3598413397051183094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_49
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 142
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80df093e04aa82d60800000000000000
+      internalID: 7865723944875130120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_50
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 73
+        width: 37
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6b7dc0d8f646510800000000000000
+      internalID: 1541479624064087749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_51
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 72
+        width: 36
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cc3d7f55c41dcf0800000000000000
+      internalID: -229318173905400829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_52
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 73
+        width: 37
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d21f88229e2e7bf0800000000000000
+      internalID: -324770917843529005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_53
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 72
+        width: 37
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e59b2df2c2c0f660800000000000000
+      internalID: 7417642729006142946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_54
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 84
+        width: 47
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9626807a5bfab6700800000000000000
+      internalID: 534714175499821673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_55
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 73
+        width: 38
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288994b9a9e597210800000000000000
+      internalID: 1331199182987958402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_56
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 72
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d90e32355dd22a0800000000000000
+      internalID: -6760512912552321730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_57
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 70
+        width: 37
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2927d948abe65510800000000000000
+      internalID: 1537675430819473707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_58
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 72
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591347221b643e760800000000000000
+      internalID: 7485904732221092245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_59
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 3
+        width: 38
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a668244c0cbe7ae10800000000000000
+      internalID: 2208993355407459946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_60
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 3
+        width: 37
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e4b563effdeac30800000000000000
+      internalID: 4372678571149970975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_61
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 3
+        width: 38
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4858cbd252980bb50800000000000000
+      internalID: 6606931446126642564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_62
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 3
+        width: 80
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651625d95e54be320800000000000000
+      internalID: 2588239263343731030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_63
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 3
+        width: 34
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b14376fbc752a9b0800000000000000
+      internalID: -5070393696941030985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_64
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3e8fbdf121ac690800000000000000
+      internalID: -7581227094681000970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mystia_Lolalei-_65
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 3
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e343af356d5edcdc0800000000000000
+      internalID: -3616982217013971906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 70a672f2cbafb214b8eba38fe21fab8e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Mystia_Lolalei-_0: 8006890845824915910
+      Mystia_Lolalei-_1: 4787648025578567561
+      Mystia_Lolalei-_10: 8719940085228510428
+      Mystia_Lolalei-_11: 294627571179043785
+      Mystia_Lolalei-_12: 7079466335944623240
+      Mystia_Lolalei-_13: -7603385801600348591
+      Mystia_Lolalei-_14: 7189038821693349009
+      Mystia_Lolalei-_15: 4375920623448731937
+      Mystia_Lolalei-_16: 6167685277349421700
+      Mystia_Lolalei-_17: -3000073802045460006
+      Mystia_Lolalei-_18: -5707814588910343017
+      Mystia_Lolalei-_19: -3029079934656634830
+      Mystia_Lolalei-_2: 7870725728082477792
+      Mystia_Lolalei-_20: -759328604913715354
+      Mystia_Lolalei-_21: -4534721697793185788
+      Mystia_Lolalei-_22: -6149830883496479813
+      Mystia_Lolalei-_23: -7608381815632690574
+      Mystia_Lolalei-_24: -1530366796132843657
+      Mystia_Lolalei-_25: 5225117321185051670
+      Mystia_Lolalei-_26: -3931141791074010889
+      Mystia_Lolalei-_27: -2160255826584249470
+      Mystia_Lolalei-_28: 301878470833386927
+      Mystia_Lolalei-_29: 645884821696009880
+      Mystia_Lolalei-_3: -1616431912806096765
+      Mystia_Lolalei-_30: 1231844409471413224
+      Mystia_Lolalei-_31: 9062300758973699882
+      Mystia_Lolalei-_32: -2686125329858331275
+      Mystia_Lolalei-_33: -7941686507393533623
+      Mystia_Lolalei-_34: 7387131693096542505
+      Mystia_Lolalei-_35: -5478773891316403839
+      Mystia_Lolalei-_36: -7809211499029505163
+      Mystia_Lolalei-_37: -3702173803906540571
+      Mystia_Lolalei-_38: 527246645795718086
+      Mystia_Lolalei-_39: -1812100548052961506
+      Mystia_Lolalei-_4: 8281303134779670179
+      Mystia_Lolalei-_40: -4015205779076436126
+      Mystia_Lolalei-_41: -297125849385471616
+      Mystia_Lolalei-_42: 4447200338937381638
+      Mystia_Lolalei-_43: 2329058622601679402
+      Mystia_Lolalei-_44: 1497311877370960572
+      Mystia_Lolalei-_45: 5056544894656967221
+      Mystia_Lolalei-_46: -2739459699202829343
+      Mystia_Lolalei-_47: 332966333636162991
+      Mystia_Lolalei-_48: 3598413397051183094
+      Mystia_Lolalei-_49: 7865723944875130120
+      Mystia_Lolalei-_5: -5264826279358409531
+      Mystia_Lolalei-_50: 1541479624064087749
+      Mystia_Lolalei-_51: -229318173905400829
+      Mystia_Lolalei-_52: -324770917843529005
+      Mystia_Lolalei-_53: 7417642729006142946
+      Mystia_Lolalei-_54: 534714175499821673
+      Mystia_Lolalei-_55: 1331199182987958402
+      Mystia_Lolalei-_56: -6760512912552321730
+      Mystia_Lolalei-_57: 1537675430819473707
+      Mystia_Lolalei-_58: 7485904732221092245
+      Mystia_Lolalei-_59: 2208993355407459946
+      Mystia_Lolalei-_6: 2605467266674571273
+      Mystia_Lolalei-_60: 4372678571149970975
+      Mystia_Lolalei-_61: 6606931446126642564
+      Mystia_Lolalei-_62: 2588239263343731030
+      Mystia_Lolalei-_63: -5070393696941030985
+      Mystia_Lolalei-_64: -7581227094681000970
+      Mystia_Lolalei-_65: -3616982217013971906
+      Mystia_Lolalei-_7: -8251765121669210656
+      Mystia_Lolalei-_8: -9221639472638201840
+      Mystia_Lolalei-_9: 7122429324581848661
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
