@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6673a55a18d5c7f429186ad722e653ad, type: 3}
+  m_Name: FullMoon_Item_Data
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  weaponData: {fileID: 11400000, guid: 89e5fc2decb2da249988f0eded56af46, type: 2}
+  worldPrefab: {fileID: 5135607888996548259, guid: fd194b8823498fe469e8315ea3183061, type: 3}
+  itemName: "\uBCF4\uB984\uB2EC"
+  itemDescription: "\uB2EC\uD1A0\uB07C\uB4E4\uC774 \uC4F0\uB294 \uAD6C\uC2DD \uC800\uACA9\uCD1D
+    \uC785\uB2C8\uB2E4"
+  itemIcon: {fileID: -6060132037128167173, guid: e59c3f8c6cd838e47bf58be270befa83, type: 3}
+  itemType: 11
+  itemValue: 200

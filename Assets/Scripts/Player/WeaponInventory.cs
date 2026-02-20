@@ -66,6 +66,7 @@ public class WeaponInventory : MonoBehaviour
     
     public void AddWeapon(WeaponData weapon)
     {
+        // 빈 슬롯 찾기 (1번, 2번)
         for(int i = 1; i < weaponInventory.Length; i++)
         {
             if(weaponInventory[i] == null)
@@ -77,24 +78,55 @@ public class WeaponInventory : MonoBehaviour
             }
         }
 
+        // 슬롯 다 참 → 현재 무기 버리고 교체
         if(weaponCount == 3)
         {
-            DropWeapon();
-            weaponInventory[currentWeaponIndex] = weapon;
+            // 0번(기본 무기) 선택 중이면 1번 슬롯을 버림
+            int dropIndex = (currentWeaponIndex == 0) ? 1 : currentWeaponIndex;
+            
+            DropWeapon(dropIndex);
+            weaponInventory[dropIndex] = weapon;
+            currentWeaponIndex = dropIndex;
             currentWeapon = weapon;
+            weaponCount++;
+            
+            WeaponController wc = GetComponentInChildren<WeaponController>();
+            wc.InitSlotAmmo(dropIndex, weapon.maxAmmo);
+            wc.currentAmmo = weapon.maxAmmo;  // 현재 탄약도 동기화!
+            UpdateWeaponVisual();
         }
-        
     }
 
-    public void DropWeapon()
+    public void DropWeapon(int index)
     {
-        if(currentWeaponIndex == 0) Debug.Log("기본 무기는 버릴 수 없습니다.");
-
-        else
+        if(index == 0)
         {
-            Instantiate(weaponInventory[currentWeaponIndex].weaponPrefab, transform.position, Quaternion.identity);
-            weaponInventory[currentWeaponIndex] = null;
-            currentWeapon = weaponInventory[0];
+            Debug.Log("기본 무기는 버릴 수 없습니다.");
+            return;
         }
+
+        if(weaponInventory[index] == null) return;
+
+        // 월드에 무기 프리팹 생성 (드랍)
+        GameObject dropped = Instantiate(weaponInventory[index].weaponPrefab, transform.position, Quaternion.identity);
+
+        // 랜덤 방향으로 튕겨나감
+        Rigidbody2D rb = dropped.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            Vector2 randomDir = Random.insideUnitCircle.normalized;
+            rb.AddForce(randomDir * 5f, ForceMode2D.Impulse);
+        }
+
+        // 픽업 딜레이 (0.5초)
+        ItemPickup pickup = dropped.GetComponent<ItemPickup>();
+        if (pickup != null)
+            pickup.DisablePickup(0.5f);
+
+        weaponInventory[index] = null;
+        weaponCount--;
+
+        // 탄약 초기화
+        GetComponentInChildren<WeaponController>().InitSlotAmmo(index, 0);
     }
 }

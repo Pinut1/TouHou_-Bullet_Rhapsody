@@ -58,20 +58,99 @@ public class WeaponController : MonoBehaviour
     {
         WeaponData weapon = inventory.currentWeapon;
         if (weapon == null) return;
-        if (isReloading) return;  // 재장전 중엔 발사 불가
-        if (currentAmmo <= 0) return;  // 탄약 없으면 발사 불가
+        if (isReloading) return;
+        if (currentAmmo <= 0) return;
 
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + weapon.fireRate;
-            GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, firePoint.rotation);
-            bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
+
+            if (weapon.isHitscan)
+            {
+                // 히트스캔 (저격총)
+                HitscanShot(weapon);
+            }
+            else if (weapon.bulletsPerShot <= 1)
+            {
+                // 단발
+                GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, firePoint.rotation);
+                bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
+            }
+            else
+            {
+                // 산탄 (spread shot)
+                float baseAngle = firePoint.rotation.eulerAngles.z;
+                float startAngle = baseAngle - (weapon.spreadAngle * (weapon.bulletsPerShot - 1) / 2f);
+
+                for (int i = 0; i < weapon.bulletsPerShot; i++)
+                {
+                    float angle = startAngle + (weapon.spreadAngle * i);
+                    Quaternion rot = Quaternion.Euler(0, 0, angle);
+                    GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, rot);
+                    bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
+                }
+            }
+
             currentAmmo--;
 
-            // 탄약 소진 시 자동 재장전
             if (currentAmmo <= 0)
                 StartCoroutine(Reload());
         }   
+    }
+
+    void HitscanShot(WeaponData weapon)
+    {
+        Vector2 direction = firePoint.right;
+        Vector2 origin = firePoint.position;
+
+        // Enemy, Wall 레이어만 감지 (BattleTrigger 등 무시)
+        int layerMask = LayerMask.GetMask("Enemy", "Wall");
+        RaycastHit2D hit = Physics2D.Raycast(origin, direction, weapon.hitscanRange, layerMask);
+
+        Vector2 endPoint;
+
+        if (hit.collider != null)
+        {
+            endPoint = hit.point;
+
+            // 적이면 데미지
+            Enemy enemy = hit.collider.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(weapon.weaponDamage);
+                Debug.Log("히트스캔 명중: " + enemy.name);
+            }
+        }
+        else
+        {
+            endPoint = origin + direction * weapon.hitscanRange;
+        }
+
+        // 레이저 시각 효과
+        StartCoroutine(LaserVisual(origin, endPoint, weapon.laserDuration));
+    }
+
+    IEnumerator LaserVisual(Vector2 start, Vector2 end, float duration)
+    {
+        // LineRenderer 생성
+        GameObject laserObj = new GameObject("Laser");
+        LineRenderer lr = laserObj.AddComponent<LineRenderer>();
+
+        lr.startWidth = 0.05f;
+        lr.endWidth = 0.05f;
+        lr.positionCount = 2;
+        lr.SetPosition(0, start);
+        lr.SetPosition(1, end);
+
+        // 빨간 레이저
+        lr.material = new Material(Shader.Find("Sprites/Default"));
+        lr.startColor = Color.red;
+        lr.endColor = Color.red;
+        lr.sortingOrder = 100;
+
+        yield return new WaitForSeconds(duration);
+
+        Destroy(laserObj);
     }
 
     IEnumerator Reload()

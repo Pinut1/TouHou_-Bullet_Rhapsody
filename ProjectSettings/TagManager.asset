@@ -13,16 +13,16 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - TileSet
-  - Enemy_Bullet
-  - Player_Bullet
   - Player
-  - Enemy
   - PlayerHitbox
+  - Enemy
+  - Player_Bullet
+  - Enemy_Bullet
+  - Wall
+  - Item
+  - Floor
+  - 
+  - 
   - 
   - 
   - 

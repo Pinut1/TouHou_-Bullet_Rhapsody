@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5439779644418052620}
   - component: {fileID: 8819776780856624723}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Pistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78,8 +78,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1371613321
-  m_SortingLayer: 1
+  m_SortingLayerID: -1502710023
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 593002928427341521, guid: e59c3f8c6cd838e47bf58be270befa83, type: 3}
@@ -101,7 +101,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6458702741768302229}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

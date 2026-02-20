@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7643723919384867129}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 6490485031464187527}
   - component: {fileID: 1109060622491718770}
   - component: {fileID: 6416948180153130103}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: MP5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -111,8 +111,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1502710023
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8311462050207677797, guid: e59c3f8c6cd838e47bf58be270befa83, type: 3}
@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c96845d59e0b88d4d8fcb7685f52ae26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: 08a70dea703bd364b908926a4b5fd3ba, type: 2}
   weaponData: {fileID: 11400000, guid: 3088fe5879c37f94bb0e6b45a54c21e0, type: 2}
 --- !u!60 &6416948180153130103
 PolygonCollider2D:

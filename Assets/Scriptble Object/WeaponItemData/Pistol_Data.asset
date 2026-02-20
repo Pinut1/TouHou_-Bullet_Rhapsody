@@ -20,9 +20,14 @@ MonoBehaviour:
   weaponValue: 100
   weaponPrefab: {fileID: 428349422563204745, guid: 648e53e6af9e2744e929d39bb3200f02, type: 3}
   bulletPrefab: {fileID: 9067202916627406737, guid: 9a6864938e9a34c468c960be960fb53e, type: 3}
-  bulletSpeed: 5
+  bulletSpeed: 15
   bulletLifeTime: 4
   fireRate: 0.3
-  weaponDamage: 10
+  weaponDamage: 15
+  bulletsPerShot: 1
+  spreadAngle: 0
+  isHitscan: 0
+  hitscanRange: 20
+  laserDuration: 0.1
   maxAmmo: 10
   reloadTime: 1

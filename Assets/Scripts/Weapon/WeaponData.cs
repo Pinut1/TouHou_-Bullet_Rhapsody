@@ -19,6 +19,15 @@ public class WeaponData : ScriptableObject
     public float fireRate;
     public int weaponDamage;
 
+    [Header("Spread (Shotgun)")]
+    public int bulletsPerShot = 1;
+    public float spreadAngle = 0f;
+
+    [Header("Hitscan (Sniper)")]
+    public bool isHitscan = false;       // true = 레이캐스트 방식
+    public float hitscanRange = 20f;     // 사정거리
+    public float laserDuration = 0.1f;   // 레이저 시각 유지 시간
+
     [Header("Ammo")]
     public int maxAmmo = 30;
     public float reloadTime = 1.5f;
