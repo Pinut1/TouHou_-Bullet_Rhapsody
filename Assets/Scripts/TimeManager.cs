@@ -7,7 +7,7 @@ public class TimeManager : MonoBehaviour
     [Header("Bullet Time")]
     public float maxGauge = 100f;
     public float currentGauge;
-    public float gaugeConsumeRate = 0f;
+    public float gaugeConsumeRate = 30f;
     public float bulletTimeScale = 0.3f;
 
     public bool isBulletTime = false;

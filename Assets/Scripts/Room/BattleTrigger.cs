@@ -2,18 +2,11 @@ using UnityEngine;
 
 public class BattleTrigger : MonoBehaviour
 {
-    public RoomCotroller roomController;
+    public RoomController roomController;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        roomController = GetComponentInParent<RoomCotroller>();        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        roomController = GetComponentInParent<RoomController>();        
     }
 
     void OnTriggerEnter2D(Collider2D other)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class RoomCotroller : MonoBehaviour
+public class RoomController : MonoBehaviour
 {   
     public GameObject[] doors;           // 문 (닫을 것들)
     public EnemySpawner enemySpawner;    // 적 스폰 매니저

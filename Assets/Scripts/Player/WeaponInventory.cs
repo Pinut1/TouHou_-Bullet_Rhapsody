@@ -11,16 +11,15 @@ public class WeaponInventory : MonoBehaviour
 
     public int currentWeaponIndex;
 
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private WeaponController wc;  // 캐싱된 WeaponController 참조
+
     void Start()
     {
+        wc = GetComponentInChildren<WeaponController>();
+
         weaponCount = 1;
-
         weaponInventory[0] = defaultPistol;
-
         currentWeapon = defaultPistol;
-        
         currentWeaponIndex = 0;
     }
 
@@ -39,29 +38,27 @@ public class WeaponInventory : MonoBehaviour
             currentWeaponIndex = 0;
             currentWeapon = weaponInventory[currentWeaponIndex];
             UpdateWeaponVisual();
-            GetComponentInChildren<WeaponController>().OnWeaponChanged(oldIndex, currentWeaponIndex);
+            wc.OnWeaponChanged(oldIndex, currentWeaponIndex);
         }
         if(Input.GetKeyDown(KeyCode.Alpha2) && weaponInventory[1] != null && currentWeaponIndex != 1)
         {
             currentWeaponIndex = 1;
             currentWeapon = weaponInventory[currentWeaponIndex];
             UpdateWeaponVisual();
-            GetComponentInChildren<WeaponController>().OnWeaponChanged(oldIndex, currentWeaponIndex);
+            wc.OnWeaponChanged(oldIndex, currentWeaponIndex);
         }
         if(Input.GetKeyDown(KeyCode.Alpha3) && weaponInventory[2] != null && currentWeaponIndex != 2)
         {
             currentWeaponIndex = 2;
             currentWeapon = weaponInventory[currentWeaponIndex];
             UpdateWeaponVisual();
-            GetComponentInChildren<WeaponController>().OnWeaponChanged(oldIndex, currentWeaponIndex);
+            wc.OnWeaponChanged(oldIndex, currentWeaponIndex);
         }
     }
     
     void UpdateWeaponVisual()
     {
-        // WeaponController한테 "모습 바꿔!" 알려주기
-        WeaponController controller = GetComponentInChildren<WeaponController>();
-        controller.weaponRenderer.sprite = currentWeapon.weaponIcon;
+        wc.weaponRenderer.sprite = currentWeapon.weaponIcon;
     }
     
     public void AddWeapon(WeaponData weapon)
@@ -73,7 +70,7 @@ public class WeaponInventory : MonoBehaviour
             {
                 weaponInventory[i] = weapon;
                 weaponCount++;
-                GetComponentInChildren<WeaponController>().InitSlotAmmo(i, weapon.maxAmmo);
+                wc.InitSlotAmmo(i, weapon.maxAmmo);
                 return;
             }
         }
@@ -90,7 +87,6 @@ public class WeaponInventory : MonoBehaviour
             currentWeapon = weapon;
             weaponCount++;
             
-            WeaponController wc = GetComponentInChildren<WeaponController>();
             wc.InitSlotAmmo(dropIndex, weapon.maxAmmo);
             wc.currentAmmo = weapon.maxAmmo;  // 현재 탄약도 동기화!
             UpdateWeaponVisual();
@@ -127,6 +123,6 @@ public class WeaponInventory : MonoBehaviour
         weaponCount--;
 
         // 탄약 초기화
-        GetComponentInChildren<WeaponController>().InitSlotAmmo(index, 0);
+        wc.InitSlotAmmo(index, 0);
     }
 }
