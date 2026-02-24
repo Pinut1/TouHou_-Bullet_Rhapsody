@@ -20,6 +20,7 @@ public class WeaponController : MonoBehaviour
     [Header("Ammo")]
     public int currentAmmo;
     public bool isReloading = false;
+    [HideInInspector] public float reloadProgress = 0f; // 0.0 ~ 1.0 (UI용)
     private int[] savedAmmo = new int[3];  // 슬롯별 잔탄 저장
 
     private Camera mainCamera;
@@ -160,10 +161,21 @@ public class WeaponController : MonoBehaviour
         if (currentAmmo == weapon.maxAmmo) yield break;  // 이미 풀탄
 
         isReloading = true;
+        reloadProgress = 0f;
+        float reloadTimer = 0f;
+
         Debug.Log("재장전 중...");
-        yield return new WaitForSeconds(weapon.reloadTime);
+        
+        while (reloadTimer < weapon.reloadTime)
+        {
+            reloadTimer += Time.deltaTime;
+            reloadProgress = Mathf.Clamp01(reloadTimer / weapon.reloadTime);
+            yield return null; // 한 프레임 대기
+        }
+
         currentAmmo = weapon.maxAmmo;
         isReloading = false;
+        reloadProgress = 0f;
         Debug.Log("재장전 완료!");
     }
 

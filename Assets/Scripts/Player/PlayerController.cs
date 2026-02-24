@@ -21,6 +21,11 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animator;
     private Vector2 moveInput;
+    private PlayerInventory inventory;
+
+    [Header("Bomb System")]
+    public GameObject bombPrefab;
+    public Transform bombSpawnPoint; // 캐릭터 손이나 몸통 위치
 
     // Animator Parameter Hashes
     private static readonly int InputX = Animator.StringToHash("InputX");
@@ -31,6 +36,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        inventory = GetComponent<PlayerInventory>();
         animator.updateMode = AnimatorUpdateMode.UnscaledTime;
     }
 
@@ -57,7 +63,29 @@ public class PlayerController : MonoBehaviour
         moveInput = new Vector2(x, y).normalized;
         Rolling();
         UpdateAnimation();
-        
+        HandleBombThrow();
+    }
+
+    void HandleBombThrow()
+    {
+        if (Input.GetKeyDown(KeyCode.Q) && inventory != null && inventory.bombs > 0 && bombPrefab != null)
+        {
+            inventory.UseBomb(1);
+
+            // 마우스 위치로 목표 지점 잡기
+            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mousePos.z = 0f;
+
+            // 폭탄 생성 및 투척 시작
+            Vector3 spawnPos = bombSpawnPoint != null ? bombSpawnPoint.position : transform.position;
+            GameObject bomb = Instantiate(bombPrefab, spawnPos, Quaternion.identity);
+            BombProjectile proj = bomb.GetComponent<BombProjectile>();
+            
+            if (proj != null)
+            {
+                proj.ThrowTo(mousePos);
+            }
+        }
     }
 
     void Rolling()

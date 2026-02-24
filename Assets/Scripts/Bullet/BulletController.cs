@@ -33,21 +33,19 @@ public class BulletController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.CompareTag("Player"))
-        {
-            return;
-        }
+        // 플레이어 본인이 쏜 총알에는 안 맞도록 예외 처리
+        if (other.CompareTag("Player")) return;
+        if (other.CompareTag("Bullet")) return;
 
-        Enemy enemy = other.GetComponent<Enemy>();
-        if (enemy != null)
+        // 적, 보스, 항아리 등 IDamageable을 상속받은 모든 객체에 데미지!
+        if (other.TryGetComponent<IDamageable>(out IDamageable target))
         {
-            enemy.TakeDamage(damage);
+            target.TakeDamage(damage);
             Destroy(gameObject);  
         } 
         else if(other.CompareTag("Wall"))
         {
             Destroy(gameObject);   
-        }   
-        else return;
+        }
     }
 }

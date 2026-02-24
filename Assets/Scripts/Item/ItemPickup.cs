@@ -36,12 +36,32 @@ public class ItemPickup : MonoBehaviour
             }
             else if (itemData.itemType == ItemData.ItemType.Health)
             {
-                PlayerHealth playerHealth = triggerInfo.GetComponent<PlayerHealth>();
-                playerHealth.Heal(itemData.itemValue);
+                PlayerStats playerStats = triggerInfo.GetComponent<PlayerStats>();
+                if(playerStats != null) playerStats.Heal(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Armor)
+            {
+                PlayerStats playerStats = triggerInfo.GetComponent<PlayerStats>();
+                if(playerStats != null) playerStats.AddArmor(itemData.itemValue);
             }
             else if (itemData.itemType == ItemData.ItemType.Speed)
             {
                 // 속도 증가 로직
+            }
+            else if (itemData.itemType == ItemData.ItemType.Bomb)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddBomb(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Key)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddKey(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Gold)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddGold(itemData.itemValue);
             }
             Destroy(gameObject);
         }

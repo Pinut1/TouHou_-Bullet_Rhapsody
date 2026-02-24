@@ -8,13 +8,15 @@ public class DamageVignette : MonoBehaviour
     public float flashDuration = 0.3f;
     public float maxAlpha = 0.4f;
 
-    private PlayerHealth playerHealth;
+    private PlayerStats playerStats;
     private int lastHP;
+    private int lastArmor;
 
     void Start()
     {
-        playerHealth = FindObjectOfType<PlayerHealth>();
-        lastHP = playerHealth.currentHP;
+        playerStats = FindObjectOfType<PlayerStats>();
+        lastHP = playerStats.currentHP;
+        lastArmor = playerStats.currentArmor;
 
         // 시작 시 투명
         Color c = vignetteImage.color;
@@ -24,13 +26,19 @@ public class DamageVignette : MonoBehaviour
 
     void Update()
     {
-        // HP가 줄었으면 플래시
-        if (playerHealth.currentHP < lastHP)
+        // HP나 아머가 줄었으면 플래시
+        bool tookDamage = false;
+
+        if (playerStats.currentHP < lastHP) tookDamage = true;
+        if (playerStats.currentArmor < lastArmor) tookDamage = true;
+
+        if (tookDamage)
         {
             StopAllCoroutines();
             StartCoroutine(Flash());
         }
-        lastHP = playerHealth.currentHP;
+        lastHP = playerStats.currentHP;
+        lastArmor = playerStats.currentArmor;
     }
 
     IEnumerator Flash()

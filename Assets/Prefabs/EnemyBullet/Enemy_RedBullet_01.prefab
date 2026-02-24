@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6362447192439113107}
   - component: {fileID: -5558481777769867470}
   - component: {fileID: -6341514742792699807}
-  m_Layer: 11
+  m_Layer: 10
   m_Name: Enemy_RedBullet_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 923858439
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5982969318248422311, guid: 6d7411678563a544cadea86907e5e0f6, type: 3}

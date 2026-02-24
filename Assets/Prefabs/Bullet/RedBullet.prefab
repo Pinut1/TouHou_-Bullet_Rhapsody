@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 6362447192439113107}
   - component: {fileID: -5558481777769867470}
   - component: {fileID: 7921318759479519083}
-  m_Layer: 12
+  m_Layer: 9
   m_Name: RedBullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

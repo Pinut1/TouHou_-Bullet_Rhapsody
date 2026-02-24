@@ -1,42 +1,46 @@
 using UnityEngine;
 
-[System.Serializable]
-public class LootEntry
-{
-    public ItemData item;
-    public int weight = 10;  // 가중치 (높을수록 자주 나옴)
-}
-
 public class RewardManager : MonoBehaviour
 {
-    public LootEntry[] lootTable;  // 가중치 테이블
+    public static RewardManager Instance { get; private set; }
 
-    public void SpawnReward(Vector3 position)
+    void Awake()
     {
-        if (lootTable == null || lootTable.Length == 0) return;
-
-        // 가중치 합산
-        int totalWeight = 0;
-        foreach (var entry in lootTable)
-            totalWeight += entry.weight;
-
-        // 랜덤 뽑기
-        int roll = Random.Range(0, totalWeight);
-        int cumulative = 0;
-
-        foreach (var entry in lootTable)
+        if (Instance == null)
         {
-            cumulative += entry.weight;
-            if (roll < cumulative)
-            {
-                Debug.Log("보상: " + entry.item.itemName + " (확률 " + 
-                    (entry.weight * 100f / totalWeight).ToString("F1") + "%)");
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
-                GameObject pickup = Instantiate(entry.item.worldPrefab, position, Quaternion.identity);
-                pickup.GetComponent<ItemPickup>().itemData = entry.item;
-                return;
+    public void SpawnReward(LootTableData lootTableData, Vector3 position)
+    {
+        if (lootTableData == null)
+        {
+            Debug.LogWarning("보상 테이블 데이터가 설정되지 않았습니다.");
+            return;
+        }
+
+        ItemData droppedItem = lootTableData.GetRandomItem(); 
+
+        if (droppedItem != null && droppedItem.worldPrefab != null)
+        {
+            Debug.Log("보상 스폰됨: " + droppedItem.itemName);
+
+            GameObject pickup = Instantiate(droppedItem.worldPrefab, position, Quaternion.identity);
+            
+            ItemPickup itemPickup = pickup.GetComponent<ItemPickup>();
+            if (itemPickup != null)
+            {
+                itemPickup.itemData = droppedItem;
             }
+        }
+        else
+        {
+            Debug.LogWarning("드롭될 아이템이 없거나 프리팹이 연결되지 않았습니다.");
         }
     }
 }
-

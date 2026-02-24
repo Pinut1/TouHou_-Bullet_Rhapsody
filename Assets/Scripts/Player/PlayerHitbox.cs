@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class PlayerHitbox : MonoBehaviour
 {
-    private PlayerHealth playerHealth;
+    private PlayerStats playerStats;
     private PlayerController playerController;
 
     void Start()
     {
         // 부모에서 컴포넌트 가져오기
-        playerHealth = GetComponentInParent<PlayerHealth>();
+        playerStats = GetComponentInParent<PlayerStats>();
         playerController = GetComponentInParent<PlayerController>();
     }
 
@@ -19,9 +19,10 @@ public class PlayerHitbox : MonoBehaviour
 
         // 적 총알 피격
         EnemyBullet bullet = other.GetComponent<EnemyBullet>();
-        if (bullet != null)
+        if (bullet != null && playerStats != null)
         {
-            playerHealth.TakeDamage(bullet.damage);
+            // PlayerStats가 가지고 있는 TakeDamage (IDamageable 구현체) 호출
+            playerStats.TakeDamage(bullet.damage);
             Destroy(other.gameObject);
         }
     }
