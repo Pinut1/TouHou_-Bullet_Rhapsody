@@ -6,6 +6,10 @@ public class RoomController : MonoBehaviour
     public GameObject[] doors;           // 문 (닫을 것들)
     public EnemySpawner enemySpawner;    // 적 스폰 매니저
     
+    [Header("Reward Settings")]
+    public LootTableData roomLootTable;
+    public int rewardCount = 1;
+    
     private List<Enemy> enemies = new List<Enemy>();
     private bool isActive = false;
     private bool isCleared = false;
@@ -44,8 +48,15 @@ public class RoomController : MonoBehaviour
         Debug.Log("방 클리어! 문이 열립니다.");
         OpenDoors();
         
-        Vector3 rewardPosition = transform.position;
-        GetComponent<RewardManager>().SpawnReward(rewardPosition);     
+        Vector3 basePos = transform.position;
+        for (int i = 0; i < rewardCount; i++)
+        {
+            Vector3 spawnPos = basePos + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0f);
+            if(RewardManager.Instance != null && roomLootTable != null)
+            {
+                RewardManager.Instance.SpawnReward(roomLootTable, spawnPos);
+            }
+        }     
     }
 
     void OpenDoors()

@@ -13,9 +13,21 @@ public class ItemData : ScriptableObject
     public Sprite itemIcon;
     public ItemType itemType;
     public int itemValue;
+
+    public ItemRarity rarity;  // 희귀도 추가
+
+    public enum ItemRarity
+    {
+        Common,
+        Rare,
+        SuperRare,
+        Unique
+    }
+
     public enum ItemType
     {
         Health,
+        Armor,
         Key,
         Bomb,
         Stamina,
@@ -27,6 +39,6 @@ public class ItemData : ScriptableObject
         Gold,
         Exp,
         Weapon,
-    }
 
+    }
 }

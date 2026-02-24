@@ -6,7 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
 
     [Header("References")]
-    public PlayerHealth playerHealth;
+    public PlayerStats playerStats;
     public GameObject gameOverPanel;  // 게임오버 UI 패널
 
     private bool isGameOver = false;
@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (!isGameOver && playerHealth.isDead)
+        if (!isGameOver && playerStats != null && playerStats.isDead)
         {
             GameOver();
         }

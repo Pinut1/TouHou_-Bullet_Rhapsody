@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7847650719409166763}
   - component: {fileID: 6217460955154831708}
-  - component: {fileID: 4304422494001205806}
   - component: {fileID: 5089812623554974636}
   - component: {fileID: 6927761285021110759}
+  - component: {fileID: -5923289500747033667}
   m_Layer: 8
   m_Name: Bomber_Enemy_01
   m_TagString: Enemy
@@ -94,25 +94,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4304422494001205806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3988318563452546822}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce9339e5e434dde4882f2904936f86e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SuicideBomber
-  maxHealth: 100
-  moveSpeed: 2.5
-  explosionRange: 0.6
-  fuseTime: 1
-  explosionDamage: 2
-  detectRange: 2
-  fuseRange: 0.8
 --- !u!50 &5089812623554974636
 Rigidbody2D:
   serializedVersion: 5
@@ -209,3 +190,17 @@ PolygonCollider2D:
       - {x: 0.32, y: -0.53}
       - {x: 0.29999998, y: -0.42}
   m_UseDelaunayMesh: 1
+--- !u!114 &-5923289500747033667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3988318563452546822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e450d28c9059d4c9419ca3985d1ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 11400000, guid: f3681d07bf51ea441be21093a9ac8e56, type: 2}
+  maxHealth: 0

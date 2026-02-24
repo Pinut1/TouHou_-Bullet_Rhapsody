@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6833050657639187826}
   - component: {fileID: 2486494975127387136}
-  - component: {fileID: 4660076046304135627}
   - component: {fileID: 8835768645585708395}
   - component: {fileID: 8236066145045176470}
+  - component: {fileID: 1067006959495999805}
   m_Layer: 8
   m_Name: Nomal_Enemy_01
   m_TagString: Enemy
@@ -94,24 +94,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4660076046304135627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7187655667436054278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 356df4acb872e9443bad6b0b65ec5aee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootingEnemy
-  maxHealth: 100
-  bulletPrefab: {fileID: 9067202916627406737, guid: 7d8d7fa33681d2445b8db99806db2e0a, type: 3}
-  fireRate: 2
-  bulletSpeed: 5
-  moveSpeed: 2
-  moveChangeTime: 2
 --- !u!60 &8835768645585708395
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -194,3 +176,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &1067006959495999805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7187655667436054278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e450d28c9059d4c9419ca3985d1ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 11400000, guid: cbec62a53dfe22744bda7cd87150a56a, type: 2}
+  maxHealth: 0

@@ -36,8 +36,13 @@ public class ItemPickup : MonoBehaviour
             }
             else if (itemData.itemType == ItemData.ItemType.Health)
             {
-                PlayerHealth playerHealth = triggerInfo.GetComponent<PlayerHealth>();
-                playerHealth.Heal(itemData.itemValue);
+                PlayerStats playerStats = triggerInfo.GetComponent<PlayerStats>();
+                if(playerStats != null) playerStats.Heal(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Armor)
+            {
+                PlayerStats playerStats = triggerInfo.GetComponent<PlayerStats>();
+                if(playerStats != null) playerStats.AddArmor(itemData.itemValue);
             }
             else if (itemData.itemType == ItemData.ItemType.Speed)
             {

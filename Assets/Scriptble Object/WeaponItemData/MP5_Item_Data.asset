@@ -17,5 +17,6 @@ MonoBehaviour:
   itemName: MP5
   itemDescription: "\uC544\uC8FC \uAD50\uACFC\uC11C\uC801\uC778 \uAE30\uAD00\uB2E8\uCD1D\uC785\uB2C8\uB2E4"
   itemIcon: {fileID: -8311462050207677797, guid: e59c3f8c6cd838e47bf58be270befa83, type: 3}
-  itemType: 11
+  itemType: 12
   itemValue: 100
+  rarity: 0
