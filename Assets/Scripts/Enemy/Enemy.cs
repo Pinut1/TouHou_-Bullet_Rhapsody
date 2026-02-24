@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
     [Header("데이터 에셋 연결")]
     public EnemyData data;
@@ -130,6 +130,7 @@ public class Enemy : MonoBehaviour
         {
             isTriggered = true;
             rb.linearVelocity = Vector2.zero;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll; // 폭발 중에는 밀리지 않도록 완전 고정!
             StartCoroutine(ExplodeSequence());
         }
     }
@@ -235,13 +236,28 @@ public class Enemy : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        if (data != null && data.enemyType == EnemyType.Chaser)
+        // Chaser뿐만 아니라, 모든 몹이 몸통 박치기 데미지를 주도록 변경
+        if (data != null && data.contactDamage > 0)
         {
             if (other.gameObject.CompareTag("Player"))
             {
                 PlayerStats ps = other.gameObject.GetComponent<PlayerStats>();
                 if (ps != null)
                     ps.TakeDamage(data.contactDamage);
+            }
+        }
+    }
+
+    void OnCollisionStay2D(Collision2D other)
+    {
+        // 계속 비비고 있을 때 무적 시간이 끝나면 연타로 맞도록 Stay 추가
+        if (data != null && data.contactDamage > 0)
+        {
+            if (other.gameObject.CompareTag("Player"))
+            {
+                PlayerStats ps = other.gameObject.GetComponent<PlayerStats>();
+                if (ps != null)
+                    ps.TakeDamage(data.contactDamage); // TakeDamage 안에 무적 시간 처리가 있어서 연타 방지됨
             }
         }
     }

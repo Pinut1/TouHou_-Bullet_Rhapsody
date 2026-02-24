@@ -45,6 +45,7 @@ public class WeaponData : ScriptableObject
         LaserRifle,
         PlasmaRifle,
         Railgun,
-        Minigun
+        Minigun,
+        Granade
     }
 }

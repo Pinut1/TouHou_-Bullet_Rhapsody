@@ -1,0 +1,2432 @@
+fileFormatVersion: 2
+guid: 146b3fe45261f684497843a1298c700a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7480238246606924610
+    second: WeaponSprite_New_0
+  - first:
+      213: -6170849103229678751
+    second: WeaponSprite_New_1
+  - first:
+      213: 7411212138847409198
+    second: WeaponSprite_New_2
+  - first:
+      213: -6298363363408925242
+    second: WeaponSprite_New_3
+  - first:
+      213: -5872123120304501927
+    second: WeaponSprite_New_4
+  - first:
+      213: -8756458991582501657
+    second: WeaponSprite_New_5
+  - first:
+      213: 765823190277912471
+    second: WeaponSprite_New_6
+  - first:
+      213: -3034092285124229097
+    second: WeaponSprite_New_7
+  - first:
+      213: 7404969608771846328
+    second: WeaponSprite_New_8
+  - first:
+      213: -6162991525751085781
+    second: WeaponSprite_New_9
+  - first:
+      213: 4523603695741281463
+    second: WeaponSprite_New_10
+  - first:
+      213: -6051533763188832257
+    second: WeaponSprite_New_11
+  - first:
+      213: -6173717609215548316
+    second: WeaponSprite_New_12
+  - first:
+      213: 7463273222763591987
+    second: WeaponSprite_New_13
+  - first:
+      213: -3890426037940705575
+    second: WeaponSprite_New_14
+  - first:
+      213: 786739224037296558
+    second: WeaponSprite_New_15
+  - first:
+      213: 4001055684371245010
+    second: WeaponSprite_New_16
+  - first:
+      213: 1522479619120045531
+    second: WeaponSprite_New_17
+  - first:
+      213: -1668556439594592475
+    second: WeaponSprite_New_18
+  - first:
+      213: 7172512175753937572
+    second: WeaponSprite_New_19
+  - first:
+      213: -871409605997856761
+    second: WeaponSprite_New_20
+  - first:
+      213: -8105947768722522149
+    second: WeaponSprite_New_21
+  - first:
+      213: 2535020648690750249
+    second: WeaponSprite_New_22
+  - first:
+      213: 4404107090540404076
+    second: WeaponSprite_New_23
+  - first:
+      213: -2832316927180175384
+    second: WeaponSprite_New_24
+  - first:
+      213: 685026814008755725
+    second: WeaponSprite_New_25
+  - first:
+      213: 8472749456505069946
+    second: WeaponSprite_New_26
+  - first:
+      213: -369246673079911420
+    second: WeaponSprite_New_27
+  - first:
+      213: -289419378900463330
+    second: WeaponSprite_New_28
+  - first:
+      213: 7377976960673087370
+    second: WeaponSprite_New_29
+  - first:
+      213: 8254325248194824905
+    second: WeaponSprite_New_30
+  - first:
+      213: -1672127507298462124
+    second: WeaponSprite_New_31
+  - first:
+      213: -1005841742876406378
+    second: WeaponSprite_New_32
+  - first:
+      213: -4984527229295662746
+    second: WeaponSprite_New_33
+  - first:
+      213: 4699135822269227273
+    second: WeaponSprite_New_34
+  - first:
+      213: -669453075538595807
+    second: WeaponSprite_New_35
+  - first:
+      213: -8514477182591190333
+    second: WeaponSprite_New_36
+  - first:
+      213: 4325257896505832579
+    second: WeaponSprite_New_37
+  - first:
+      213: 4208969627282653510
+    second: WeaponSprite_New_38
+  - first:
+      213: 8379446274028532297
+    second: WeaponSprite_New_39
+  - first:
+      213: -2066050580216000770
+    second: WeaponSprite_New_40
+  - first:
+      213: -471971412937702668
+    second: WeaponSprite_New_41
+  - first:
+      213: -3892055429850759012
+    second: WeaponSprite_New_42
+  - first:
+      213: -5453071559285950373
+    second: WeaponSprite_New_43
+  - first:
+      213: 3970685930651832632
+    second: WeaponSprite_New_44
+  - first:
+      213: -8131326114887026736
+    second: WeaponSprite_New_45
+  - first:
+      213: 7423769879252124698
+    second: WeaponSprite_New_46
+  - first:
+      213: -5879840838170852125
+    second: WeaponSprite_New_47
+  - first:
+      213: 1003282445537741122
+    second: WeaponSprite_New_48
+  - first:
+      213: 5936625260667448012
+    second: WeaponSprite_New_49
+  - first:
+      213: 8811092372959834912
+    second: WeaponSprite_New_50
+  - first:
+      213: 3057850146905449209
+    second: WeaponSprite_New_51
+  - first:
+      213: 310764279114890614
+    second: WeaponSprite_New_52
+  - first:
+      213: -6473448369322315745
+    second: WeaponSprite_New_53
+  - first:
+      213: -1750091291487623670
+    second: WeaponSprite_New_54
+  - first:
+      213: 2462358982962901400
+    second: WeaponSprite_New_55
+  - first:
+      213: 637711728592170508
+    second: WeaponSprite_New_56
+  - first:
+      213: 1257436964840211497
+    second: WeaponSprite_New_57
+  - first:
+      213: -7538518552792870646
+    second: WeaponSprite_New_58
+  - first:
+      213: 6866996200798963340
+    second: WeaponSprite_New_59
+  - first:
+      213: 7562088513142458372
+    second: WeaponSprite_New_60
+  - first:
+      213: 5458368797285755399
+    second: WeaponSprite_New_61
+  - first:
+      213: -7828428445160901536
+    second: WeaponSprite_New_62
+  - first:
+      213: 6477389596605286705
+    second: WeaponSprite_New_63
+  - first:
+      213: 4334757914699301689
+    second: WeaponSprite_New_64
+  - first:
+      213: 9082871376084889311
+    second: WeaponSprite_New_65
+  - first:
+      213: 4174250352451092214
+    second: WeaponSprite_New_66
+  - first:
+      213: -1738325235431515689
+    second: WeaponSprite_New_67
+  - first:
+      213: -5328698152086933857
+    second: WeaponSprite_New_68
+  - first:
+      213: -367315924292242753
+    second: WeaponSprite_New_69
+  - first:
+      213: -6036029381775749869
+    second: WeaponSprite_New_70
+  - first:
+      213: 4769192107349811391
+    second: WeaponSprite_New_71
+  - first:
+      213: 8239488023331560228
+    second: WeaponSprite_New_72
+  - first:
+      213: 2636742381563325446
+    second: WeaponSprite_New_73
+  - first:
+      213: 5074885693430959630
+    second: WeaponSprite_New_74
+  - first:
+      213: 5568114250460019831
+    second: WeaponSprite_New_75
+  - first:
+      213: -4544190819979527568
+    second: WeaponSprite_New_76
+  - first:
+      213: -625180836219317628
+    second: WeaponSprite_New_77
+  - first:
+      213: -6439922843677490518
+    second: WeaponSprite_New_78
+  - first:
+      213: -8072532019722321048
+    second: WeaponSprite_New_79
+  - first:
+      213: -3985468249629412584
+    second: WeaponSprite_New_80
+  - first:
+      213: 587729374233260322
+    second: WeaponSprite_New_81
+  - first:
+      213: 91830726246711116
+    second: WeaponSprite_New_82
+  - first:
+      213: 6642040460743870289
+    second: WeaponSprite_New_83
+  - first:
+      213: -306855729015616046
+    second: WeaponSprite_New_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WeaponSprite_New_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 340
+        width: 26
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb414bb52fad03890800000000000000
+      internalID: -7480238246606924610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 340
+        width: 31
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b05776f6dbc5aa0800000000000000
+      internalID: -6170849103229678751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_2
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 340
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24101b8c2ae9d660800000000000000
+      internalID: 7411212138847409198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_3
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 340
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd2da124e7b798a0800000000000000
+      internalID: -6298363363408925242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_4
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 340
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b44e84227028ea0800000000000000
+      internalID: -5872123120304501927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_5
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 340
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4237cd0feca7680800000000000000
+      internalID: -8756458991582501657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_6
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 340
+        width: 34
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79775415220c0aa00800000000000000
+      internalID: 765823190277912471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 340
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718ca69542db4e5d0800000000000000
+      internalID: -3034092285124229097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_8
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 366
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0c86f30acb3c660800000000000000
+      internalID: 7404969608771846328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_9
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 371
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b252dd93cd7a87aa0800000000000000
+      internalID: -6162991525751085781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_10
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 371
+        width: 40
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4ad4d189117ce30800000000000000
+      internalID: 4523603695741281463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_11
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 356
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7c8d2da12a40ca0800000000000000
+      internalID: -6051533763188832257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_12
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 366
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464222f4b8c825aa0800000000000000
+      internalID: -6173717609215548316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_13
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 366
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3393288347fd29760800000000000000
+      internalID: 7463273222763591987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_14
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 366
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d62d9f712e620ac0800000000000000
+      internalID: -3890426037940705575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_15
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 371
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea90c9be72f0bea00800000000000000
+      internalID: 786739224037296558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_16
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 338
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7618942fa968730800000000000000
+      internalID: 4001055684371245010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_17
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 340
+        width: 53
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd1c6ba52fe02510800000000000000
+      internalID: 1522479619120045531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_18
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 340
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527164232c818d8e0800000000000000
+      internalID: -1668556439594592475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_19
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 346
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a24afe72d1e98360800000000000000
+      internalID: 7172512175753937572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_20
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 347
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70872ac849128e3f0800000000000000
+      internalID: -871409605997856761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_21
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 347
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf7c659373e18f80800000000000000
+      internalID: -8105947768722522149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_22
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 347
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9231e7f49d33e2320800000000000000
+      internalID: 2535020648690750249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_23
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 346
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d907c90188e1d30800000000000000
+      internalID: 4404107090540404076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 307
+        width: 51
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e78910d2c691b8d0800000000000000
+      internalID: -2832316927180175384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_25
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 303
+        width: 44
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d060c960244b18900800000000000000
+      internalID: 685026814008755725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_26
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 303
+        width: 75
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a716ed97db0459570800000000000000
+      internalID: 8472749456505069946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_27
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 307
+        width: 96
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cb3907b1c20eaf0800000000000000
+      internalID: -369246673079911420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_28
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 307
+        width: 103
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e111689bb96cbfbf0800000000000000
+      internalID: -289419378900463330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_29
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 310
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f7fed94f6d36660800000000000000
+      internalID: 7377976960673087370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_30
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 310
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cac03774114d8270800000000000000
+      internalID: 8254325248194824905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_31
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 316
+        width: 40
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456d05434e86bc8e0800000000000000
+      internalID: -1672127507298462124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_32
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 319
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d879793488a02f0800000000000000
+      internalID: -1005841742876406378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_33
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 325
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669e194e4e663dab0800000000000000
+      internalID: -4984527229295662746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_34
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 310
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901abad122fa63140800000000000000
+      internalID: 4699135822269227273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_35
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 325
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 120bab689ff95b6f0800000000000000
+      internalID: -669453075538595807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_36
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 291
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cabb733d1086d980800000000000000
+      internalID: -8514477182591190333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_37
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 291
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384fe230427660c30800000000000000
+      internalID: 4325257896505832579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_38
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 303
+        width: 34
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64147907393496a30800000000000000
+      internalID: 4208969627282653510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_39
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 291
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942f0f17df5c94470800000000000000
+      internalID: 8379446274028532297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_40
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 291
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe4c3691f9e353e0800000000000000
+      internalID: -2066050580216000770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_41
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 310
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f285b320883379f0800000000000000
+      internalID: -471971412937702668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_42
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 297
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c908d912534acf9c0800000000000000
+      internalID: -3892055429850759012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_43
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 241
+        width: 41
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58b9f5fe4cc254b0800000000000000
+      internalID: -5453071559285950373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_44
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 291
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831d42bf0d5ba1730800000000000000
+      internalID: 3970685930651832632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_45
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 276
+        width: 37
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d73d49eaf9b72f80800000000000000
+      internalID: -8131326114887026736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_46
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 272
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1441135f57860760800000000000000
+      internalID: 7423769879252124698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_47
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 272
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4cdf019eb966ea0800000000000000
+      internalID: -5879840838170852125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_48
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 276
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24989af81106ced00800000000000000
+      internalID: 1003282445537741122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_49
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 276
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccaa1b29831236250800000000000000
+      internalID: 5936625260667448012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 241
+        width: 51
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023bc6d74d9474a70800000000000000
+      internalID: 8811092372959834912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_51
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 241
+        width: 75
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2eca6e18aaf6a20800000000000000
+      internalID: 3057850146905449209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_52
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 254
+        width: 72
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67df581277e005400800000000000000
+      internalID: 310764279114890614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_53
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 254
+        width: 81
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1036b28101b926a0800000000000000
+      internalID: -6473448369322315745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_54
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 257
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0620662e3d66b7e0800000000000000
+      internalID: -1750091291487623670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_55
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 254
+        width: 53
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891fef8e27e0c2220800000000000000
+      internalID: 2462358982962901400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_56
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 257
+        width: 46
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e26db307b99d800800000000000000
+      internalID: 637711728592170508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_57
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 241
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9240fb0e140537110800000000000000
+      internalID: 1257436964840211497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_58
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 241
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01d618215dc16790800000000000000
+      internalID: -7538518552792870646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_59
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 85
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86449669a87c4f50800000000000000
+      internalID: 6866996200798963340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_60
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 192
+        width: 87
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4080be1ef6fe1f860800000000000000
+      internalID: 7562088513142458372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_61
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 142
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a2b4f508500cb40800000000000000
+      internalID: 5458368797285755399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_62
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 192
+        width: 125
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 064fe905ec5db5390800000000000000
+      internalID: -7828428445160901536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_63
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 192
+        width: 115
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1390879f48f44e950800000000000000
+      internalID: 6477389596605286705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_64
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 192
+        width: 150
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93307fc5b57282c30800000000000000
+      internalID: 4334757914699301689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 142
+        width: 110
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde6a18b467dc0e70800000000000000
+      internalID: 9082871376084889311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_66
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 158
+        width: 69
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe7565549aede930800000000000000
+      internalID: 4174250352451092214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_67
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 93
+        width: 161
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9d10e886a30e7e0800000000000000
+      internalID: -1738325235431515689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_68
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 161
+        width: 96
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ee3996349ac06b0800000000000000
+      internalID: -5328698152086933857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 92
+        width: 97
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2773cec1807eaf0800000000000000
+      internalID: -367315924292242753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_70
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 93
+        width: 103
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d8f6de147bb3ca0800000000000000
+      internalID: -6036029381775749869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_71
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 111
+        width: 96
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0ae2014f29f2240800000000000000
+      internalID: 4769192107349811391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 44
+        width: 54
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b53c9d3ba885270800000000000000
+      internalID: 8239488023331560228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_73
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 44
+        width: 69
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cac49d937979420800000000000000
+      internalID: 2636742381563325446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_74
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 44
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e0aa876ad9d6640800000000000000
+      internalID: 5074885693430959630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_75
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 44
+        width: 69
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cb57fd86ae54d40800000000000000
+      internalID: 5568114250460019831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_76
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 44
+        width: 85
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a778f768acfe0c0800000000000000
+      internalID: -4544190819979527568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_77
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 44
+        width: 87
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48214c08759e257f0800000000000000
+      internalID: -625180836219317628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_78
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 39
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa20ea93b4cc0a6a0800000000000000
+      internalID: -6439922843677490518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_79
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 83
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8630c7ee5ea98ff80800000000000000
+      internalID: -8072532019722321048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_80
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 0
+        width: 51
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813bd3d2eb5c0b8c0800000000000000
+      internalID: -3985468249629412584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_81
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 0
+        width: 50
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2217c3f70c8082800800000000000000
+      internalID: 587729374233260322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_82
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 0
+        width: 51
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4fb6691f8f364100800000000000000
+      internalID: 91830726246711116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_83
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 97
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1570966ab944d2c50800000000000000
+      internalID: 6642040460743870289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_84
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 0
+        width: 41
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd0bba1754ddbbf0800000000000000
+      internalID: -306855729015616046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_85
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 92
+        width: 92
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 328f78f85280be44aabb457ba7f8970f
+      internalID: -1572631190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_86
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1747592615816b848abc45d2bb4029b4
+      internalID: -1428511361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_87
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 0
+        width: 50
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38657b8847c72934795a5eec652a98d9
+      internalID: -273074186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponSprite_New_88
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 0
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c0297da135816848ab2b60e72b71997
+      internalID: 312844107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e397b8284f85c9d47be911aaf4c6e64a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WeaponSprite_New_0: -7480238246606924610
+      WeaponSprite_New_1: -6170849103229678751
+      WeaponSprite_New_10: 4523603695741281463
+      WeaponSprite_New_11: -6051533763188832257
+      WeaponSprite_New_12: -6173717609215548316
+      WeaponSprite_New_13: 7463273222763591987
+      WeaponSprite_New_14: -3890426037940705575
+      WeaponSprite_New_15: 786739224037296558
+      WeaponSprite_New_16: 4001055684371245010
+      WeaponSprite_New_17: 1522479619120045531
+      WeaponSprite_New_18: -1668556439594592475
+      WeaponSprite_New_19: 7172512175753937572
+      WeaponSprite_New_2: 7411212138847409198
+      WeaponSprite_New_20: -871409605997856761
+      WeaponSprite_New_21: -8105947768722522149
+      WeaponSprite_New_22: 2535020648690750249
+      WeaponSprite_New_23: 4404107090540404076
+      WeaponSprite_New_24: -2832316927180175384
+      WeaponSprite_New_25: 685026814008755725
+      WeaponSprite_New_26: 8472749456505069946
+      WeaponSprite_New_27: -369246673079911420
+      WeaponSprite_New_28: -289419378900463330
+      WeaponSprite_New_29: 7377976960673087370
+      WeaponSprite_New_3: -6298363363408925242
+      WeaponSprite_New_30: 8254325248194824905
+      WeaponSprite_New_31: -1672127507298462124
+      WeaponSprite_New_32: -1005841742876406378
+      WeaponSprite_New_33: -4984527229295662746
+      WeaponSprite_New_34: 4699135822269227273
+      WeaponSprite_New_35: -669453075538595807
+      WeaponSprite_New_36: -8514477182591190333
+      WeaponSprite_New_37: 4325257896505832579
+      WeaponSprite_New_38: 4208969627282653510
+      WeaponSprite_New_39: 8379446274028532297
+      WeaponSprite_New_4: -5872123120304501927
+      WeaponSprite_New_40: -2066050580216000770
+      WeaponSprite_New_41: -471971412937702668
+      WeaponSprite_New_42: -3892055429850759012
+      WeaponSprite_New_43: -5453071559285950373
+      WeaponSprite_New_44: 3970685930651832632
+      WeaponSprite_New_45: -8131326114887026736
+      WeaponSprite_New_46: 7423769879252124698
+      WeaponSprite_New_47: -5879840838170852125
+      WeaponSprite_New_48: 1003282445537741122
+      WeaponSprite_New_49: 5936625260667448012
+      WeaponSprite_New_5: -8756458991582501657
+      WeaponSprite_New_50: 8811092372959834912
+      WeaponSprite_New_51: 3057850146905449209
+      WeaponSprite_New_52: 310764279114890614
+      WeaponSprite_New_53: -6473448369322315745
+      WeaponSprite_New_54: -1750091291487623670
+      WeaponSprite_New_55: 2462358982962901400
+      WeaponSprite_New_56: 637711728592170508
+      WeaponSprite_New_57: 1257436964840211497
+      WeaponSprite_New_58: -7538518552792870646
+      WeaponSprite_New_59: 6866996200798963340
+      WeaponSprite_New_6: 765823190277912471
+      WeaponSprite_New_60: 7562088513142458372
+      WeaponSprite_New_61: 5458368797285755399
+      WeaponSprite_New_62: -7828428445160901536
+      WeaponSprite_New_63: 6477389596605286705
+      WeaponSprite_New_64: 4334757914699301689
+      WeaponSprite_New_65: 9082871376084889311
+      WeaponSprite_New_66: 4174250352451092214
+      WeaponSprite_New_67: -1738325235431515689
+      WeaponSprite_New_68: -5328698152086933857
+      WeaponSprite_New_69: -367315924292242753
+      WeaponSprite_New_7: -3034092285124229097
+      WeaponSprite_New_70: -6036029381775749869
+      WeaponSprite_New_71: 4769192107349811391
+      WeaponSprite_New_72: 8239488023331560228
+      WeaponSprite_New_73: 2636742381563325446
+      WeaponSprite_New_74: 5074885693430959630
+      WeaponSprite_New_75: 5568114250460019831
+      WeaponSprite_New_76: -4544190819979527568
+      WeaponSprite_New_77: -625180836219317628
+      WeaponSprite_New_78: -6439922843677490518
+      WeaponSprite_New_79: -8072532019722321048
+      WeaponSprite_New_8: 7404969608771846328
+      WeaponSprite_New_80: -3985468249629412584
+      WeaponSprite_New_81: 587729374233260322
+      WeaponSprite_New_82: 91830726246711116
+      WeaponSprite_New_83: 6642040460743870289
+      WeaponSprite_New_84: -306855729015616046
+      WeaponSprite_New_85: -1572631190
+      WeaponSprite_New_86: -1428511361
+      WeaponSprite_New_87: -273074186
+      WeaponSprite_New_88: 312844107
+      WeaponSprite_New_9: -6162991525751085781
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

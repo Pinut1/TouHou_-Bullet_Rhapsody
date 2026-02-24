@@ -27,5 +27,5 @@ MonoBehaviour:
   detectRange: 4
   fuseRange: 1
   fuseTime: 2
-  explosionRange: 2
+  explosionRange: 1
   explosionDamage: 1

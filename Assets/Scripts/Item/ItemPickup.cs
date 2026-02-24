@@ -48,6 +48,21 @@ public class ItemPickup : MonoBehaviour
             {
                 // 속도 증가 로직
             }
+            else if (itemData.itemType == ItemData.ItemType.Bomb)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddBomb(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Key)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddKey(itemData.itemValue);
+            }
+            else if (itemData.itemType == ItemData.ItemType.Gold)
+            {
+                PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
+                inventory.AddGold(itemData.itemValue);
+            }
             Destroy(gameObject);
         }
     }
