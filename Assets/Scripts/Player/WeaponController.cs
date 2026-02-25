@@ -43,7 +43,10 @@ public class WeaponController : MonoBehaviour
     
     void Update()
     {
-        
+        // 컷씬 연출 중에는 조준 및 사격 무시
+        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
+            return;
+
         RotateTowardsMouse();
         UpdateSorting();
         Shoot();

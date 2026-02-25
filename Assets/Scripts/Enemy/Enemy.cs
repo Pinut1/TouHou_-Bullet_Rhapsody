@@ -83,7 +83,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
         if (rb != null)
         {
-            rb.linearVelocity = moveDirection * data.moveSpeed;
+            rb.AddForce((moveDirection * data.moveSpeed - rb.linearVelocity) * 10f);
         }
     }
 
@@ -119,11 +119,11 @@ public class Enemy : MonoBehaviour, IDamageable
         if (dist <= data.detectRange)
         {
             Vector2 direction = (player.position - transform.position).normalized;
-            rb.linearVelocity = direction * data.moveSpeed;
+            rb.AddForce((direction * data.moveSpeed - rb.linearVelocity) * 10f);
         }
         else
         {
-            rb.linearVelocity = Vector2.zero;
+            rb.AddForce((Vector2.zero - rb.linearVelocity) * 10f);
         }
 
         if (dist <= data.fuseRange)
@@ -138,7 +138,7 @@ public class Enemy : MonoBehaviour, IDamageable
     private void UpdateChaser()
     {
         Vector2 direction = (player.position - transform.position).normalized;
-        rb.linearVelocity = direction * data.moveSpeed;
+        rb.AddForce((direction * data.moveSpeed - rb.linearVelocity) * 10f);
     }
 
     private void ShootSingle()

@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Stage_1_Bosses
   m_EditorClassIdentifier: Assembly-CSharp::StageData
   stageName: 
-  enemyPrefabs:
-  - {fileID: 7802484708937965921, guid: b1fe3e0b822ba5749be4e6f2532bb8b8, type: 3}
+  enemyPrefabs: []
   minEnemies: 1
-  maxEnemies: 2
+  maxEnemies: 1
   healthMultiplier: 1

@@ -56,6 +56,14 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // 컷씬 연출 중에는 입력 무시
+        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
+        {
+            moveInput = Vector2.zero;
+            UpdateAnimation();
+            return;
+        }
+
         // Legacy Input
         float x = Input.GetAxisRaw("Horizontal");
         float y = Input.GetAxisRaw("Vertical");
