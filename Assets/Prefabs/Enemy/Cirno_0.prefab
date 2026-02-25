@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 879038957081717161}
   - component: {fileID: 9220453131176130291}
   - component: {fileID: 6090852965434551576}
-  - component: {fileID: 392113537919282396}
   - component: {fileID: 527796621922211172}
   - component: {fileID: 4478410128202183516}
+  - component: {fileID: 9175901217081408720}
+  - component: {fileID: -4000516752675522309}
   m_Layer: 8
   m_Name: Cirno_0
   m_TagString: Enemy
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -12.55, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -117,27 +118,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &392113537919282396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7802484708937965921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddddb27213940a4449bfe85d099abb53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
-  bossName: "\uCE58\uB974\uB178"
-  maxHP: 1000
-  currentHP: 0
-  isDead: 0
-  moveSpeed: 2
-  maintainDistance: 5
-  iceBulletPrefab: {fileID: 9067202916627406737, guid: 9bb10c2dae3efba4aa0c97878d3f88f5, type: 3}
-  warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
-  slowPuddlePrefab: {fileID: 5490350932396209358, guid: c0a6fa25bdee3784989693708875da6d, type: 3}
 --- !u!60 &527796621922211172
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -199,7 +179,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7802484708937965921}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -218,3 +198,88 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &9175901217081408720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7802484708937965921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec841a1360d0831498388ca0e2a90f21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
+  maxHP: 1100
+  moveSpeed: 2.5
+  phase2HPRatio: 0.5
+  phase2MoveSpeed: 3.5
+  preferredDist: 5
+  distDeadzone: 1.5
+  wallAvoidRadius: 1.5
+  patternCooldown: 1.5
+  icicleFallCount: 10
+  icicleFallInterval: 0.4
+  icicleFallRadius: 1.5
+  icicleWarningTime: 1
+  iciklePillarDuration: 0.5
+  puddleDuration: 10
+  icicleFallScale: 5
+  freezeBoltCount: 8
+  freezeBoltInterval: 0.3
+  freezeBoltSpeed: 8
+  lastBoltHomingRange: 20
+  burstShotCount: 3
+  burstBulletsPerShot: 5
+  burstSpread: 60
+  burstBulletSpeed: 6
+  burstInterval: 0.55
+  novaLayers: 4
+  novaBulletsPerLayer: 20
+  novaBaseSpeed: 1.5
+  novaSpeedPerLayer: 1
+  novaLayerDelay: 0.2
+  novaLayerAngleOffset: 5
+  novaFreezeDelay: 1
+  novaFrozenDuration: 2
+  novaCooldown: 2
+  novaHomingBurstCount: 3
+  novaHomingCount: 5
+  novaHomingSpread: 80
+  novaHomingSpeed: 3
+  novaHomingInterval: 0.8
+  novaHomingDelay: 0.2
+  novaHomingActivateDelay: 0.8
+  bounceLaserCount: 8
+  bounceLaserSpeed: 6
+  bounceLaserMaxBounces: 4
+  bounceLaserCooldown: 3
+  icicleRainInterval: 1.5
+  icicleRainRadius: 8
+  icicleRainScale: 1.5
+  icicleRainDuration: 5
+  slowPuddleDuration: 2
+  spellCardIllustration: {fileID: -1204523966424549860, guid: c0d35b42d397a894d94b3425d0220478, type: 3}
+  spellCardName: "\uB3D9\uBD80\uD638 \u300E\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988\u300F"
+  spellCardDisplayTime: 2.5
+  bgm: {fileID: -4000516752675522309}
+  iceBulletPrefab: {fileID: 9067202916627406737, guid: 9bb10c2dae3efba4aa0c97878d3f88f5, type: 3}
+  bounceLaserPrefab: {fileID: 7208301068037100116, guid: 9f913ab0cd0c42a4c9348eadc492ab54, type: 3}
+  warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
+  slowPuddlePrefab: {fileID: 5490350932396209358, guid: c0a6fa25bdee3784989693708875da6d, type: 3}
+--- !u!114 &-4000516752675522309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7802484708937965921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1584f67e0d0e7a74383f79d5352c9431, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossBGMController
+  bgmClip: {fileID: 8300000, guid: 79493ca567ef4a644abff72d9e62b105, type: 3}
+  targetVolume: 0.209
+  fadeInTime: 1
+  fadeOutTime: 2

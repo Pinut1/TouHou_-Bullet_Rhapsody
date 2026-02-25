@@ -24,11 +24,6 @@ public class BulletController : MonoBehaviour
 
     void Start()
     {
-        // Init이 안 불렸을 경우 기본값 (안전장치)
-        if (!isInitialized)
-        {
-            Init(10f, 2f, 10);
-        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
