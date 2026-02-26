@@ -40,7 +40,10 @@ public class GameDirector : MonoBehaviour
     public IEnumerator PlaySpellCardCutscene(Sprite illustration, string spellName, float duration)
     {
         IsCutscenePlaying = true;
-        Time.timeScale = 0f;
+
+        // Time.timeScale을 직접 건드리지 않고 TimeManager에 위임
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.SetCutscene(true);
         
         if (spellCardDisplay != null)
         {
@@ -52,18 +55,18 @@ public class GameDirector : MonoBehaviour
             Debug.LogWarning("[GameDirector] SpellCardDisplay UI가 연결되지 않았습니다.");
         }
 
-        // unscaledTime 기준 대기 (시간 정지 중에도 작동)
         yield return new WaitForSecondsRealtime(duration);
 
         if (spellCardDisplay != null)
         {
             spellCardDisplay.Hide();
-            // 완전히 페이드아웃 되도록 약간의 추가 대기 후 다시 꺼줌
             yield return new WaitForSecondsRealtime(0.5f);
             spellCardDisplay.gameObject.SetActive(false);
         }
 
-        Time.timeScale = 1f;
+        // TimeManager에 컷씬 종료 알림 → 불렛타임 중이었으면 자동 복구
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.SetCutscene(false);
         IsCutscenePlaying = false;
     }
 }

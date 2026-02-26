@@ -1,8 +1,9 @@
 using UnityEngine;
 using System.Collections;
 
-public abstract class Boss : MonoBehaviour, IDamageable
+public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 {
+    public bool IsDead => isDead;
     [Header("Base Stats")]
     public int maxHP = 1000;
     public float moveSpeed = 2f;
@@ -16,11 +17,21 @@ public abstract class Boss : MonoBehaviour, IDamageable
 
     protected virtual void Start()
     {
+        InitBoss();
+        StartCoroutine(BossLoop());
+    }
+
+    /// <summary>
+    /// 공통 초기화만 수행 (BossLoop 시작 X).
+    /// 서브클래스에서 BossLoop 핸들을 직접 저장하고 싶다면
+    /// base.Start() 대신 InitBoss()를 호출한 뒤 직접 StartCoroutine(BossLoop())하세요.
+    /// </summary>
+    protected void InitBoss()
+    {
         currentHP = maxHP;
         rb = GetComponent<Rigidbody2D>();
         rb.freezeRotation = true;
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        StartCoroutine(BossLoop());
     }
 
     protected virtual void Update()

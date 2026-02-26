@@ -22,9 +22,9 @@ public class BulletTimeGauge : MonoBehaviour
 
     void Update()
     {
-        if (TimeManager.instance == null) return;
+        if (TimeManager.Instance == null) return;
 
-        float ratio = TimeManager.instance.currentGauge / TimeManager.instance.maxGauge;
+        float ratio = TimeManager.Instance.currentGauge / TimeManager.Instance.maxGauge;
         gaugeSlider.value = ratio;
 
         // 게이지 30% 이하면 색상 경고

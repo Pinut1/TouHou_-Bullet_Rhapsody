@@ -14,8 +14,8 @@ public class RoomController : MonoBehaviour
     public LootTableData roomLootTable;
     public int rewardCount = 1;
     
-    private List<Enemy> enemies = new List<Enemy>();
-    private List<Boss>  bosses  = new List<Boss>();  // 보스방 지원
+    // 잡몹 + 보스 + 미니보스 모두 하나의 리스트로 관리
+    private List<ITrackableEnemy> trackedEnemies = new List<ITrackableEnemy>();
     private bool isActive = false;
     private bool isCleared = false;
 
@@ -28,17 +28,16 @@ public class RoomController : MonoBehaviour
     {
         if (!isActive || isCleared) return;
 
-        // 잡몹 + 보스 모두 처치됐는지 확인
+        // 모든 추적 대상이 죽었는지 한 번에 확인
         bool allDead = true;
-        foreach (Enemy enemy in enemies)
+        foreach (var enemy in trackedEnemies)
         {
-            if (enemy != null) { allDead = false; break; }
-        }
-        if (allDead)
-        {
-            foreach (Boss boss in bosses)
+            // Destroy된 MonoBehaviour는 == null로 비교 가능
+            MonoBehaviour mb = enemy as MonoBehaviour;
+            if (mb != null && !enemy.IsDead)
             {
-                if (boss != null) { allDead = false; break; }
+                allDead = false;
+                break;
             }
         }
 
@@ -85,12 +84,13 @@ public class RoomController : MonoBehaviour
         }
     }   
 
-    /// <summary>보스가 자신의 Start()에서 이 메서드를 호출해 클리어 조건에 등록합니다.</summary>
-    public void RegisterBoss(Boss boss)
+    /// <summary>
+    /// 잡몹, 보스, 미니보스 등 ITrackableEnemy를 구현한 모든 적을 등록합니다.
+    /// </summary>
+    public void RegisterEnemy(ITrackableEnemy enemy)
     {
-        if (boss != null && !bosses.Contains(boss))
-            bosses.Add(boss);
-        Debug.Log("[RoomController] 보스 등록: " + boss.name);
+        if (enemy != null && !trackedEnemies.Contains(enemy))
+            trackedEnemies.Add(enemy);
     }
 
     public void StartBattle()
@@ -101,25 +101,26 @@ public class RoomController : MonoBehaviour
         
         isActive = true;
 
-        // 잡몹 스폰
+        // 잡몹 스폰 → 리스트에 등록
         if (enemySpawner != null)
         {
-            enemies = enemySpawner.SpawnEnemies();
-            Debug.Log("적 " + enemies.Count + "마리 스폰!");
+            List<Enemy> spawned = enemySpawner.SpawnEnemies();
+            foreach (var enemy in spawned)
+                RegisterEnemy(enemy);
+            Debug.Log("적 " + spawned.Count + "마리 스폰!");
         }
 
-        // 보스 스폰 (프리팹이 연결된 경우에만)
+        // 보스 스폰 → 리스트에 등록
         if (bossPrefab != null)
         {
             Vector3    spawnPos = bossSpawnPoint != null ? bossSpawnPoint.position : transform.position;
             GameObject bossObj  = Instantiate(bossPrefab, spawnPos, Quaternion.identity);
 
-            // Boss 컴포넌트를 꺼내서 바로 등록 (Start() 보다 먼저 등록해 타이밍 문제 방지)
-            Boss boss = bossObj.GetComponent<Boss>();
-            if (boss != null) RegisterBoss(boss);
+            // ITrackableEnemy를 구현한 컴포넌트를 자동으로 찾아서 등록
+            ITrackableEnemy trackable = bossObj.GetComponent<ITrackableEnemy>();
+            if (trackable != null) RegisterEnemy(trackable);
         }
 
         CloseDoors();
     }
 }
-

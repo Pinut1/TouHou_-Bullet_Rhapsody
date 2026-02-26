@@ -1,8 +1,14 @@
 using UnityEngine;
 
+/// <summary>
+/// Time.timeScale을 제어하는 유일한 권한자.
+/// 다른 스크립트는 직접 Time.timeScale을 건드리지 않고,
+/// SetPaused / SetCutscene 등의 메서드를 호출하여 "요청"만 합니다.
+/// 우선순위: GamePaused > Cutscene > BulletTime > Normal
+/// </summary>
 public class TimeManager : MonoBehaviour
 {
-    public static TimeManager instance;
+    public static TimeManager Instance { get; private set; }
 
     [Header("Bullet Time")]
     public float maxGauge = 100f;
@@ -10,62 +16,91 @@ public class TimeManager : MonoBehaviour
     public float gaugeConsumeRate = 30f;
     public float bulletTimeScale = 0.3f;
 
-    public bool isBulletTime = false;
+    // 외부에서 읽기 전용으로 현재 상태 확인
+    public bool isBulletTime  { get; private set; }
+    public bool isCutscene    { get; private set; }
+    public bool isGamePaused  { get; private set; }
 
     private void Awake()
     {
-        if(instance == null)
-        {
-            instance = this;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+        Instance = this;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         currentGauge = maxGauge;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(Input.GetKey(KeyCode.LeftShift) && currentGauge > 0)
+        // 게임 일시정지 또는 컷씬 중에는 불렛타임 입력 무시
+        if (isGamePaused || isCutscene)
+            return;
+
+        if (Input.GetKey(KeyCode.LeftShift) && currentGauge > 0)
         {
-            if(!isBulletTime) StartBulletTime();
+            if (!isBulletTime)
+            {
+                isBulletTime = true;
+                ApplyTimeScale();
+            }
 
             currentGauge -= gaugeConsumeRate * Time.unscaledDeltaTime;
 
-            if(currentGauge <= 0 )
+            if (currentGauge <= 0)
             {
                 currentGauge = 0;
-                EndBulletTime();
+                isBulletTime = false;
+                ApplyTimeScale();
             }
         }
-        else if(isBulletTime)
+        else if (isBulletTime)
         {
-            EndBulletTime();
+            isBulletTime = false;
+            ApplyTimeScale();
         }
     }
 
-    void StartBulletTime()
+    // ── 외부에서 호출하는 메서드 ─────────────────
+
+    /// <summary>게임 일시정지 (게임오버 등) — 최고 우선순위</summary>
+    public void SetPaused(bool value)
     {
-        isBulletTime = true;
-        Time.timeScale = bulletTimeScale;
-        Time.fixedDeltaTime = Time.timeScale * 0.02f;
+        isGamePaused = value;
+        ApplyTimeScale();
     }
 
-    void EndBulletTime()
+    /// <summary>컷씬 연출 (스펠카드 등) — 두 번째 우선순위</summary>
+    public void SetCutscene(bool value)
     {
-        isBulletTime = false;
-        Time.timeScale = 1f;
-        Time.fixedDeltaTime = Time.timeScale * 0.02f;
-    }   
+        isCutscene = value;
+        ApplyTimeScale();
+    }
 
+    /// <summary>불렛타임 게이지 회복</summary>
     public void AddGauge(float amount)
     {
-        currentGauge = Mathf.Min(currentGauge + amount , maxGauge);
+        currentGauge = Mathf.Min(currentGauge + amount, maxGauge);
+    }
+
+    // ── 핵심: 우선순위에 따라 최종 timeScale 결정 ──
+
+    private void ApplyTimeScale()
+    {
+        if (isGamePaused)
+            Time.timeScale = 0f;
+        else if (isCutscene)
+            Time.timeScale = 0f;
+        else if (isBulletTime)
+            Time.timeScale = bulletTimeScale;
+        else
+            Time.timeScale = 1f;
+
+        Time.fixedDeltaTime = Time.timeScale * 0.02f;
     }
 }

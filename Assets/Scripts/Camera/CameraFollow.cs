@@ -1,9 +1,12 @@
 using UnityEngine;
 using System.Collections;
 
-public class CameraFallow : MonoBehaviour
+/// <summary>
+/// 플레이어 추적 카메라 + 화면 흔들림 효과
+/// </summary>
+public class CameraFollow : MonoBehaviour
 {
-    public static CameraFallow instance;
+    public static CameraFollow Instance { get; private set; }
 
     public Transform target;
     public float smoothSpeed = 0.125f;
@@ -13,7 +16,12 @@ public class CameraFallow : MonoBehaviour
 
     void Awake()
     {
-        instance = this;
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
     }
 
     void Start()

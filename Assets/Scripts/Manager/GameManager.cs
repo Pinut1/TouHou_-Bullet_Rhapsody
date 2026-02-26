@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager Instance { get; private set; }
 
     [Header("References")]
     public PlayerStats playerStats;
@@ -13,13 +13,18 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        instance = this;
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
     }
 
     void Start()
     {
         gameOverPanel.SetActive(false);
-        Time.timeScale = 1f;
+        // 초기 timeScale은 TimeManager가 관리
     }
 
     void Update()
@@ -33,19 +38,23 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         isGameOver = true;
-        Time.timeScale = 0f;  // 게임 일시정지
+        // Time.timeScale을 직접 건드리지 않고 TimeManager에 위임
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.SetPaused(true);
         gameOverPanel.SetActive(true);
     }
 
     public void Retry()
     {
-        Time.timeScale = 1f;
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.SetPaused(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()
     {
-        Time.timeScale = 1f;
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.SetPaused(false);
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #else

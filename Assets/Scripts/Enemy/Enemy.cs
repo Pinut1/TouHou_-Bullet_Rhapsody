@@ -1,8 +1,9 @@
 using UnityEngine;
 using System.Collections;
 
-public class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 {
+    public bool IsDead => currentHealth <= 0 || this == null;
     [Header("데이터 에셋 연결")]
     public EnemyData data;
     
@@ -229,7 +230,7 @@ public class Enemy : MonoBehaviour, IDamageable
     {
         StopAllCoroutines();
         // 적 처치 시 불렛타임 게이지 회복 (예제)
-        // if (TimeManager.instance != null) TimeManager.instance.AddGauge(15f);
+        // if (TimeManager.Instance != null) TimeManager.Instance.AddGauge(15f);
 
         Destroy(gameObject);
     }
