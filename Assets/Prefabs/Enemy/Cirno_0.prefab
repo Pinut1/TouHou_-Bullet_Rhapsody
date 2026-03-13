@@ -212,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
   maxHP: 1100
   moveSpeed: 2.5
+  bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
   phase2HPRatio: 0.5
   phase2MoveSpeed: 3.5
   preferredDist: 5

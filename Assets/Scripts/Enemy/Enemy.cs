@@ -1,13 +1,16 @@
 using UnityEngine;
 using System.Collections;
 
-public class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 {
     [Header("데이터 에셋 연결")]
     public EnemyData data;
     
     [HideInInspector]
     public int maxHealth;
+
+    // ITrackableEnemy
+    public bool IsDead => currentHealth <= 0;
     protected int currentHealth;
 
     private Transform player;

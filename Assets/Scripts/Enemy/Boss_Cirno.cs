@@ -90,14 +90,7 @@ public class Boss_Cirno : Boss
     [SerializeField] private float novaHomingDelay      = 0.3f; // 재가동 후 첫 버스트 딜레이
     [SerializeField] private float novaHomingActivateDelay = 0.5f; // 직진 후 꺾이기까지 대기 시간
 
-    // ─────────────────────────────────────────────
-    //  Inspector — 페이즈 2: 바운스 레이저
-    // ─────────────────────────────────────────────
-    [Header("페이즈 2: 바운스 레이저 (신규)")]
-    [SerializeField] private int   bounceLaserCount = 8;
-    [SerializeField] private float bounceLaserSpeed = 12f;
-    [SerializeField] private int   bounceLaserMaxBounces = 2;
-    [SerializeField] private float bounceLaserCooldown = 3f;
+
 
     // ─────────────────────────────────────────────
     //  Inspector — 페이즈 2: 아이시클 레인 (백그라운드)
@@ -124,7 +117,7 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     [Header("레퍼런스")]
     [SerializeField] private GameObject iceBulletPrefab;
-    [SerializeField] private GameObject bounceLaserPrefab; // 2페이즈 레이저 전용 프리팹
+
     [SerializeField] private GameObject warningCirclePrefab;
     [SerializeField] private GameObject slowPuddlePrefab;
 
@@ -341,19 +334,10 @@ public class Boss_Cirno : Boss
     {
         while (!isDead && currentPhase == 2)
         {
-            // 1. 프리즈 노바 패턴
             isExecutingPattern = true;
             yield return StartCoroutine(Phase2_FreezeNova());
             isExecutingPattern = false;
             yield return new WaitForSeconds(novaCooldown);
-
-            if (isDead) yield break;
-
-            // 2. 바운스 레이저 패턴
-            isExecutingPattern = true;
-            yield return StartCoroutine(Phase2_BounceLaser());
-            isExecutingPattern = false;
-            yield return new WaitForSeconds(bounceLaserCooldown);
         }
     }
 
@@ -593,39 +577,7 @@ public class Boss_Cirno : Boss
         }
     }
 
-    // ─────────────────────────────────────────────
-    //  페이즈 2: 다방향 바운스 레이저 (신규)
-    // ─────────────────────────────────────────────
-    private IEnumerator Phase2_BounceLaser()
-    {
-        Debug.Log("[치르노] 바운스 레이저 발사! " + bounceLaserCount);
-        float angleStep = 360f / bounceLaserCount;
-        
-        // 발사 기준 각도 (약간 회전 줘서 매번 패턴이 다르게)
-        float baseAngle = Random.Range(0f, 360f);
 
-        for (int i = 0; i < bounceLaserCount; i++)
-        {
-            Debug.Log("[치르노] 바운스 레이저 발사! " + bounceLaserCount);
-            float angle = baseAngle + (i * angleStep);
-            
-            // 기존 얼음탄 대신, 레이저 전용 프리팹 사용
-            GameObject b = base.FireBullet(bounceLaserPrefab, transform.position, angle, bounceLaserSpeed);
-
-            if (b != null && b.TryGetComponent<EnemyBullet>(out var eb))
-            {
-                // 벽에 특정 횟수만큼 튕김
-                eb.maxBounces = bounceLaserMaxBounces;
-                // 레이저 형식이므로 속도가 빠르고 멀리 가도록 lifetime 증가
-                eb.lifetime = 10f; 
-                
-                Debug.Log("[치르노] 바운스 레이저 튕김");
-            }
-        }
-
-        // 레이저 발사 직후 잠시 대기 (패턴의 여운)
-        yield return new WaitForSeconds(0.5f);
-    }
 
     // ─────────────────────────────────────────────
     //  유틸 — FireBullet (Boss.FireBullet 래핑)

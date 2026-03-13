@@ -3,7 +3,7 @@ using System.Collections;
 
 public class CameraFallow : MonoBehaviour
 {
-    public static CameraFallow instance;
+    public static CameraFallow Instance { get; private set; }
 
     public Transform target;
     public float smoothSpeed = 0.125f;
@@ -13,7 +13,8 @@ public class CameraFallow : MonoBehaviour
 
     void Awake()
     {
-        instance = this;
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        Instance = this;
     }
 
     void Start()
