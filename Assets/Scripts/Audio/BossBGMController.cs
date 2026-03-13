@@ -34,6 +34,14 @@ public class BossBGMController : MonoBehaviour
         StartCoroutine(FadeTo(targetVolume, fadeInTime));
     }
 
+    /// <summary>RoomController 등 외부에서 BossData의 클립을 넘겨 재생할 때 사용.</summary>
+    public void PlayBGM(AudioClip clip)
+    {
+        if (clip == null) return;
+        bgmClip = clip;
+        Play();
+    }
+
     public void FadeOut()
     {
         StopAllCoroutines();

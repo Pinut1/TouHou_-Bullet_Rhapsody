@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager Instance { get; private set; }
 
     [Header("References")]
     public PlayerStats playerStats;
@@ -13,7 +13,8 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
-        instance = this;
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        Instance = this;
     }
 
     void Start()

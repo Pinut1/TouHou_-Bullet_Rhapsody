@@ -24,7 +24,8 @@ public class RewardManager : MonoBehaviour
             return;
         }
 
-        ItemData droppedItem = lootTableData.GetRandomItem(); 
+        ItemData droppedItem = lootTableData.GetRandomItem();
+
 
         if (droppedItem != null && droppedItem.worldPrefab != null)
         {

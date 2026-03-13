@@ -16,11 +16,11 @@ public class GameOverUI : MonoBehaviour
 
     void OnRetry()
     {
-        GameManager.instance.Retry();
+        GameManager.Instance.Retry();
     }
 
     void OnQuit()
     {
-        GameManager.instance.QuitGame();
+        GameManager.Instance.QuitGame();
     }
 }

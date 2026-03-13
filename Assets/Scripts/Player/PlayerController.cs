@@ -48,8 +48,15 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // 불렛타임 속도 보정 (플레이어만 정상 속도로!)
-            float speedMultiplier = (Time.timeScale < 1f) ? (1f / Time.timeScale) : 1f;
+            float speedMultiplier = 1f;
+            if (Time.timeScale > 0f && Time.timeScale < 1f)
+            {
+                speedMultiplier = 1f / Time.timeScale;
+            }
+            else if (Time.timeScale == 0f)
+            {
+                speedMultiplier = 0f;
+            }
             rb.linearVelocity = moveInput * moveSpeed * speedMultiplier;
         }
     }

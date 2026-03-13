@@ -24,30 +24,32 @@ public class LootTableData : ScriptableObject
         for (int i = 0; i < lootTable.Length; i++)
         {
             var entry = lootTable[i];
-            int finalWeight = entry.weight;
-
-            if (entry.item != null)
+            
+            // 아이템이 비어있으면 가중치 0 처리하여 뽑히지 않게 함
+            if (entry.item == null)
             {
-                float luckMultiplier = 0f;
-                
-                switch (entry.item.rarity)
-                {
-                    case ItemData.ItemRarity.Common:
-                        luckMultiplier = 0f; 
-                        break;
-                    case ItemData.ItemRarity.Rare:
-                        luckMultiplier = 0.10f * playerLuck; 
-                        break;
-                    case ItemData.ItemRarity.SuperRare:
-                        luckMultiplier = 0.20f * playerLuck; 
-                        break;
-                    case ItemData.ItemRarity.Unique:
-                        luckMultiplier = 0.05f * playerLuck;
-                        break;
-                }
-                
-                finalWeight = Mathf.Max(1, Mathf.RoundToInt(entry.weight * (1f + luckMultiplier)));
+                currentWeights[i] = 0;
+                continue;
             }
+
+            float luckMultiplier = 0f;
+            switch (entry.item.rarity)
+            {
+                case ItemData.ItemRarity.Common:
+                    luckMultiplier = 0f; 
+                    break;
+                case ItemData.ItemRarity.Rare:
+                    luckMultiplier = 0.10f * playerLuck; 
+                    break;
+                case ItemData.ItemRarity.SuperRare:
+                    luckMultiplier = 0.20f * playerLuck; 
+                    break;
+                case ItemData.ItemRarity.Unique:
+                    luckMultiplier = 0.05f * playerLuck;
+                    break;
+            }
+            
+            int finalWeight = Mathf.Max(1, Mathf.RoundToInt(entry.weight * (1f + luckMultiplier)));
 
             currentWeights[i] = finalWeight;
             totalWeight += finalWeight;
