@@ -14,4 +14,8 @@ public class StageData : ScriptableObject
 
     [Header("난이도")]
     public float healthMultiplier = 1f;  // 1스테이지 = 1x, 2스테이지 = 1.5x
+
+    [Header("보스")]
+    [Tooltip("이 스테이지의 보스 데이터")]
+    public BossData stageBoss;
 }

@@ -49,7 +49,9 @@ public class PlayerController : MonoBehaviour
         else
         {
             // 불렛타임 속도 보정 (플레이어만 정상 속도로!)
-            float speedMultiplier = (Time.timeScale < 1f) ? (1f / Time.timeScale) : 1f;
+            // Mathf.Max로 timeScale 최솟값을 보장 → 0 나누기로 인한 Infinity/NaN 방지
+            float safeTimeScale = Mathf.Max(Time.timeScale, 0.05f);
+            float speedMultiplier = (Time.timeScale < 1f) ? (1f / safeTimeScale) : 1f;
             rb.linearVelocity = moveInput * moveSpeed * speedMultiplier;
         }
     }

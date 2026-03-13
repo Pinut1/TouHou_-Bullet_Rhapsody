@@ -24,33 +24,28 @@ public class LootTableData : ScriptableObject
         for (int i = 0; i < lootTable.Length; i++)
         {
             var entry = lootTable[i];
-            int finalWeight = entry.weight;
 
-            if (entry.item != null)
+            // ★ item이 null인 슬롯은 가중치 0 (선택 불가)
+            if (entry.item == null) { currentWeights[i] = 0; continue; }
+
+            float luckMultiplier = 0f;
+            switch (entry.item.rarity)
             {
-                float luckMultiplier = 0f;
-                
-                switch (entry.item.rarity)
-                {
-                    case ItemData.ItemRarity.Common:
-                        luckMultiplier = 0f; 
-                        break;
-                    case ItemData.ItemRarity.Rare:
-                        luckMultiplier = 0.10f * playerLuck; 
-                        break;
-                    case ItemData.ItemRarity.SuperRare:
-                        luckMultiplier = 0.20f * playerLuck; 
-                        break;
-                    case ItemData.ItemRarity.Unique:
-                        luckMultiplier = 0.05f * playerLuck;
-                        break;
-                }
-                
-                finalWeight = Mathf.Max(1, Mathf.RoundToInt(entry.weight * (1f + luckMultiplier)));
+                case ItemData.ItemRarity.Common:    luckMultiplier = 0f;                break;
+                case ItemData.ItemRarity.Rare:      luckMultiplier = 0.10f * playerLuck; break;
+                case ItemData.ItemRarity.SuperRare: luckMultiplier = 0.20f * playerLuck; break;
+                case ItemData.ItemRarity.Unique:    luckMultiplier = 0.05f * playerLuck; break;
             }
 
+            int finalWeight = Mathf.Max(1, Mathf.RoundToInt(entry.weight * (1f + luckMultiplier)));
             currentWeights[i] = finalWeight;
             totalWeight += finalWeight;
+        }
+
+        if (totalWeight == 0)
+        {
+            Debug.LogWarning($"[LootTable] '{tableName}' 전체 가중치 0 — 아이템 설정을 확인하세요.");
+            return null;
         }
 
         int roll = Random.Range(0, totalWeight);
@@ -58,9 +53,11 @@ public class LootTableData : ScriptableObject
 
         for (int i = 0; i < lootTable.Length; i++)
         {
+            if (currentWeights[i] == 0) continue;
             cumulative += currentWeights[i];
             if (roll < cumulative)
             {
+                Debug.Log($"[LootTable] '{tableName}' roll={roll}/{totalWeight} → {lootTable[i].item.itemName} (weight={currentWeights[i]})");
                 return lootTable[i].item;
             }
         }

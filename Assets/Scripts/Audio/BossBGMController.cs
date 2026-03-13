@@ -6,8 +6,7 @@ using System.Collections;
 /// </summary>
 public class BossBGMController : MonoBehaviour
 {
-    [Header("BGM 클립")]
-    [SerializeField] private AudioClip bgmClip;
+    public static BossBGMController Instance { get; private set; }
 
     [Header("볼륨 / 타이밍")]
     [SerializeField] [Range(0f, 1f)] private float targetVolume = 0.8f;
@@ -18,17 +17,24 @@ public class BossBGMController : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
         src             = gameObject.AddComponent<AudioSource>();
         src.loop        = true;
         src.playOnAwake = false;
         src.volume      = 0f;
     }
 
-    public void Play()
+    public void Play(AudioClip clip)
     {
-        if (bgmClip == null) return;
+        if (clip == null) return;
         StopAllCoroutines();
-        src.clip = bgmClip;
+        src.clip = clip;
         src.volume = 0f;
         src.Play();
         StartCoroutine(FadeTo(targetVolume, fadeInTime));

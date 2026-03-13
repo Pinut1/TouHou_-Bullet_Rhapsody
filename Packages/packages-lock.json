@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.stalengd.quickruletileeditor": {
+      "version": "https://github.com/stalengd/QuickRuleTileEditor.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "756d26ab66492ee1c335fb7edb6ae9a8cbac6924"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.2",
       "depth": 0,
@@ -79,15 +86,14 @@
       }
     },
     "com.unity.2d.tilemap.extras": {
-      "version": "6.0.1",
+      "version": "file:com.unity.2d.tilemap.extras",
       "depth": 0,
-      "source": "registry",
+      "source": "embedded",
       "dependencies": {
-        "com.unity.2d.tilemap": "1.0.0",
         "com.unity.modules.tilemap": "1.0.0",
+        "com.unity.2d.tilemap": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0"
-      },
-      "url": "https://packages.unity.com"
+      }
     },
     "com.unity.2d.tooling": {
       "version": "1.0.0",

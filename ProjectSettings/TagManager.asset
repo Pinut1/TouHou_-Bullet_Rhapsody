@@ -57,8 +57,14 @@ TagManager:
   - name: Hitbox
     uniqueID: 987966343
     locked: 0
+  - name: Bullet
+    uniqueID: 2992722829
+    locked: 0
   - name: Dialog_Img
     uniqueID: 650351629
+    locked: 0
+  - name: Environment
+    uniqueID: 3343518563
     locked: 0
   m_RenderingLayers:
   - Default

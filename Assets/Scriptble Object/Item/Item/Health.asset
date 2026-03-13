@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Health
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   weaponData: {fileID: 0}
-  worldPrefab: {fileID: 1823641761167974046, guid: 419c209d71f8a284c8df03408613562c, type: 3}
+  worldPrefab: {fileID: 1823641761167974046, guid: 86c6b315ecc2f4e4dbf038a15b59e943, type: 3}
   itemName: Health
   itemDescription: "\uCCB4\uB825\uC744 \uD68C\uBCF5\uC2DC\uD0B5\uB2C8\uB2E4"
   itemIcon: {fileID: -8630923909508717717, guid: 0b8339c795fd0b94fa5f437fbdc87b2b, type: 3}
   itemType: 0
   itemValue: 1
+  rarity: 0

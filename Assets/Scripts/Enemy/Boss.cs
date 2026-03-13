@@ -8,6 +8,10 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public int maxHP = 1000;
     public float moveSpeed = 2f;
 
+    // ── 이벤트 ──────────────────────────
+    public event System.Action<int> OnPhaseChanged;
+    public event System.Action OnBossDeath;
+
     protected int currentHP;
     protected int currentPhase = 1;
     protected bool isDead = false;
@@ -67,12 +71,19 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         if (currentHP <= 0) Die();
     }
 
+    protected void ChangePhase(int newPhase)
+    {
+        currentPhase = newPhase;
+        OnPhaseChanged?.Invoke(newPhase);
+    }
+
     protected abstract IEnumerator BossLoop();
     protected abstract void CheckPhase();
 
     protected virtual void Die()
     {
         isDead = true;
+        OnBossDeath?.Invoke();
         StopAllCoroutines();
         Destroy(gameObject, 0.5f);
     }

@@ -97,15 +97,7 @@ public class Boss_Cirno : Boss
     [SerializeField] private float slowPuddleDuration = 2f;
     #endregion
 
-    #region 스펠카드 연출 & BGM
-    [Header("스펠카드 연출")]
-    [SerializeField] private Sprite spellCardIllustration;
-    [SerializeField] private string spellCardName        = "동부호 「퍼펙트 프리즈」";
-    [SerializeField] private float  spellCardDisplayTime = 2.5f;
-
-    [Header("BGM")]
-    [SerializeField] private BossBGMController bgm;
-    #endregion
+    // 스펠카드 연출 & BGM 변수들 전부 삭제 (BossData 로 이관)
 
     #region 레퍼런스 (프리팹)
     [Header("레퍼런스")]
@@ -123,10 +115,17 @@ public class Boss_Cirno : Boss
     private int      lastPatternIndex   = -1;
     private Animator anim;
 
+    // 보스방 중앙 좌표 (RoomController.roomCenter에서 자동으로 받아옴)
+    private Vector2 roomCenter;
+
     // 이동 — 측면 드리프트
     private Vector2 lateralDrift          = Vector2.zero;
     private float   lateralTimer          = 0f;
     private float   lateralChangeInterval = 1.5f;
+
+    // 2페이즈 무작위 배회 (Wander) 용
+    private Vector2 phase2TargetPos;
+    private float   phase2MoveTimer = 0f;
 
     // 코루틴 핸들
     private Coroutine bossLoopCoroutine;
@@ -147,13 +146,10 @@ public class Boss_Cirno : Boss
 
         bossLoopCoroutine = StartCoroutine(BossLoop());
 
-        if (bgm == null)
-            bgm = GetComponentInChildren<BossBGMController>();
-        bgm?.Play();
-
-        RoomController room = FindObjectOfType<RoomController>();
-        if (room != null) room.RegisterEnemy(this);
-        else Debug.LogWarning("[Boss_Cirno] RoomController를 찾지 못했습니다.");
+        // 보스방 입장 시점에 생성되므로, 이 위치가 현재 방의 중앙(기준점)이 됩니다.
+        // 기존 FindObjectOfType는 다른 방(시작방 등)을 찾을 위험이 있어 제거.
+        roomCenter = transform.position;
+        phase2TargetPos = roomCenter;
     }
 
     protected override void Die()
@@ -168,7 +164,6 @@ public class Boss_Cirno : Boss
         CleanupSpawnedObjects();
         rb.linearVelocity = Vector2.zero;
 
-        bgm?.FadeOut();
         Debug.Log("치르노 격파!");
         base.Die();
     }
@@ -193,21 +188,40 @@ public class Boss_Cirno : Boss
 
     private void UpdateMovement()
     {
-        float   dist     = Vector2.Distance(transform.position, player.position);
-        Vector2 toPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
         float   speed    = (currentPhase == 2) ? phase2MoveSpeed : moveSpeed;
         Vector2 desired  = Vector2.zero;
-
-        if (isExecutingPattern)
-            desired = toPlayer * speed * 0.15f;
-        else if (dist < preferredDist - distDeadzone)
-            desired = -toPlayer * speed;
-        else if (dist > preferredDist + distDeadzone)
-            desired = toPlayer * speed * 0.6f;
+        
+        if (isExecutingPattern && currentPhase == 1)
+        {
+            desired = Vector2.zero;  // 1페이즈 패턴 실행 중: 정지
+        }
+        else if (currentPhase == 2)
+        {
+            // 2페이즈: 중앙 멈춤 없이 방 안(중앙 반경 4)을 무작위로 계속 돌아다님
+            phase2MoveTimer -= Time.deltaTime;
+            if (phase2MoveTimer <= 0f || Vector2.Distance(transform.position, phase2TargetPos) < 1f)
+            {
+                phase2TargetPos = roomCenter + Random.insideUnitCircle * 4f;
+                phase2MoveTimer = Random.Range(1.5f, 3f);
+            }
+            Vector2 toTarget = (phase2TargetPos - (Vector2)transform.position).normalized;
+            desired = toTarget * speed;
+        }
         else
         {
-            UpdateLateralDrift(toPlayer);
-            desired = lateralDrift * speed;
+            // 1페이즈: 플레이어와 적정 거리 유지
+            float   dist     = Vector2.Distance(transform.position, player.position);
+            Vector2 toPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
+
+            if (dist < preferredDist - distDeadzone)
+                desired = -toPlayer * speed;
+            else if (dist > preferredDist + distDeadzone)
+                desired = toPlayer * speed * 0.6f;
+            else
+            {
+                UpdateLateralDrift(toPlayer);
+                desired = lateralDrift * speed;
+            }
         }
 
         desired += ComputeWallAvoidance();
@@ -293,7 +307,9 @@ public class Boss_Cirno : Boss
     private IEnumerator EnterPhase2()
     {
         phaseTransitioning = true;
-        currentPhase       = 2;
+        
+        // 페이즈 변경 이벤트를 발송 (이를 수신한 RoomController가 컷씬을 재생함)
+        ChangePhase(2);
 
         if (bossLoopCoroutine   != null) StopCoroutine(bossLoopCoroutine);
         if (backgroundCoroutine != null) StopCoroutine(backgroundCoroutine);
@@ -302,11 +318,11 @@ public class Boss_Cirno : Boss
         rb.linearVelocity  = Vector2.zero;
         isExecutingPattern = false;
 
-        Debug.Log("스펠카드 선언! 💠 " + spellCardName);
+        Debug.Log("스펠카드 발동! 컷씬 대기 중...");
 
-        if (GameDirector.Instance != null)
-            yield return StartCoroutine(GameDirector.Instance.PlaySpellCardCutscene(
-                spellCardIllustration, spellCardName, spellCardDisplayTime));
+        // RoomController가 발생시킨 외부 컷씬 연출이 끝날 때까지 대기
+        while (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
+            yield return null;
 
         phaseTransitioning = false;
 
@@ -443,6 +459,7 @@ public class Boss_Cirno : Boss
     private IEnumerator Phase2_FreezeNova()
     {
         Debug.Log("프리즈 노바");
+
         var   novaBullets       = new List<(Rigidbody2D rb, Vector2 vel)>();
         float novaBulletLifetime = novaFreezeDelay + novaFrozenDuration + novaHomingDelay
                                    + (novaHomingBurstCount * novaHomingInterval) + 2f;

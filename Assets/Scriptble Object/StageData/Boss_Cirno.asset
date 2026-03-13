@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c183e5324ab0318458570a9cfbca3aba, type: 3}
+  m_Name: Boss_Cirno
+  m_EditorClassIdentifier: Assembly-CSharp::BossData
+  bossName: Cirno
+  bossPrefab: {fileID: 7802484708937965921, guid: b1fe3e0b822ba5749be4e6f2532bb8b8, type: 3}
+  bossBGM: {fileID: 8300000, guid: 79493ca567ef4a644abff72d9e62b105, type: 3}
+  spellCardIllustration: {fileID: -1204523966424549860, guid: c0d35b42d397a894d94b3425d0220478, type: 3}
+  spellCardName: "\uB3D9\uBD80\uD638 \u300E \uD37C\uD399\uD2B8 \uD504\uB9AC\uC988
+    \u300F"
+  spellCardDisplayTime: 2.5
+  bossClearReward: {fileID: 11400000, guid: 4b6dcdff6b32fca4a838bb4a3bd667d3, type: 2}

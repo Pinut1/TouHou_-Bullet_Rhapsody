@@ -213,7 +213,7 @@ MonoBehaviour:
   maxHP: 1100
   moveSpeed: 2.5
   phase2HPRatio: 0.5
-  phase2MoveSpeed: 3.5
+  phase2MoveSpeed: 2.5
   preferredDist: 5
   distDeadzone: 1.5
   wallAvoidRadius: 1.5
@@ -224,7 +224,6 @@ MonoBehaviour:
   icicleWarningTime: 1
   iciklePillarDuration: 0.5
   puddleDuration: 10
-  icicleFallScale: 5
   freezeBoltCount: 8
   freezeBoltInterval: 0.3
   freezeBoltSpeed: 8
@@ -234,30 +233,28 @@ MonoBehaviour:
   burstSpread: 60
   burstBulletSpeed: 6
   burstInterval: 0.55
-  novaLayers: 4
-  novaBulletsPerLayer: 20
+  novaLayers: 5
+  novaBulletsPerLayer: 35
   novaBaseSpeed: 1.5
   novaSpeedPerLayer: 1
   novaLayerDelay: 0.2
-  novaLayerAngleOffset: 5
-  novaFreezeDelay: 1
+  novaLayerAngleOffset: 6
+  novaFreezeDelay: 0.7
   novaFrozenDuration: 2
   novaCooldown: 2
   novaHomingBurstCount: 3
   novaHomingCount: 5
   novaHomingSpread: 80
-  novaHomingSpeed: 3
-  novaHomingInterval: 0.8
+  novaHomingSpeed: 5
+  novaHomingInterval: 0.5
   novaHomingDelay: 0.2
-  novaHomingActivateDelay: 0.8
+  novaHomingActivateDelay: 0.5
   bounceLaserCount: 8
   bounceLaserSpeed: 6
   bounceLaserMaxBounces: 4
   bounceLaserCooldown: 3
   icicleRainInterval: 1.5
   icicleRainRadius: 8
-  icicleRainScale: 1.5
-  icicleRainDuration: 5
   slowPuddleDuration: 2
   spellCardIllustration: {fileID: -1204523966424549860, guid: c0d35b42d397a894d94b3425d0220478, type: 3}
   spellCardName: "\uB3D9\uBD80\uD638 \u300E\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988\u300F"
