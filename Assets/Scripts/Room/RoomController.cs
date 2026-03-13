@@ -14,8 +14,7 @@ public class RoomController : MonoBehaviour
     public EnemySpawner enemySpawner;
 
     [Header("보상 세팅")]
-    public LootTableData roomLootTable;
-    public int rewardCount = 1;
+    public RoomData roomData;
 
     [Header("보스 세팅 (보스방 전용)")]
     public BossData bossData;   // RoomInitializer 또는 Inspector에서 연결
@@ -144,12 +143,12 @@ public class RoomController : MonoBehaviour
 
     void SpawnRewards()
     {
-        if (RewardManager.Instance == null || roomLootTable == null) return;
-        for (int i = 0; i < rewardCount; i++)
+        if (RewardManager.Instance == null || roomData == null || roomData.lootTable == null) return;
+        for (int i = 0; i < roomData.rewardCount; i++)
         {
             Vector3 pos = transform.position + new Vector3(
                 Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0f);
-            RewardManager.Instance.SpawnReward(roomLootTable, pos);
+            RewardManager.Instance.SpawnReward(roomData.lootTable, pos);
         }
     }
 

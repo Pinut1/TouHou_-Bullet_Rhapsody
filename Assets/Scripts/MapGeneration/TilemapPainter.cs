@@ -3,118 +3,117 @@ using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 
 /// <summary>
-/// MapGenerator의 결과(RoomNode 목록 + 복도 목록)를 받아 Tilemap에 Rule Tile로 페인팅하고,
-/// 각 방에 RoomController 오브젝트를 동적으로 생성한다.
+/// MapGenerator가 생성한 방/복도 좌표를 실제 Tilemap에 페인팅합니다.
+///
+/// 담당:
+///   - Tilemap에 Rule Tile 칠하기
+///   - 각 방에 RoomController(+BoxCollider2D, BattleTrigger) 오브젝트 생성
+///
+/// 게임플레이 세팅(적/보상/문)은 RoomInitializer가 담당합니다.
+///
+/// 인스펙터 연결:
+///   tilemap   : 숲 배경 Tilemap (단일)
+///   ruleTile  : Rule Tile 에셋 (단일)
 /// </summary>
 [RequireComponent(typeof(MapGenerator))]
+[RequireComponent(typeof(RoomInitializer))]
 public class TilemapPainter : MonoBehaviour
 {
-    [Header("Tilemap 연결")]
+    [Header("타일맵 (단일)")]
     public Tilemap tilemap;
-    public TileBase ruleTile;   // 단일 Rule Tile — 바닥/벽 자동 구분
 
-    [Header("프리팹")]
-    public GameObject doorPrefab;  // DoorController가 붙은 문 프리팹
+    [Header("Rule Tile 에셋 (하나)")]
+    public TileBase ruleTile;
 
-    // 실제 타일 1칸의 월드 크기 (Tilemap Transform 스케일 포함)
-    // — Awake()에서 CellToWorld 차이로 계산되므로 Inspector에서 맞출 필요 없음
-    public float tileSize { get; private set; }
-
-    private MapGenerator generator;
-    private List<RoomNode> rooms;
-    private List<RectInt> corridors;
+    MapGenerator    _gen;
+    RoomInitializer _initializer;
 
     void Awake()
     {
-        generator = GetComponent<MapGenerator>();
-
-        // CellToWorld 두 점 차이 → 실제 월드 tileSize
-        // (Grid cellSize × Tilemap localScale 모두 반영됨)
-        if (tilemap != null)
-        {
-            Vector3 p0 = tilemap.CellToWorld(new Vector3Int(0, 0, 0));
-            Vector3 p1 = tilemap.CellToWorld(new Vector3Int(1, 0, 0));
-            tileSize = Mathf.Abs(p1.x - p0.x);
-        }
-        else
-        {
-            tileSize = 1f;
-        }
-        Debug.Log($"[TilemapPainter] tileSize = {tileSize} (auto from CellToWorld)");
+        _gen         = GetComponent<MapGenerator>();
+        _initializer = GetComponent<RoomInitializer>();
+        _initializer.SetTilemap(tilemap);
     }
 
-    /// <summary>StageManager가 호출하는 진입점.</summary>
+    // ─────────────────────────────────────────────────────
+    /// <summary>맵을 새로 생성하고 Tilemap에 페인팅합니다.</summary>
     public List<RoomNode> GenerateAndPaint()
     {
+        // 기존 타일·방 오브젝트 초기화
         tilemap.ClearAllTiles();
+        foreach (Transform child in transform)
+            Destroy(child.gameObject);
 
-        (rooms, corridors) = generator.Generate();
+        // 1. 방/복도 좌표 생성
+        List<RoomNode> rooms = _gen.Generate();
 
-        PaintAll();
-        SpawnRoomControllers();
+        // 2. Tilemap 페인팅
+        PaintAll(rooms);
+
+        // 3. 방 오브젝트(RoomController + BoxCollider2D + BattleTrigger) 생성
+        SpawnRoomControllers(rooms);
+
+        // 4. 게임플레이 세팅 (적/보상/문) — RoomInitializer에 위임
+        _initializer.Initialize(rooms);
+
+        // 5. Composite Collider 재계산
+        if (tilemap.TryGetComponent<CompositeCollider2D>(out var comp))
+            comp.GenerateGeometry();
 
         return rooms;
     }
 
-    // ─────────────────────────────────────────
-    // 타일 페인팅
-    // ─────────────────────────────────────────
-    void PaintAll()
+    // ── 타일 페인팅 ────────────────────────────────────────
+    void PaintAll(List<RoomNode> rooms)
     {
         foreach (var room in rooms)
-            PaintRect(room.Bounds);
+            FillRect(room.Bounds);
 
-        foreach (var corridor in corridors)
-            PaintRect(corridor);
-    }
-
-    void PaintRect(RectInt rect)
-    {
-        for (int x = rect.x; x < rect.xMax; x++)
-            for (int y = rect.y; y < rect.yMax; y++)
-                tilemap.SetTile(new Vector3Int(x, y, 0), ruleTile);
-    }
-
-    // ─────────────────────────────────────────
-    // RoomController 동적 생성
-    // ─────────────────────────────────────────
-    void SpawnRoomControllers()
-    {
-        foreach (var room in rooms)
+        foreach (var corridor in _gen.Corridors)
         {
-            // 방 중심 월드 좌표 — 타일 (Center) 의 중앙을 CellToWorld로 계산
-            // CellToWorld는 타일 좌하단 꼭짓점을 반환하므로 반 타일 더함
-            Vector3 cellOrigin = tilemap.CellToWorld(new Vector3Int(room.Center.x, room.Center.y, 0));
-            Vector3 cellEnd    = tilemap.CellToWorld(new Vector3Int(room.Center.x + 1, room.Center.y + 1, 0));
-            Vector3 worldCenter = (cellOrigin + cellEnd) * 0.5f;
-
-            // MapSystem(this)의 자식으로 생성
-            GameObject roomObj = new GameObject($"Room_{room.RoomType}_{room.Center}");
-            roomObj.transform.SetParent(transform);
-            roomObj.transform.position = worldCenter;
-
-            // RoomController 동적 추가
-            RoomController rc = roomObj.AddComponent<RoomController>();
-            room.Controller = rc;
+            FillRect(new RectInt(
+                corridor.x - 1, corridor.y - 1,
+                corridor.width + 2, corridor.height + 2
+            ));
         }
     }
 
-    // ─────────────────────────────────────────
-    // 공개 유틸
-    // ─────────────────────────────────────────
-    /// <summary>타일 좌표 → 월드 중심 좌표 변환 (CellToWorld 기반 — 스케일 자동 반영)</summary>
-    public Vector3 TileToWorld(Vector2Int tilePos)
+    void FillRect(RectInt rect)
     {
-        Vector3 origin = tilemap.CellToWorld(new Vector3Int(tilePos.x,     tilePos.y,     0));
-        Vector3 end    = tilemap.CellToWorld(new Vector3Int(tilePos.x + 1, tilePos.y + 1, 0));
-        return (origin + end) * 0.5f;
+        for (int x = rect.x; x < rect.xMax; x++)
+        for (int y = rect.y; y < rect.yMax; y++)
+            tilemap.SetTile(new Vector3Int(x, y, 0), ruleTile);
     }
 
-    /// <summary>타일 좌표 두 점 사이의 월드 크기 반환 (스케일 자동 반영)</summary>
-    public Vector2 TileToWorldSize(int widthTiles, int heightTiles)
+    // ── 방 오브젝트 생성 ───────────────────────────────────
+    void SpawnRoomControllers(List<RoomNode> rooms)
     {
-        Vector3 p0 = tilemap.CellToWorld(Vector3Int.zero);
-        Vector3 p1 = tilemap.CellToWorld(new Vector3Int(widthTiles, heightTiles, 0));
-        return new Vector2(Mathf.Abs(p1.x - p0.x), Mathf.Abs(p1.y - p0.y));
+        foreach (var room in rooms)
+        {
+            Vector3    worldPos = TileToWorld(room.Center);
+            GameObject obj      = new GameObject($"Room_{room.RoomType}_{room.Center}");
+            obj.transform.SetParent(transform);
+            obj.transform.position = worldPos;
+
+            // BoxCollider2D: InnerBounds 타일 좌표 → World 크기로 정확하게 계산
+            Vector3 worldMin = tilemap.CellToWorld(
+                new Vector3Int(room.InnerBounds.xMin, room.InnerBounds.yMin, 0));
+            Vector3 worldMax = tilemap.CellToWorld(
+                new Vector3Int(room.InnerBounds.xMax, room.InnerBounds.yMax, 0));
+
+            var col       = obj.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.size      = new Vector2(worldMax.x - worldMin.x, worldMax.y - worldMin.y);
+
+            obj.AddComponent<BattleTrigger>();
+            room.Controller = obj.AddComponent<RoomController>();
+        }
+    }
+
+    // ── 유틸 ───────────────────────────────────────────────
+    public Vector3 TileToWorld(Vector2Int tilePos)
+    {
+        return tilemap.CellToWorld(new Vector3Int(tilePos.x, tilePos.y, 0))
+               + new Vector3(tilemap.cellSize.x * 0.5f, tilemap.cellSize.y * 0.5f, 0f);
     }
 }

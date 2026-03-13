@@ -45,6 +45,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Floor
+    uniqueID: 2666015281
+    locked: 0
   - name: Eviorment
     uniqueID: 2742841107
     locked: 0

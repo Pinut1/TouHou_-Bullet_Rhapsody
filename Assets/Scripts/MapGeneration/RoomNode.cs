@@ -1,67 +1,57 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public enum RoomType
-{
-    Start,
-    Normal,
-    Boss,
-    Shop,
-    Gamble,
-    Secret
-}
-
-public enum Direction
-{
-    North,
-    South,
-    East,
-    West
-}
-
 /// <summary>
-/// 방 1개의 데이터를 담는 순수 데이터 클래스 (MonoBehaviour 아님).
-/// MapGenerator가 생성하고 TilemapPainter/RoomInitializer가 읽어간다.
+/// 방 1개의 데이터를 담는 클래스.
+/// MapGenerator가 생성하고 TilemapPainter / RoomController가 읽습니다.
 /// </summary>
 public class RoomNode
 {
-    // 방 전체 영역 (벽 포함), 타일 좌표 기준
+    // ── 위치·크기 (타일 단위) ──────────────────────────────
+    /// <summary>타일 좌표계 기준 방의 영역 (벽 포함)</summary>
     public RectInt Bounds { get; set; }
 
-    // 순수 바닥 영역 (Bounds에서 1칸씩 안쪽)
+    /// <summary>방 내부 영역 (벽 제외 Floor 영역)</summary>
     public RectInt InnerBounds => new RectInt(
-        Bounds.x + 1, Bounds.y + 1,
-        Bounds.width - 2, Bounds.height - 2
+        Bounds.x + 1,
+        Bounds.y + 1,
+        Bounds.width  - 2,
+        Bounds.height - 2
     );
 
-    // 방 중심 타일 좌표
+    /// <summary>방 중심 (타일 좌표)</summary>
     public Vector2Int Center => new Vector2Int(
-        Bounds.x + Bounds.width / 2,
+        Bounds.x + Bounds.width  / 2,
         Bounds.y + Bounds.height / 2
     );
 
-    // 방 타입
+    // ── 방 종류 ────────────────────────────────────────────
     public RoomType RoomType { get; set; } = RoomType.Normal;
 
-    // MST로 연결된 이웃 방들
-    public List<RoomNode> Neighbors { get; private set; } = new List<RoomNode>();
+    // ── 연결 정보 ──────────────────────────────────────────
+    /// <summary>이 방과 복도로 연결된 이웃 방들</summary>
+    public List<RoomNode> Neighbors { get; } = new List<RoomNode>();
 
-    // 열려있는 문 방향들 (AssignDoorDirections에서 세팅)
-    public HashSet<Direction> OpenDoors { get; private set; } = new HashSet<Direction>();
+    /// <summary>열려 있어야 할 문 방향 (MapGenerator가 설정)</summary>
+    public List<Direction> OpenDoors { get; } = new List<Direction>();
 
-    // 씬에 배치된 RoomController 참조 (RoomInitializer가 연결)
+    // ── 런타임 참조 ────────────────────────────────────────
+    /// <summary>씬에 인스턴스화된 RoomController (TilemapPainter가 설정)</summary>
     public RoomController Controller { get; set; }
 
-    public void AddNeighbor(RoomNode other)
+    // ── 생성자 ─────────────────────────────────────────────
+    public RoomNode(RectInt bounds, RoomType type = RoomType.Normal)
     {
-        if (!Neighbors.Contains(other))
-            Neighbors.Add(other);
-        if (!other.Neighbors.Contains(this))
-            other.Neighbors.Add(this);
+        Bounds   = bounds;
+        RoomType = type;
     }
 
-    public void AddOpenDoor(Direction dir)
-    {
-        OpenDoors.Add(dir);
-    }
+    public override string ToString() =>
+        $"[{RoomType}] ({Bounds.x},{Bounds.y}) {Bounds.width}x{Bounds.height}";
 }
+
+/// <summary>문 방향 열거형</summary>
+public enum Direction { North, South, East, West }
+
+/// <summary>방 종류 열거형</summary>
+public enum RoomType { Normal, Start, Boss, EliteBoss, Shop, Gamble, Secret }

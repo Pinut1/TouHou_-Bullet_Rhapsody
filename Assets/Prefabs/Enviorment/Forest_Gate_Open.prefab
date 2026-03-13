@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6001639402639457449}
   - component: {fileID: 8057063209492808261}
   - component: {fileID: -8871690837923695865}
+  - component: {fileID: 3912744895005067215}
   m_Layer: 0
   m_Name: Forest_Gate_Open
   m_TagString: Untagged
@@ -78,8 +79,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1552126189
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4825320606485709721, guid: 901176ca969317243af2dc40d2534379, type: 3}
@@ -106,3 +107,151 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorController
   openSprite: {fileID: -4825320606485709721, guid: 901176ca969317243af2dc40d2534379, type: 3}
   closedSprite: {fileID: -3392305000231044823, guid: 901176ca969317243af2dc40d2534379, type: 3}
+  direction: 0
+--- !u!60 &3912744895005067215
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8273313769656501780}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.25, y: 1}
+    newSize: {x: 1.25, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.545, y: -0.42}
+      - {x: -0.575, y: -0.45999998}
+      - {x: -0.575, y: -0.48}
+      - {x: -0.555, y: -0.5}
+      - {x: -0.505, y: -0.5}
+      - {x: -0.48499998, y: -0.48999998}
+      - {x: -0.475, y: -0.45}
+      - {x: -0.505, y: -0.41}
+    - - {x: -0.415, y: -0.42999998}
+      - {x: -0.435, y: -0.44}
+      - {x: -0.435, y: -0.48999998}
+      - {x: -0.405, y: -0.5}
+      - {x: -0.375, y: -0.5}
+      - {x: -0.36499998, y: -0.47}
+      - {x: -0.36499998, y: -0.45999998}
+      - {x: -0.375, y: -0.42999998}
+    - - {x: 0.625, y: -0.16}
+      - {x: 0.59499997, y: -0.13}
+      - {x: 0.565, y: -0.13}
+      - {x: 0.525, y: -0.17999999}
+      - {x: 0.505, y: -0.089999996}
+      - {x: 0.48499998, y: 0.22999999}
+      - {x: 0.385, y: 0.35}
+      - {x: 0.295, y: 0.45999998}
+      - {x: 0.225, y: 0.48999998}
+      - {x: -0.114999995, y: 0.48999998}
+      - {x: -0.295, y: 0.45}
+      - {x: -0.375, y: 0.47}
+      - {x: -0.48499998, y: 0.35}
+      - {x: -0.515, y: -0.06}
+      - {x: -0.555, y: -0.22}
+      - {x: -0.615, y: -0.21}
+      - {x: -0.625, y: -0.24}
+      - {x: -0.625, y: -0.37}
+      - {x: -0.59499997, y: -0.41}
+      - {x: -0.505, y: -0.37}
+      - {x: -0.475, y: -0.45}
+      - {x: -0.095, y: -0.41}
+      - {x: 0.055, y: -0.42}
+      - {x: 0.195, y: -0.42}
+      - {x: 0.225, y: -0.39}
+      - {x: 0.305, y: -0.42999998}
+      - {x: 0.345, y: -0.42}
+      - {x: 0.33499998, y: -0.45}
+      - {x: 0.33499998, y: -0.47}
+      - {x: 0.345, y: -0.5}
+      - {x: 0.465, y: -0.5}
+      - {x: 0.59499997, y: -0.47}
+      - {x: 0.615, y: -0.39999998}
+      - {x: 0.615, y: -0.29}
+      - {x: 0.625, y: -0.19}
+    - - {x: -0.175, y: -0.28}
+      - {x: -0.185, y: -0.26999998}
+      - {x: -0.24499999, y: -0.26999998}
+      - {x: -0.24499999, y: -0.17}
+      - {x: -0.255, y: -0.16}
+      - {x: -0.255, y: -0.089999996}
+      - {x: -0.275, y: -0.049999997}
+      - {x: -0.275, y: 0.08}
+      - {x: -0.255, y: 0.12}
+      - {x: -0.24499999, y: 0.17999999}
+      - {x: -0.21499999, y: 0.21}
+      - {x: -0.155, y: 0.22}
+      - {x: -0.145, y: 0.21}
+      - {x: -0.125, y: 0.19999999}
+      - {x: -0.095, y: 0.17}
+      - {x: -0.085, y: 0.17}
+      - {x: -0.055, y: 0.19999999}
+      - {x: -0.044999998, y: 0.25}
+      - {x: 0.105, y: 0.25}
+      - {x: 0.114999995, y: 0.24}
+      - {x: 0.155, y: 0.22999999}
+      - {x: 0.185, y: 0.19999999}
+      - {x: 0.21499999, y: 0.19999999}
+      - {x: 0.235, y: 0.17999999}
+      - {x: 0.24499999, y: 0.14}
+      - {x: 0.255, y: 0.13}
+      - {x: 0.255, y: 0.07}
+      - {x: 0.235, y: 0.049999997}
+      - {x: 0.235, y: -0.01}
+      - {x: 0.24499999, y: -0.049999997}
+      - {x: 0.265, y: -0.07}
+      - {x: 0.265, y: -0.17999999}
+      - {x: 0.24499999, y: -0.21}
+      - {x: 0.235, y: -0.26999998}
+      - {x: 0.205, y: -0.26999998}
+      - {x: 0.195, y: -0.28}
+      - {x: 0.13499999, y: -0.28}
+      - {x: 0.125, y: -0.26999998}
+      - {x: 0.074999996, y: -0.26999998}
+      - {x: 0.035, y: -0.29}
+      - {x: 0.024999999, y: -0.28}
+    - - {x: 0.205, y: -0.07}
+      - {x: 0.205, y: -0.089999996}
+      - {x: 0.21499999, y: -0.11}
+      - {x: 0.24499999, y: -0.11}
+      - {x: 0.275, y: -0.099999994}
+      - {x: 0.275, y: -0.07}
+      - {x: 0.24499999, y: -0.04}
+      - {x: 0.235, y: -0.04}
+  m_UseDelaunayMesh: 1
