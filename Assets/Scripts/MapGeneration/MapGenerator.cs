@@ -68,10 +68,14 @@ public class MapGenerator : MonoBehaviour
         }
 
         // 3. 방 타입 배정 (시작방, 보스방, 특수방, 일반방)
-        AssignRoomTypes();
+        //AssignRoomTypes();
 
         // 4. 최소 신장 트리(MST)로 복도 연결
         ConnectRoomsMST();
+        
+
+        // 3. 방 타입 배정 (시작방, 보스방, 특수방, 일반방)
+        AssignRoomTypes();
 
         // 5. 방 간 문 방향 설정
         AssignDoorDirections();
@@ -139,11 +143,14 @@ public class MapGenerator : MonoBehaviour
     void AssignRoomTypes()
     {
         // 시작방: 가장 왼쪽 아래
-        var startRoom = Rooms.OrderBy(r => r.Center.x + r.Center.y).First();
+        //var startRoom = Rooms.OrderBy(r => r.Center.x + r.Center.y).First();
+        //startRoom.RoomType = RoomType.Start;
+        //var startRoom = Rooms[0];
+        var startRoom = Rooms.OrderBy(r => r.depth).First();
         startRoom.RoomType = RoomType.Start;
-
         // 보스방: 가장 오른쪽 위
-        var bossRoom = Rooms.OrderByDescending(r => r.Center.x + r.Center.y).First();
+        //var bossRoom = Rooms.OrderByDescending(r => r.Center.x + r.Center.y).First();
+        var bossRoom = Rooms.OrderBy(r => r.depth).Last();
         bossRoom.RoomType = RoomType.Boss;
 
         // 나머지 방에 특수 타입 배정
@@ -155,6 +162,11 @@ public class MapGenerator : MonoBehaviour
         for (int i = 0; i < gambleRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Gamble;
         for (int i = 0; i < secretRoomCount  && idx < remaining.Count; i++, idx++) remaining[idx].RoomType = RoomType.Secret;
         // 나머지는 모두 Normal 유지
+    }
+
+    RoomNode GetBossRoom()
+    {
+        return null;
     }
 
     // ── MST 복도 연결 ──────────────────────────────────────
@@ -180,6 +192,7 @@ public class MapGenerator : MonoBehaviour
             bestA.Neighbors.Add(bestB);
             bestB.Neighbors.Add(bestA);
             inTree.Add(bestB);
+            bestB.depth = bestA.depth+1;
             outTree.Remove(bestB);
         }
     }
