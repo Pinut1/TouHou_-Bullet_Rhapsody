@@ -10607,10 +10607,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3df7446c3c0f5e449f2c60956ddeb05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerator
-  mapWidth: 60
+  mapWidth: 120
   mapHeight: 90
   roomMinWidth: 12
-  roomMaxWidth: 10
+  roomMaxWidth: 12
   roomMinHeight: 12
   roomMaxHeight: 12
   corridorWidth: 3

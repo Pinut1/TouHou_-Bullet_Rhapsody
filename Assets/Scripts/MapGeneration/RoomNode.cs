@@ -39,6 +39,8 @@ public class RoomNode
     /// <summary>씬에 인스턴스화된 RoomController (TilemapPainter가 설정)</summary>
     public RoomController Controller { get; set; }
 
+    public int depth = 0;
+
     // ── 생성자 ─────────────────────────────────────────────
     public RoomNode(RectInt bounds, RoomType type = RoomType.Normal)
     {
