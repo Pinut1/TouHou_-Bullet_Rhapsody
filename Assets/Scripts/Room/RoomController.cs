@@ -4,51 +4,49 @@ using System.Collections.Generic;
 
 /// <summary>
 /// 방 전투 흐름 총괄.
-/// TilemapPainter가 동적으로 생성하고, RoomInitializer가 문/스포너/보상 테이블을 주입한다. 
-/// 보스방에서는 보스 이벤트(OnPhaseChanged, OnBossDeath)를 구독해 BGM/컷씬/클리어를 처리한다.
+///
+/// [변경사항]
+/// - bossSpawnPoint 제거 → 보스는 transform.position(방 중앙)에 스폰
+/// - enemySpawner를 public → internal 변경 (RoomInitializer가 AddComponent로 주입)
+/// - Inspector 연결 필요한 것: bossRegistry 하나만
 /// </summary>
 public class RoomController : MonoBehaviour
 {
-    // ─── 외부에서 주입되는 의존성 ───────────────────────────────
+    // ─── 외부 주입 의존성 ────────────────────────────────────
     [Header("전투 세팅")]
-    public EnemySpawner enemySpawner;
+    [HideInInspector] public EnemySpawner enemySpawner; // RoomInitializer가 런타임 주입
 
     [Header("보상 세팅")]
     public RoomData roomData;
 
-    [Header("보스 세팅 (보스방 전용)")]
-    public BossData bossData;   // RoomInitializer 또는 Inspector에서 연결
-    public GameObject bossPrefab;
-    public Transform  bossSpawnPoint;
-    // ────────────────────────────────────────────────────────────
+    [Header("보스 세팅")]
+    public BossRegistry bossRegistry;   // TilemapPainter가 런타임 주입
+    // ────────────────────────────────────────────────────────
 
-    private List<DoorController> doors    = new List<DoorController>();
-    private List<Enemy>          enemies  = new List<Enemy>();
+    private List<DoorController> doors   = new List<DoorController>();
+    private List<Enemy>          enemies = new List<Enemy>();
     private Boss                 boss;
 
     private bool isActive  = false;
     private bool isCleared = false;
 
-    // ─────────────────────────────────────────
-    // 초기화 (RoomInitializer가 호출)
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  초기화
+    // ─────────────────────────────────────────────
     public void AddDoor(DoorController door)
     {
         if (door != null && !doors.Contains(door))
             doors.Add(door);
     }
 
-    // ─────────────────────────────────────────
-    // Update
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  Update — 일반방 적 전멸 체크
+    // ─────────────────────────────────────────────
     void Update()
     {
         if (!isActive || isCleared) return;
-
-        // 보스방 — 보스 이벤트에 맡기므로 Update 불필요
         if (boss != null) return;
 
-        // 일반방 — 적 전멸 체크
         bool allDead = true;
         foreach (Enemy e in enemies)
             if (e != null) { allDead = false; break; }
@@ -56,9 +54,9 @@ public class RoomController : MonoBehaviour
         if (allDead) EndBattle();
     }
 
-    // ─────────────────────────────────────────
-    // 전투 시작 (BattleTrigger가 호출)
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  전투 시작 (BattleTrigger가 호출)
+    // ─────────────────────────────────────────────
     public void StartBattle()
     {
         if (isCleared || isActive) return;
@@ -71,70 +69,67 @@ public class RoomController : MonoBehaviour
             enemies = enemySpawner.SpawnEnemies();
 
         // 보스 스폰
-        if (bossPrefab != null)
-        {
-            Vector3 spawnPos = bossSpawnPoint != null ? bossSpawnPoint.position : transform.position;
-            GameObject bossObj = Instantiate(bossPrefab, spawnPos, Quaternion.identity);
-
-            boss = bossObj.GetComponent<Boss>();
-            if (boss != null)
-            {
-                // 이벤트 구독
-                boss.OnPhaseChanged += OnBossPhaseChanged;
-                boss.OnBossDeath    += OnBossDefeated;
-
-                // BossData가 보스에도 없으면 RoomController 것을 넣어줌
-                if (boss.bossData == null && bossData != null)
-                    boss.bossData = bossData;
-            }
-
-            // BGM 재생
-            PlayBossBGM();
-        }
+        TrySpawnBoss();
     }
 
-    // ─────────────────────────────────────────
-    // 보스 이벤트 콜백
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  보스 스폰
+    //  BossRegistry에서 currentStage 기준 BossEntry를 꺼내 방 중앙에 스폰.
+    //  bossSpawnPoint 제거 → transform.position (방 중앙) 사용
+    // ─────────────────────────────────────────────
+    private void TrySpawnBoss()
+    {
+        if (bossRegistry == null) return;
+
+        int stage = GameData.Instance != null ? GameData.Instance.currentStage : 1;
+        BossRegistry.BossEntry entry = bossRegistry.GetStoryBoss(stage);
+
+        if (entry == null || entry.bossPrefab == null) return;
+
+        // 방 중앙에 스폰 (bossSpawnPoint 불필요)
+        GameObject bossObj = Instantiate(entry.bossPrefab, transform.position, Quaternion.identity);
+
+        boss = bossObj.GetComponent<Boss>();
+        if (boss == null) return;
+
+        // BossData 주입
+        boss.bossData = entry.bossData;
+
+        // 이벤트 구독
+        boss.OnPhaseChanged += OnBossPhaseChanged;
+        boss.OnBossDeath    += OnBossDefeated;
+
+        // HP바 연결
+        BossHPBar hpBar = FindFirstObjectByType<BossHPBar>();
+        if (hpBar != null && entry.bossData != null)
+            hpBar.SetBoss(boss, entry.bossData.bossName);
+    }
+
+    // ─────────────────────────────────────────────
+    //  보스 이벤트 콜백
+    // ─────────────────────────────────────────────
     void OnBossPhaseChanged(int newPhase)
     {
         Debug.Log($"[RoomController] 보스 {newPhase}페이즈 진입");
-        if (newPhase == 2 && bossData != null)
-            StartCoroutine(PlaySpellCardCutscene());
     }
 
     void OnBossDefeated()
     {
         EndBattle();
-        // 스테이지 클리어 알림
         if (StageManager.Instance != null)
             StageManager.Instance.OnBossCleared();
     }
 
-    IEnumerator PlaySpellCardCutscene()
-    {
-        // TODO: GameDirector에 컷씬 재생 위임
-        // GameDirector.Instance.PlaySpellCardCutscene(bossData);
-        Debug.Log($"[RoomController] 스펠카드 컷씬: {bossData?.spellCardName}");
-        yield return new WaitForSeconds(bossData != null ? bossData.spellCardDisplayTime : 2f);
-    }
-
-    void PlayBossBGM()
-    {
-        if (bossData?.bossBGM == null) return;
-        // BossBGMController를 찾아서 재생
-        BossBGMController bgmCtrl = FindFirstObjectByType<BossBGMController>();
-        if (bgmCtrl != null) bgmCtrl.PlayBGM(bossData.bossBGM);
-    }
-
-    // ─────────────────────────────────────────
-    // 전투 종료
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  전투 종료
+    // ─────────────────────────────────────────────
     void EndBattle()
     {
         if (isCleared) return;
         isActive  = false;
         isCleared = true;
+
+        GameData.Instance?.AddRoomClear();
 
         OpenDoors();
         SpawnRewards();
@@ -152,22 +147,15 @@ public class RoomController : MonoBehaviour
         }
     }
 
-    // ─────────────────────────────────────────
-    // 문 제어
-    // ─────────────────────────────────────────
-    void OpenDoors()
-    {
-        foreach (var door in doors) door?.Open();
-    }
+    // ─────────────────────────────────────────────
+    //  문 제어
+    // ─────────────────────────────────────────────
+    void OpenDoors()  { foreach (var d in doors) d?.Open();  }
+    void CloseDoors() { foreach (var d in doors) d?.Close(); }
 
-    void CloseDoors()
-    {
-        foreach (var door in doors) door?.Close();
-    }
-
-    // ─────────────────────────────────────────
-    // (구) 보스 직접 등록 — 하위 호환용 (필요 없으면 제거 가능)
-    // ─────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  하위 호환 — Boss_Cirno.Start()에서 직접 등록하는 경우 대비
+    // ─────────────────────────────────────────────
     public void RegisterBoss(Boss b)
     {
         if (b == null || boss == b) return;

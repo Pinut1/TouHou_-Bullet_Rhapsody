@@ -5,15 +5,10 @@ using System.Collections.Generic;
 /// <summary>
 /// MapGenerator가 생성한 방/복도 좌표를 실제 Tilemap에 페인팅합니다.
 ///
-/// 담당:
-///   - Tilemap에 Rule Tile 칠하기
-///   - 각 방에 RoomController(+BoxCollider2D, BattleTrigger) 오브젝트 생성
-///
-/// 게임플레이 세팅(적/보상/문)은 RoomInitializer가 담당합니다.
-///
-/// 인스펙터 연결:
-///   tilemap   : 숲 배경 Tilemap (단일)
-///   ruleTile  : Rule Tile 에셋 (단일)
+/// [변경사항]
+/// - bossRegistry 필드 추가 (Inspector에 한 번만 연결)
+/// - SpawnRoomControllers()에서 보스방 RoomController 생성 시 bossRegistry 자동 주입
+/// - 보스 추가 시 씬 수정 불필요 → BossRegistry ScriptableObject만 수정하면 됨
 /// </summary>
 [RequireComponent(typeof(MapGenerator))]
 [RequireComponent(typeof(RoomInitializer))]
@@ -24,6 +19,10 @@ public class TilemapPainter : MonoBehaviour
 
     [Header("Rule Tile 에셋 (하나)")]
     public TileBase ruleTile;
+
+    [Header("보스 등록")]
+    [Tooltip("BossRegistry ScriptableObject 연결 — 보스방 RoomController에 자동 주입됨")]
+    public BossRegistry bossRegistry;
 
     MapGenerator    _gen;
     RoomInitializer _initializer;
@@ -39,7 +38,6 @@ public class TilemapPainter : MonoBehaviour
     /// <summary>맵을 새로 생성하고 Tilemap에 페인팅합니다.</summary>
     public List<RoomNode> GenerateAndPaint()
     {
-        // 기존 타일·방 오브젝트 초기화
         tilemap.ClearAllTiles();
         foreach (Transform child in transform)
             Destroy(child.gameObject);
@@ -95,7 +93,6 @@ public class TilemapPainter : MonoBehaviour
             obj.transform.SetParent(transform);
             obj.transform.position = worldPos;
 
-            // BoxCollider2D: InnerBounds 타일 좌표 → World 크기로 정확하게 계산
             Vector3 worldMin = tilemap.CellToWorld(
                 new Vector3Int(room.InnerBounds.xMin, room.InnerBounds.yMin, 0));
             Vector3 worldMax = tilemap.CellToWorld(
@@ -106,7 +103,17 @@ public class TilemapPainter : MonoBehaviour
             col.size      = new Vector2(worldMax.x - worldMin.x, worldMax.y - worldMin.y);
 
             obj.AddComponent<BattleTrigger>();
-            room.Controller = obj.AddComponent<RoomController>();
+            var controller = obj.AddComponent<RoomController>();
+
+            // ── 보스방이면 BossRegistry 자동 주입 ──────────
+            if (room.RoomType == RoomType.Boss && bossRegistry != null)
+            {
+                controller.bossRegistry = bossRegistry;
+                Debug.Log($"[TilemapPainter] 보스방 RoomController에 BossRegistry 주입 완료");
+            }
+            // ──────────────────────────────────────────────
+
+            room.Controller = controller;
         }
     }
 
