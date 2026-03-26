@@ -9,17 +9,18 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public float moveSpeed = 2f;
 
     // ─── 이벤트 (RoomController가 구독) ───────────────────────
-    /// <summary>페이즈가 바뀔 때 새 페이즈 번호를 전달.</summary>
     public Action<int> OnPhaseChanged;
-    /// <summary>보스가 사망했을 때 발동.</summary>
     public Action OnBossDeath;
     // ──────────────────────────────────────────────────────────
 
-    [Header("보스 데이터 (BGM / 스펠카드 등 연출 정보)")]
+    [Header("보스 데이터 (BossRegistry에서 주입됨)")]
     public BossData bossData;
 
     // ITrackableEnemy
     public bool IsDead => isDead;
+
+    // 프로퍼티 — BossHPBar 등 외부에서 읽기 전용 접근
+    public int CurrentHP => currentHP;
 
     protected int currentHP;
     protected int currentPhase = 1;
@@ -27,6 +28,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     protected bool isExecutingPattern = false;
     protected Transform player;
     protected Rigidbody2D rb;
+    protected SpriteRenderer spriteRenderer;
 
     protected virtual void Start()
     {
@@ -34,6 +36,11 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         rb = GetComponent<Rigidbody2D>();
         rb.freezeRotation = true;
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        // BossData에서 스프라이트 적용
+        ApplyBossData();
+
         StartCoroutine(BossLoop());
     }
 
@@ -41,6 +48,19 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     {
         if (isDead || player == null) return;
         HandleMovement();
+    }
+
+    // ─────────────────────────────────────────────
+    //  BossData 적용
+    //  RoomController가 bossData를 주입한 뒤 Start에서 호출
+    // ─────────────────────────────────────────────
+    protected virtual void ApplyBossData()
+    {
+        if (bossData == null) return;
+
+        // 스프라이트 적용
+        if (spriteRenderer != null && bossData.bossSprite != null)
+            spriteRenderer.sprite = bossData.bossSprite;
     }
 
     protected virtual void HandleMovement() { }
@@ -77,7 +97,14 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     {
         isDead = true;
         StopAllCoroutines();
-        OnBossDeath?.Invoke();   // RoomController에 사망 알림
+
+        // ── 집계 호출 ──────────────────────────────
+        int score = bossData != null ? bossData.scoreValue : 50;
+        GameData.Instance?.AddEnemyKill(score);
+        GameData.Instance?.AddBossDefeat();
+        // ──────────────────────────────────────────
+
+        OnBossDeath?.Invoke();
         Destroy(gameObject, 0.5f);
     }
 }

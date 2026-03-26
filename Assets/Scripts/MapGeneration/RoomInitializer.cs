@@ -11,10 +11,15 @@ using System.Collections.Generic;
 ///   - LootTable 연결 (보상 드롭)
 ///   - DoorPrefab 배치 + RoomController 등록
 ///
+/// [변경사항]
+///   - bossPrefab, bossData 필드 제거
+///   - 보스 스폰은 BossRegistry 기반으로 RoomController가 직접 처리
+///   - RoomController Inspector에 BossRegistry를 연결할 것
+///
 /// 인스펙터 연결:
-///   stageData      : 이 스테이지의 적 설정 (ScriptableObject)
+///   stageData        : 이 스테이지의 적 설정 (ScriptableObject)
 ///   defaultLootTable : 기본 보상 테이블 (ScriptableObject)
-///   doorPrefab     : DoorController가 달린 문 프리팹
+///   doorPrefab       : DoorController가 달린 문 프리팹
 ///   spawnPointsPerRoom : 방당 랜덤 스폰 포인트 수
 /// </summary>
 public class RoomInitializer : MonoBehaviour
@@ -26,10 +31,6 @@ public class RoomInitializer : MonoBehaviour
     [Header("보상")]
     public LootTableData defaultLootTable;
     public int defaultRewardCount = 2;
-
-    [Header("보스 (보스방 전용)")]
-    public GameObject bossPrefab;   // 보스방에 스폰할 보스 프리팹
-    public BossData   bossData;     // 보스 데이터 (SpellCard, BGM 등)
 
     [Header("문 프리팹 (DoorController 포함)")]
     public GameObject doorPrefab;
@@ -60,17 +61,15 @@ public class RoomInitializer : MonoBehaviour
         SpawnDoors(rooms);
     }
 
-    // ── 보스방 세팅 (Boss Room Only) ──────────────────────
+    // ── 보스방 세팅 ────────────────────────────────────────
+    // 보스 스폰은 RoomController.TrySpawnBoss()가 담당.
+    // BossRegistry는 RoomController Inspector에서 직접 연결.
+    // 여기서는 보상 테이블 연결만 처리.
     void SetupBossRoom(RoomNode room)
     {
         if (room.Controller == null) return;
-
-        // 보스 프리팹 & 데이터 주입
-        if (bossPrefab != null)
-            room.Controller.bossPrefab = bossPrefab;
-
-        if (bossData != null)
-            room.Controller.bossData = bossData;
+        // 보스방도 클리어 시 보상이 나오도록 RoomData 연결
+        SetupReward(room);
     }
 
     // ── 전투 세팅 (Normal / EliteBoss) ────────────────────
@@ -90,7 +89,7 @@ public class RoomInitializer : MonoBehaviour
         room.Controller.enemySpawner = spawner;
     }
 
-    // ── 보상 세팅 (전투방 전용) ────────────────────────────
+    // ── 보상 세팅 ──────────────────────────────────────────
     void SetupReward(RoomNode room)
     {
         if (room.Controller == null || defaultLootTable == null) return;
@@ -101,13 +100,12 @@ public class RoomInitializer : MonoBehaviour
 
         if (!isCombat) return;
 
-        // RoomData가 없으면 런타임에 생성해서 lootTable 연결
         if (room.Controller.roomData == null)
         {
-            var rd          = ScriptableObject.CreateInstance<RoomData>();
-            rd.roomType     = room.RoomType;
-            rd.lootTable    = defaultLootTable;
-            rd.rewardCount  = defaultRewardCount;
+            var rd         = ScriptableObject.CreateInstance<RoomData>();
+            rd.roomType    = room.RoomType;
+            rd.lootTable   = defaultLootTable;
+            rd.rewardCount = defaultRewardCount;
             room.Controller.roomData = rd;
         }
     }

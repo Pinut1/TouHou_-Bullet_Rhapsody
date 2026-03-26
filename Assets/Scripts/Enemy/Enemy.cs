@@ -29,13 +29,11 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 
     protected virtual void Awake()
     {
-        // Spawner가 수정할 수 있도록 Awake에서 초기화
         maxHealth = data != null ? data.maxHealth : 100;
     }
 
     protected virtual void Start()
     {
-        // Spawner 등에 의해 곱해진 maxHealth를 현재 체력에 대입
         currentHealth = maxHealth;
         
         rb = GetComponent<Rigidbody2D>();
@@ -49,30 +47,19 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 
     void Update()
     {
-        // 데이터 에셋 연결이 안 되어있거나, 플레이어가 없으면 작동 중지
         if (data == null || player == null || isTriggered) return;
 
-        // 좌우 반전
         if (sr != null)
         {
             sr.flipX = player.position.x < transform.position.x;
         }
 
-        // 데이터 에셋의 타입에 따라 다른 행동 적용
         switch (data.enemyType)
         {
-            case EnemyType.Shooter:
-                UpdateShooter();
-                break;
-            case EnemyType.Spreader:
-                UpdateSpreader();
-                break;
-            case EnemyType.Bomber:
-                UpdateBomber();
-                break;
-            case EnemyType.Chaser:
-                UpdateChaser();
-                break;
+            case EnemyType.Shooter:  UpdateShooter();  break;
+            case EnemyType.Spreader: UpdateSpreader(); break;
+            case EnemyType.Bomber:   UpdateBomber();   break;
+            case EnemyType.Chaser:   UpdateChaser();   break;
         }
     }
 
@@ -133,7 +120,7 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         {
             isTriggered = true;
             rb.linearVelocity = Vector2.zero;
-            rb.constraints = RigidbodyConstraints2D.FreezeAll; // 폭발 중에는 밀리지 않도록 완전 고정!
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
             StartCoroutine(ExplodeSequence());
         }
     }
@@ -174,7 +161,6 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 
         Vector2 baseDirection = (player.position - transform.position).normalized;
         float baseAngle = Mathf.Atan2(baseDirection.y, baseDirection.x) * Mathf.Rad2Deg;
-
         float startAngle = baseAngle - (data.spreadAngle * (data.bulletsPerShot - 1) / 2f);
 
         for (int i = 0; i < data.bulletsPerShot; i++)
@@ -214,8 +200,6 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
             }
         }
 
-        // 폭발 시 이펙트나 사운드 연출 등을 넣을 수 있습니다.
-
         Destroy(gameObject);
     }
 
@@ -231,15 +215,18 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
     protected virtual void Die()
     {
         StopAllCoroutines();
-        // 적 처치 시 불렛타임 게이지 회복 (예제)
-        // if (TimeManager.instance != null) TimeManager.instance.AddGauge(15f);
+
+        // ── 집계 호출 ──────────────────────────────
+        // EnemyData.scoreValue 기준으로 점수 누적
+        int score = data != null ? data.scoreValue : 1;
+        GameData.Instance?.AddEnemyKill(score);
+        // ──────────────────────────────────────────
 
         Destroy(gameObject);
     }
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        // Chaser뿐만 아니라, 모든 몹이 몸통 박치기 데미지를 주도록 변경
         if (data != null && data.contactDamage > 0)
         {
             if (other.gameObject.CompareTag("Player"))
@@ -253,29 +240,25 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 
     void OnCollisionStay2D(Collision2D other)
     {
-        // 계속 비비고 있을 때 무적 시간이 끝나면 연타로 맞도록 Stay 추가
         if (data != null && data.contactDamage > 0)
         {
             if (other.gameObject.CompareTag("Player"))
             {
                 PlayerStats ps = other.gameObject.GetComponent<PlayerStats>();
                 if (ps != null)
-                    ps.TakeDamage(data.contactDamage); // TakeDamage 안에 무적 시간 처리가 있어서 연타 방지됨
+                    ps.TakeDamage(data.contactDamage);
             }
         }
     }
 
-    // 인스펙터-씬 뷰에서 기즈모로 거리 확인 (자폭병)
     void OnDrawGizmosSelected()
     {
         if (data != null && data.enemyType == EnemyType.Bomber)
         {
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, data.detectRange);
-
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(transform.position, data.fuseRange);
-
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, data.explosionRange);
         }

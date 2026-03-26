@@ -17,6 +17,10 @@ public class EnemyData : ScriptableObject
     public float moveChangeTime = 2f;
     public int contactDamage = 1;
 
+    [Header("점수")]
+    [Tooltip("처치 시 GameData에 누적되는 점수. 쫄몹=1, 중형=3, 중보스=10")]
+    public int scoreValue = 1;
+
     [Header("Shooter & Spreader Settings")]
     public GameObject bulletPrefab;
     public float bulletSpeed = 5f;

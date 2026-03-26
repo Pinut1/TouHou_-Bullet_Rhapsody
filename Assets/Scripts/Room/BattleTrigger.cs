@@ -19,4 +19,6 @@ public class BattleTrigger : MonoBehaviour
         }
         else return;
     }
+
+    
 }
