@@ -2,14 +2,13 @@ using UnityEngine;
 
 /// <summary>
 /// 씬 간 유지되는 런타임 데이터 싱글턴.
-/// 선택한 캐릭터, 현재 스테이지, 런 중 점수 집계를 담당한다.
+/// 선택한 캐릭터, 현재 스테이지, 런 중 조각(Shards) 집계를 담당한다.
 ///
-/// 사용법:
-///   - TitleScene에서 캐릭터 선택 시 GameData.Instance.selectedCharacter 설정
-///   - Enemy.Die()에서 GameData.Instance.AddEnemyKill(data.scoreValue) 호출
-///   - RoomController.EndBattle()에서 GameData.Instance.AddRoomClear() 호출
-///   - Boss.Die()에서 GameData.Instance.AddBossDefeat() 호출
-///   - 런 종료 시 GameData.Instance.CalculateFinalCoins() → PermanentData.AddCoins()
+/// [수정 사항 - 2026-03-27]
+/// - totalScore -> shards (영구 재화) 로 변경
+/// - shardsEarnedThisRun 추가 (결과 화면용)
+/// - CalculateFinalCoins() 삭제 (런 종료 시 자동 합산 방식으로 변경)
+/// - AddRoomClear, AddBossDefeat 에서 직접 조각 추가
 /// </summary>
 public class GameData : MonoBehaviour
 {
@@ -28,20 +27,15 @@ public class GameData : MonoBehaviour
     public int currentStage = 1;
 
     // ─────────────────────────────────────────────
-    //  런 중 점수 집계
+    //  런 중 집계 및 재화
     // ─────────────────────────────────────────────
-    public int enemiesKilled  = 0;
-    public int roomsCleared   = 0;
-    public int bossesDefeated = 0;
-    public int totalScore     = 0;  // 적 처치 점수 누적 (EnemyData.scoreValue 기준)
-
-    // ─────────────────────────────────────────────
-    //  점수 환산 가중치 (런 종료 시 영구 재화 계산)
-    // ─────────────────────────────────────────────
-    [Header("점수 → 영구 재화 환산 가중치")]
-    public int roomClearReward  = 3;
-    public int bossClearReward  = 20;
-    public int stageClearReward = 10;
+    public int enemiesKilled      = 0;
+    public int roomsCleared       = 0;
+    public int bossesDefeated     = 0;
+    
+    [Header("재화 (Shards)")]
+    public int shards             = 0;  // 영구 재화 (이월됨)
+    public int shardsEarnedThisRun = 0;  // 이번 런에서 획득한 양 (결과창용)
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -55,6 +49,21 @@ public class GameData : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        LoadShards();
+    }
+
+    // ─────────────────────────────────────────────
+    //  데이터 저장/로드 (PermanentData 활용)
+    // ─────────────────────────────────────────────
+    public void SaveShards()
+    {
+        PermanentData.SaveShards(shards);
+    }
+
+    public void LoadShards()
+    {
+        shards = PermanentData.LoadShards();
     }
 
     // ─────────────────────────────────────────────
@@ -62,52 +71,41 @@ public class GameData : MonoBehaviour
     // ─────────────────────────────────────────────
     public void ResetRunData()
     {
-        enemiesKilled  = 0;
-        roomsCleared   = 0;
-        bossesDefeated = 0;
-        totalScore     = 0;
-        currentStage   = 1;
+        enemiesKilled       = 0;
+        roomsCleared        = 0;
+        bossesDefeated      = 0;
+        shardsEarnedThisRun = 0; // shards는 초기화하지 않음 (이월)
+        currentStage        = 1;
     }
 
     // ─────────────────────────────────────────────
-    //  집계 메서드
+    //  집계 메서드 (shards에 즉시 반영)
     // ─────────────────────────────────────────────
 
-    /// <summary>
-    /// 적 처치 시 호출. EnemyData.scoreValue를 인자로 넘긴다.
-    /// 보스처럼 EnemyData가 없는 경우 기본값 1 사용.
-    /// </summary>
+    /// <summary>적 처치 시 호출. EnemyData.scoreValue 만큼 조각 획득.</summary>
     public void AddEnemyKill(int score = 1)
     {
         enemiesKilled++;
-        totalScore += score;
+        shards += score;
+        shardsEarnedThisRun += score;
+        SaveShards();
     }
 
-    /// <summary>방 클리어 시 RoomController에서 호출.</summary>
+    /// <summary>방 클리어 시 호출. 조각 3개 고정 획득.</summary>
     public void AddRoomClear()
     {
         roomsCleared++;
+        shards += 3;
+        shardsEarnedThisRun += 3;
+        SaveShards();
     }
 
-    /// <summary>보스 처치 시 Boss.Die()에서 호출.</summary>
+    /// <summary>보스 처치 시 호출. 조각 15개 고정 획득.</summary>
     public void AddBossDefeat()
     {
         bossesDefeated++;
-    }
-
-    // ─────────────────────────────────────────────
-    //  최종 영구 재화 계산
-    //  런 종료(사망 or 클리어) 시 호출 후 PermanentData.AddCoins()에 넘긴다.
-    // ─────────────────────────────────────────────
-    public int CalculateFinalCoins()
-    {
-        int coins = 0;
-        coins += totalScore;                          // 적 처치 점수 누적값
-        coins += roomsCleared   * roomClearReward;
-        coins += bossesDefeated * bossClearReward;
-        coins += currentStage   * stageClearReward;
-
-        Debug.Log($"[GameData] 런 종료 — 적점수:{totalScore} 방:{roomsCleared} 보스:{bossesDefeated} 스테이지:{currentStage} → 영구 재화 {coins}");
-        return coins;
+        shards += 15;
+        shardsEarnedThisRun += 15;
+        SaveShards();
     }
 }

@@ -34,6 +34,9 @@ public class TilemapPainter : MonoBehaviour
         _initializer.SetTilemap(tilemap);
     }
 
+    // 맵 생성 완료 이벤트 — LoadingManager가 구독해 페이드아웃 타이밍을 잡습니다.
+    public static event System.Action OnMapReady;
+
     // ─────────────────────────────────────────────────────
     /// <summary>맵을 새로 생성하고 Tilemap에 페인팅합니다.</summary>
     public List<RoomNode> GenerateAndPaint()
@@ -57,6 +60,9 @@ public class TilemapPainter : MonoBehaviour
         // 5. Composite Collider 재계산
         if (tilemap.TryGetComponent<CompositeCollider2D>(out var comp))
             comp.GenerateGeometry();
+
+        // 6. 맵 완성 알림
+        OnMapReady?.Invoke();
 
         return rooms;
     }

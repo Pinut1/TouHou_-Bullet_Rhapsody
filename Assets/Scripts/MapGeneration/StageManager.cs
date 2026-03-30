@@ -33,6 +33,10 @@ public class StageManager : MonoBehaviour
 
     void Start()
     {
+        // 씬 재로드 후에도 스테이지 유지 — GameData(DontDestroyOnLoad)에서 동기화
+        if (GameData.Instance != null)
+            currentStage = GameData.Instance.currentStage;
+
         GenerateStage();
     }
 
@@ -86,13 +90,29 @@ public class StageManager : MonoBehaviour
     public void OnBossCleared()
     {
         Debug.Log($"[StageManager] Stage {currentStage} 클리어!");
-        currentStage++;
+
+        // GameData에 스테이지 증가 저장 (씬 재로드 후에도 유지)
+        if (GameData.Instance != null)
+            GameData.Instance.currentStage++;
+
+        currentStage = GameData.Instance != null ? GameData.Instance.currentStage : currentStage + 1;
+
         LoadNextStage();
     }
 
     void LoadNextStage()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
+        if (currentStage > 2)
+        {
+            Debug.Log("[StageManager] 데모 클리어! EternalScene으로 복귀");
+            GameData.Instance?.ResetRunData();
+            SceneLoader.Load("EternalScene");
+            return;
+        }
+
+        // 같은 씬 재로드 (로딩 화면 경유)
+        SceneLoader.Load(SceneManager.GetActiveScene().name);
     }
 
     // ── 유틸 ───────────────────────────────────────────────
