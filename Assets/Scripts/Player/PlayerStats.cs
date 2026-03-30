@@ -3,6 +3,9 @@ using System.Collections;
 
 public class PlayerStats : MonoBehaviour, IDamageable
 {
+    // 사망 이벤트 — GameOverUI가 구독
+    public static event System.Action OnPlayerDeath;
+
     [Header("HP Settings")]
     public int maxHP = 5;
     public int currentHP;
@@ -70,7 +73,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
             currentHP = 0;
             isDead = true;
             Debug.Log("Player Died!");
-            // 사망 처리 (GameManager 연동 등)
+            OnPlayerDeath?.Invoke();
         }
         else
         {

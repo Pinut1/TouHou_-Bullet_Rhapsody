@@ -13,7 +13,14 @@
 - 빌드 세팅, 씬 추가 등도 에디터에서 직접 하거나 사용자에게 단계별 안내로 전달
 - **수정 가능한 파일**: `.cs` `.md` `.txt` `.json` `.xml` 등 순수 텍스트 파일만
 
+## 🔇 CLI 출력 규칙
+
+- 작업 과정 혼잣말 **출력 금지** ("이미 턴을 썼으니~", "수정!", "고!", "시작!" 등)
+- 완료 후 **결과만 간결하게** 출력 (변경한 파일명 + 핵심 내용 1~2줄)
+- 불필요한 중간 상태 메시지, 감탄사, 진행 나레이션 모두 생략
+
 ---
+
 
 ## 프로젝트 개요
 
@@ -169,6 +176,7 @@ Assets/Scripts/
 4. **스테이지 2개 연결** 루미아 → 치르노 (3/31~4/6)
 5. **TitleScene 세팅** — BGM + 버튼 3개 (TitleManager.cs 사용)
 6. **버그 픽스 + 데모 마무리** (4/7~4/10)
+7. **[상의필요] Antigravity와 다음 작업 논의**
 
 데모 이후 작업: 겜블방(테위), 타일맵 제대로 된 영원정, 호감도 시스템
 
@@ -185,6 +193,29 @@ Assets/Scripts/
 | ✅ 2026-03-26 | MainMenuScene 버튼 → StoryScene 으로 전환 연결 | 기존 "게임 시작" 버튼 씬 이름 수정 |
 | ✅ 2026-03-26 | Boss_Rumia.cs 구현 완성 | [AG:설계완료] 아래 명세 보고 TODO 체우기 |
 | ✅ 2026-03-26 | NPCInteraction.cs 연출 추가 | [AG:설계완료] 아래 명세 참고 |
+| 🔲 대기 | GameData.cs shards 버전 교체 | [AG:설계완료] 아래 명세 참고 |
+| 🔲 대기 | PermanentData.cs shards 버전 교체 | [AG:설계완료] 아래 명세 참고 |
+
+### GameData.cs / PermanentData.cs 교체 명세 (Gemini CLI용)
+
+**주의**: 이건 파일을 **교체**가 아니라 **수정**입니다. 기존 파일에서 변경 사항만 적용.
+
+#### GameData.cs 변경사항
+- `totalScore` 필드 → `shards` 로 개명 (타입 int 동일)
+- `shardsEarnedThisRun` 필드 추가 (`public int shardsEarnedThisRun = 0;`)
+- `CalculateFinalCoins()` 메서드 **삭제**
+- `AddEnemyKill(int score)` 내부: `totalScore +=` → `shards +=` 로 변경
+- `ResetRunData()` 내부: `shards` 초기화 **하지 않음** (이월), `shardsEarnedThisRun = 0;` 추가
+- 주석 상단 summary 에서 `CalculateFinalCoins()` 언급 제거
+
+#### PermanentData.cs 변경사항
+- LuckyCoins 관련 메서드/프로퍼티 **전부 삭제**
+- `PurchaseUpgrade(int cost)` 구현: `GameData.Instance.shards -= cost`
+- 강화 비용 (데모 기준): HP 10/20/35, 게이지 15/25/40, 골드 8/15/25 조각
+
+**공통 주의사항**:
+- `.unity` `.prefab` `.asset` `.meta` 절대 수정 금지 — `.cs` 파일만
+- `linearVelocity` 사용, `FindFirstObjectByType` 사용
 
 ### NPCInteraction 연출 명세 (Gemini CLI용)
 
