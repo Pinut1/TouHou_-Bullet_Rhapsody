@@ -42,6 +42,7 @@ public class GameData : MonoBehaviour
     // ─────────────────────────────────────────────
     void Awake()
     {
+        Debug.Log($"GameData Awake: shards={shards}, enemiesKilled={enemiesKilled}, currentStage={currentStage}");
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

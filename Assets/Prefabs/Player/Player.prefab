@@ -53,6 +53,7 @@ MonoBehaviour:
   firePoint: {fileID: 2759139869270700574}
   currentAmmo: 0
   isReloading: 0
+  reloadProgress: 0
 --- !u!1 &3264833871710731840
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,7 +134,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 987966343
-  m_SortingLayer: 4
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -168421969075237668, guid: 16b41465f97707c4da12187b30f0617f, type: 3}
@@ -211,6 +212,7 @@ GameObject:
   - component: {fileID: 6104886649391577596}
   - component: {fileID: 213443002543888959}
   - component: {fileID: 4111871157245648463}
+  - component: {fileID: 2633298711917569140}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -281,7 +283,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1371613321
-  m_SortingLayer: 1
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -838110375, guid: 6ce5aebc3f2ff8148ae1a857af23ec35, type: 3}
@@ -476,6 +478,21 @@ MonoBehaviour:
   hasTakenDamage: 0
   iFrameDuration: 1
   blinkInterval: 0.1
+--- !u!114 &2633298711917569140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3610407280787727753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 901c32b8864b33a4eabb4a0e10920274, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  gold: 0
+  keys: 0
+  bombs: 0
 --- !u!1001 &9217607276881222795
 PrefabInstance:
   m_ObjectHideFlags: 0

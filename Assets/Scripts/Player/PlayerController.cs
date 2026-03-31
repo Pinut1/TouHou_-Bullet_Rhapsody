@@ -63,6 +63,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // 사망 시 입력 차단
+        PlayerStats ps = GetComponent<PlayerStats>();
+        if (ps != null && ps.isDead)
+        {
+            moveInput = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+            UpdateAnimation();
+            return;
+        }
+
         // 컷씬 연출 중에는 입력 무시
         if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
         {

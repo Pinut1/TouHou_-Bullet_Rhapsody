@@ -62,7 +62,7 @@ public class GameOverUI : MonoBehaviour
         // 결과 텍스트 업데이트
         if (GameData.Instance != null)
         {
-            int shards   = GameData.Instance.totalScore;   // CLI 교체 후 → shards
+            int shards   = GameData.Instance.shards;
             int enemies  = GameData.Instance.enemiesKilled;
             int stage    = GameData.Instance.currentStage;
 

@@ -47,9 +47,11 @@ public class StagePortal : MonoBehaviour
     /// </summary>
     public void GoToStage1()
     {
-        // 새 런 시작: 스테이지 1부터
         if (GameData.Instance != null)
+        {
+            GameData.Instance.ResetRunData(); // 런 집계 초기화 (shards는 이월)
             GameData.Instance.currentStage = 1;
+        }
 
         SceneLoader.Load(stage1SceneName);
     }
