@@ -32,6 +32,9 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
     void Start()
     {
+        // 영구 업그레이드 보너스 반영
+        maxHP += PermanentData.GetMaxHPBonus();
+
         currentHP = maxHP;
         currentArmor = 0;
         pc = GetComponent<PlayerController>();

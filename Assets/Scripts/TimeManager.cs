@@ -20,6 +20,9 @@ public class TimeManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // 영구 업그레이드 보너스 반영
+        maxGauge += PermanentData.GetGaugeBonus();
+
         currentGauge = maxGauge;
     }
 

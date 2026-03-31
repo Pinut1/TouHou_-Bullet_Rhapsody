@@ -11,6 +11,9 @@ public class StageManager : MonoBehaviour
 {
     public static StageManager Instance { get; private set; }
 
+    // 런 클리어 이벤트 — RunResultUI가 구독
+    public static event System.Action OnRunCleared;
+
     [Header("참조")]
     public TilemapPainter tilemapPainter;
 
@@ -103,11 +106,12 @@ public class StageManager : MonoBehaviour
     void LoadNextStage()
     {
         // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
-        if (currentStage > 2)
+        if (currentStage >= 2)
         {
-            Debug.Log("[StageManager] 데모 클리어! EternalScene으로 복귀");
-            GameData.Instance?.ResetRunData();
-            SceneLoader.Load("EternalScene");
+            Debug.Log("[StageManager] 데모 클리어! 결산 화면 표시");
+            // RunResultUI가 이벤트 받아서 결산 → 씬 이동 처리
+            // GameData.ResetRunData()는 RunResultUI에서 "영원정으로" 버튼 클릭 시 호출됨
+            OnRunCleared?.Invoke();
             return;
         }
 

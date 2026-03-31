@@ -539,7 +539,7 @@ MonoBehaviour:
   fadeInTime: 0.5
   holdTime: 0.5
   fadeOutTime: 1
-  fallbackTimeout: 5
+  fallbackTimeout: 2
 --- !u!1 &1538125558
 GameObject:
   m_ObjectHideFlags: 0

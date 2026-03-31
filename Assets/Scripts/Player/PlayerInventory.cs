@@ -7,6 +7,12 @@ public class PlayerInventory : MonoBehaviour
     public int keys = 0;
     public int bombs = 0;
 
+    void Start()
+    {
+        // 영구 업그레이드 시작 골드 보너스 반영
+        gold += PermanentData.GetStartGoldBonus();
+    }
+
     public void AddGold(int amount)
     {
         gold += amount;
