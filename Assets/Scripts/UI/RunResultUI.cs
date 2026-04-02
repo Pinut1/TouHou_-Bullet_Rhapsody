@@ -9,15 +9,10 @@ using UnityEngine.UI;
 /// [이벤트 구독]
 ///   PlayerStats.OnPlayerDeath  → 사망 결산
 ///   StageManager.OnRunCleared  → 클리어 결산
-/// [씬 Canvas 구성]
-/// Canvas
-///   └── ResultPanel (기본 비활성화, 이 스크립트 부착)
-///       ├── CharacterImage (Image — 사망/클리어 캐릭터 일러스트 스프라이트)
-///       ├── TitleImage     (Image — 사망/클리어 타이포그래피 스프라이트)
-///       ├── ShardsText     (TMP — "획득 조각: N개")
-///       ├── EnemiesText    (TMP — "처치: N마리")
-///       ├── StageText      (TMP — "도달 스테이지: N")
-///       └── ReturnButton   (Button — "영원정으로")
+///
+/// [BGM]
+///   BossBGMController와 동일한 패턴으로 페이드인 재생
+///   사망 / 클리어 BGM 분리, 영원정으로 버튼 클릭 시 페이드아웃
 /// </summary>
 public class RunResultUI : MonoBehaviour
 {
@@ -25,8 +20,8 @@ public class RunResultUI : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private GameObject      panel;
-    [SerializeField] private Image           characterImage; // 캐릭터 일러스트 (사망/클리어)
-    [SerializeField] private Image           titleImage;     // 타이포그래피 이미지 (사망/클리어)
+    [SerializeField] private Image           characterImage;
+    [SerializeField] private Image           titleImage;
     [SerializeField] private TextMeshProUGUI shardsText;
     [SerializeField] private TextMeshProUGUI enemiesText;
     [SerializeField] private TextMeshProUGUI stageText;
@@ -34,25 +29,39 @@ public class RunResultUI : MonoBehaviour
 
     [Header("설정")]
     [SerializeField] private float showDelay       = 1.2f;
-    [SerializeField] private int   deathImageIndex = 2;   // 소녀치료중 로딩 이미지
-    [SerializeField] private int   clearImageIndex = 3;   // 소녀이송중 로딩 이미지
+    [SerializeField] private int   deathImageIndex = 2;
+    [SerializeField] private int   clearImageIndex = 3;
 
     [Header("캐릭터 일러스트 스프라이트")]
-    [SerializeField] private Sprite deathCharacterSprite;  // 사망 시 캐릭터 (만신창이 레이무 등)
-    [SerializeField] private Sprite clearCharacterSprite;  // 클리어 시 캐릭터 (멀쩡한 레이무 등)
+    [SerializeField] private Sprite deathCharacterSprite;
+    [SerializeField] private Sprite clearCharacterSprite;
 
     [Header("타이포그래피 스프라이트")]
-    [SerializeField] private Sprite deathTitleSprite;  // 사망 타이틀 이미지 (예: 만신창이)
-    [SerializeField] private Sprite clearTitleSprite;  // 클리어 타이틀 이미지 (예: CLEAR!)
+    [SerializeField] private Sprite deathTitleSprite;
+    [SerializeField] private Sprite clearTitleSprite;
+
+    [Header("BGM")]
+    [SerializeField] private AudioClip deathBGM;           // 사망 시 BGM
+    [SerializeField] private AudioClip clearBGM;           // 클리어 시 BGM
+    [SerializeField] [Range(0f, 1f)] private float bgmVolume   = 0.8f;
+    [SerializeField] private float bgmFadeInTime  = 1f;
+    [SerializeField] private float bgmFadeOutTime = 1.5f;
+
+    // ── BGM 전용 AudioSource (BossBGMController와 동일한 구조) ──
+    private AudioSource _bgmSource;
 
     // ─────────────────────────────────────────────
 
     private void Awake()
     {
-        Debug.Log("Result Panel Awake");
         if (panel != null) panel.SetActive(false);
 
-        // 오브젝트가 비활성 상태여도 이벤트를 받기 위해 Awake에서 구독
+        // BGM용 AudioSource 런타임 생성 — BossBGMController와 동일한 패턴
+        _bgmSource             = gameObject.AddComponent<AudioSource>();
+        _bgmSource.loop        = true;
+        _bgmSource.playOnAwake = false;
+        _bgmSource.volume      = 0f;
+
         PlayerStats.OnPlayerDeath += OnDeath;
         StageManager.OnRunCleared += OnClear;
     }
@@ -65,17 +74,14 @@ public class RunResultUI : MonoBehaviour
 
     // ── 이벤트 핸들러 ─────────────────────────────
 
-    private void OnDeath()  => StartCoroutine(Show(ResultMode.Death));
-    private void OnClear()  => StartCoroutine(Show(ResultMode.Clear));
+    private void OnDeath() => StartCoroutine(Show(ResultMode.Death));
+    private void OnClear() => StartCoroutine(Show(ResultMode.Clear));
 
     // ── 표시 루틴 ─────────────────────────────────
 
     private IEnumerator Show(ResultMode mode)
-    {  Debug.Log("Result Panel Show");
+    {
         yield return new WaitForSeconds(showDelay);
-
-        // 참조 null 체크
-        Debug.Log($"[RunResultUI] panel={panel}, characterImage={characterImage}, titleImage={titleImage}");
 
         // 캐릭터 일러스트 교체
         if (characterImage != null)
@@ -93,14 +99,13 @@ public class RunResultUI : MonoBehaviour
             if (titleSprite != null) titleImage.SetNativeSize();
         }
 
-        // 런 결과
+        // 런 결과 텍스트
         if (GameData.Instance != null)
         {
             int shards  = GameData.Instance.shards;
             int enemies = GameData.Instance.enemiesKilled;
             int stage   = GameData.Instance.currentStage;
 
-            Debug.Log($"{shards} {enemies} {stage}");
             if (shardsText  != null) shardsText.text  = $"획득 조각    {shards} 개";
             if (enemiesText != null) enemiesText.text = $"처치    {enemies} 마리";
             if (stageText   != null) stageText.text   = $"도달 스테이지  {stage}";
@@ -114,15 +119,58 @@ public class RunResultUI : MonoBehaviour
             returnButton.onClick.AddListener(() => OnReturn(imgIndex));
         }
 
-        Debug.Log($"[RunResultUI] panel.SetActive(true) 호출 — mode={mode}");
+        // 패널 표시
         if (panel != null) panel.SetActive(true);
 
+        // BGM 재생 — 사망/클리어 분기
+        AudioClip clip = (mode == ResultMode.Clear) ? clearBGM : deathBGM;
+        PlayBGM(clip);
     }
 
-    // ── 버튼 ─────────────────────────────────────
+    // ── BGM 제어 (BossBGMController와 동일한 구조) ────────────
+
+    private void PlayBGM(AudioClip clip)
+    {
+        if (clip == null || _bgmSource == null) return;
+
+        StopAllCoroutines();  // 혹시 진행 중인 페이드 코루틴 정리
+        _bgmSource.clip   = clip;
+        _bgmSource.volume = 0f;
+        _bgmSource.Play();
+        StartCoroutine(FadeTo(bgmVolume, bgmFadeInTime));
+    }
+
+    private void FadeOutBGM()
+    {
+        StopAllCoroutines();
+        StartCoroutine(FadeTo(0f, bgmFadeOutTime, stopOnDone: true));
+    }
+
+    private IEnumerator FadeTo(float target, float duration, bool stopOnDone = false)
+    {
+        if (_bgmSource == null) yield break;
+
+        float start   = _bgmSource.volume;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed          += Time.unscaledDeltaTime;  // timeScale 0에서도 동작
+            _bgmSource.volume = Mathf.Lerp(start, target, elapsed / duration);
+            yield return null;
+        }
+
+        _bgmSource.volume = target;
+        if (stopOnDone) _bgmSource.Stop();
+    }
+
+    // ── 버튼 ──────────────────────────────────────
 
     public void OnReturn(int imageIndex)
     {
+        // BGM 페이드아웃 후 씬 전환
+        FadeOutBGM();
+
         PlayerPrefs.SetInt("DeathReturn", 1);
         PlayerPrefs.Save();
 

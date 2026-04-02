@@ -99,6 +99,9 @@ public class RoomController : MonoBehaviour
         boss.OnPhaseChanged += OnBossPhaseChanged;
         boss.OnBossDeath    += OnBossDefeated;
 
+        // 보스 스폰 성공 → 필드 BGM 페이드아웃
+        FieldBGMController.Instance?.FadeOut();
+
         // HP바 연결
         BossHPBar hpBar = FindFirstObjectByType<BossHPBar>();
         if (hpBar != null && entry.bossData != null)
@@ -115,6 +118,10 @@ public class RoomController : MonoBehaviour
 
     void OnBossDefeated()
     {
+        // isCleared 가드 — OnBossDeath 이벤트가 다중 구독으로 여러 번 호출돼도
+        // StageManager.OnBossCleared()는 정확히 1번만 실행되도록 방어
+        if (isCleared) return;
+
         EndBattle();
         if (StageManager.Instance != null)
             StageManager.Instance.OnBossCleared();
