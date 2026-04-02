@@ -49,14 +49,15 @@ public class Boss_Rumia : Boss
     [SerializeField] private float spreadWaveInterval = 0.8f;
 
     // ─────────────────────────────────────────────
-    //  Inspector — 패턴 2: 쉐도우 볼트
-    //  플레이어 방향 3연사, 마지막 탄 약 유도
+    //  Inspector — 패턴 2: 다크 커튼
+    //  플레이어 방향으로 5줄 평행 탄막
     // ─────────────────────────────────────────────
-    [Header("패턴 2: 쉐도우 볼트")]
-    [SerializeField] private int   boltCount       = 3;
-    [SerializeField] private float boltSpeed       = 6f;
-    [SerializeField] private float boltInterval    = 0.35f;
-    [SerializeField] private float boltLastSpread  = 20f;   // 마지막 탄 spread 범위
+    [Header("패턴 2: 다크 커튼")]
+    [SerializeField] private int   lineCount           = 5;
+    [SerializeField] private float lineSpacing         = 0.6f;
+    [SerializeField] private int   curtainWaveCount    = 5;
+    [SerializeField] private float curtainWaveInterval = 0.25f;
+    [SerializeField] private float curtainBulletSpeed  = 5f;
 
     // ─────────────────────────────────────────────
     //  Inspector — 패턴 3 (Phase 2): 나이트 레인
@@ -68,6 +69,7 @@ public class Boss_Rumia : Boss
     [SerializeField] private float rainInterval     = 0.5f;
     [SerializeField] private float rainWarningTime  = 0.6f;
     [SerializeField] private float rainBulletSpeed  = 5f;
+    [SerializeField] private float rainBulletScale; // 낙하탄 크기 배율 (1 = 기본)
 
     // ─────────────────────────────────────────────
     //  Inspector — 시야 제한 기믹
@@ -96,31 +98,52 @@ public class Boss_Rumia : Boss
     // ─────────────────────────────────────────────
     //  Start
     // ─────────────────────────────────────────────
-    protected override void Start()
+// Boss_Rumia.cs의 Start() 부분만 교체하면 됩니다.
+// 아래 코드로 기존 Start()를 통째로 교체하세요.
+
+protected override void Start()
+{
+    currentHP = maxHP;
+    rb        = GetComponent<Rigidbody2D>();
+    rb.freezeRotation = true;
+    player    = GameObject.FindWithTag("Player")?.transform;
+    spriteRenderer = GetComponent<SpriteRenderer>();
+
+    ApplyBossData();
+
+    bgm = GetComponentInChildren<BossBGMController>();
+    if (bgm == null) bgm = FindFirstObjectByType<BossBGMController>();
+    if (bgm != null && bossData?.bossBGM != null)
+        bgm.PlayBGM(bossData.bossBGM);
+
+    // ── 수정: Inspector 연결 대신 런타임에 태그로 탐색 ──────
+    // Instantiate 후 씬 오브젝트 참조가 끊기는 문제 해소
+    // Unity 씬에서 Global Light 2D 오브젝트에 "GlobalLight" 태그를 달아두면 됩니다
+    if (globalLight == null)
     {
-        currentHP = maxHP;
-        rb        = GetComponent<Rigidbody2D>();
-        rb.freezeRotation = true;
-        player    = GameObject.FindWithTag("Player")?.transform;
-        spriteRenderer = GetComponent<SpriteRenderer>();
-
-        ApplyBossData();
-
-        bgm = GetComponentInChildren<BossBGMController>();
-        if (bgm == null) bgm = FindFirstObjectByType<BossBGMController>();
-        if (bgm != null && bossData?.bossBGM != null)
-            bgm.PlayBGM(bossData.bossBGM);
-
-        // 시야 제한 적용
-        if (globalLight != null)
-            globalLight.intensity = darkIntensity;
-
-        StartCoroutine(BossLoop());
-
-        RoomController room = FindFirstObjectByType<RoomController>();
-        if (room != null) room.RegisterBoss(this);
+        var lightObj = GameObject.FindWithTag("GlobalLight");
+        if (lightObj != null)
+            globalLight = lightObj.GetComponent<Light2D>();
+        else
+            Debug.LogWarning("[Boss_Rumia] 'GlobalLight' 태그 오브젝트를 찾을 수 없습니다. " +
+                             "씬의 Global Light 2D 오브젝트에 태그를 추가해주세요.");
     }
+    // ───────────────────────────────────────────────────────
 
+    // 시야 제한 적용
+    if (globalLight != null)
+        globalLight.intensity = darkIntensity;
+    else
+        Debug.LogWarning("[Boss_Rumia] globalLight가 null입니다. 시야 제한 기믹이 동작하지 않습니다.");
+
+    // 플레이어 주변 조명 켜기
+    PlayerLightController.Instance?.Enable();
+
+    StartCoroutine(BossLoop());
+
+    RoomController room = FindFirstObjectByType<RoomController>();
+    if (room != null) room.RegisterBoss(this);
+}
     // ─────────────────────────────────────────────
     //  BossLoop
     // ─────────────────────────────────────────────
@@ -141,7 +164,7 @@ public class Boss_Rumia : Boss
             switch (next)
             {
                 case 0: yield return StartCoroutine(Pattern_DarkSpread()); break;
-                case 1: yield return StartCoroutine(Pattern_ShadowBolt());  break;
+                case 1: yield return StartCoroutine(Pattern_DarkCurtain()); break;
                 case 2: yield return StartCoroutine(Pattern_NightRain());   break;  // Phase 2 only
             }
 
@@ -214,6 +237,9 @@ public class Boss_Rumia : Boss
             globalLight.intensity = normalIntensity;
         }
 
+        // 플레이어 주변 조명 끄기 (Global Light 복원 완료 후)
+        PlayerLightController.Instance?.Disable();
+
         base.Die();
     }
 
@@ -239,24 +265,31 @@ public class Boss_Rumia : Boss
     }
 
     // ─────────────────────────────────────────────
-    //  패턴 2: 쉐도우 볼트
-    //  플레이어 방향 N연사 (마지막 탄 약 spread)
+    //  패턴 2: 다크 커튼
+    //  플레이어 방향 기준 5줄 평행 탄막을 N웨이브 발사
     // ─────────────────────────────────────────────
-    private IEnumerator Pattern_ShadowBolt()
+    private IEnumerator Pattern_DarkCurtain()
     {
-        for (int i = 0; i < boltCount; i++)
+        if (player == null) yield break;
+
+        // 발사 방향 & 수직축 (줄 간격용)
+        Vector2 toPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
+        Vector2 perp     = new Vector2(-toPlayer.y, toPlayer.x); // 90도 수직
+        float   angle    = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
+
+        for (int wave = 0; wave < curtainWaveCount; wave++)
         {
-            if (player == null || isDead) yield break;
+            if (isDead) yield break;
 
-            Vector2 toPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
-            float   angle    = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
+            // 5줄 동시 발사
+            for (int i = 0; i < lineCount; i++)
+            {
+                float   offset   = (i - (lineCount - 1) / 2f) * lineSpacing;
+                Vector2 spawnPos = (Vector2)transform.position + perp * offset;
+                base.FireBullet(darkBulletPrefab, spawnPos, angle, curtainBulletSpeed);
+            }
 
-            // 마지막 탄은 약 spread 추가
-            if (i == boltCount - 1)
-                angle += Random.Range(-boltLastSpread * 0.5f, boltLastSpread * 0.5f);
-
-            base.FireBullet(darkBulletPrefab, transform.position, angle, boltSpeed);
-            yield return new WaitForSeconds(boltInterval);
+            yield return new WaitForSeconds(curtainWaveInterval);
         }
     }
 
@@ -296,10 +329,14 @@ public class Boss_Rumia : Boss
         if (darkBulletPrefab != null)
         {
             GameObject bullet = Instantiate(darkBulletPrefab, pos, Quaternion.identity);
+
+            // 낙하탄 크기 적용
+            bullet.transform.localScale = Vector3.one * rainBulletScale;
+
             if (bullet.TryGetComponent<Rigidbody2D>(out var rbb))
             {
-                // 낙하탄이므로 초기 속도는 0 또는 아래로 향하는 약한 속도
-                rbb.linearVelocity = Vector2.zero;
+                // 낙하탄이므로 위에서 떨어지는 방향으로 발사
+                rbb.linearVelocity = Vector2.down * rainBulletSpeed;
             }
         }
     }

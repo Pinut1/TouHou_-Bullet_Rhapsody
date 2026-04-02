@@ -19,7 +19,26 @@ public class CameraFallow : MonoBehaviour
 
     void Start()
     {
-        offset = transform.position - target.position;
+        // Inspector 연결이 없는 경우(프리팹 Instantiate 등) "Player" 태그로 자동 탐색
+        if (target == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+                target = player.transform;
+            else
+                Debug.LogWarning("[CameraFallow] 'Player' 태그 오브젝트를 찾을 수 없습니다.");
+        }
+
+        if (target != null)
+            offset = transform.position - target.position;
+    }
+
+    /// <summary>캐릭터 선택 시스템에서 프리팹 스폰 후 외부에서 타겟을 재설정할 때 사용</summary>
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+        if (target != null)
+            offset = transform.position - target.position;
     }
 
     void LateUpdate()

@@ -27,6 +27,9 @@ public class StageManager : MonoBehaviour
 
     public List<RoomNode> CurrentRooms { get; private set; } = new();
 
+    // OnBossCleared 중복 호출 방지 (여러 RoomController가 구독 시 대비)
+    private bool stageCleared = false;
+
     // ── 초기화 ────────────────────────────────────────────
     void Awake()
     {
@@ -38,7 +41,15 @@ public class StageManager : MonoBehaviour
     {
         // 씬 재로드 후에도 스테이지 유지 — GameData(DontDestroyOnLoad)에서 동기화
         if (GameData.Instance != null)
+        {
             currentStage = GameData.Instance.currentStage;
+            Debug.Log($"[StageManager] Start — GameData 동기화 완료. currentStage={currentStage}");
+        }
+        else
+        {
+            Debug.LogError("[StageManager] Start — GameData.Instance가 null! " +
+                           "SampleScene에 GameData 오브젝트가 배치되어 있는지 확인하세요.");
+        }
 
         GenerateStage();
     }
@@ -57,6 +68,9 @@ public class StageManager : MonoBehaviour
         Debug.Log($"[StageManager] Stage {currentStage} 맵 생성 완료 ({CurrentRooms.Count}개 방)");
 
         SpawnPlayerAtStartRoom();
+
+        // 필드 BGM 재생
+        FieldBGMController.Instance?.PlayForStage(currentStage);
     }
 
     // ── 플레이어 시작방 스폰 ───────────────────────────────
@@ -92,6 +106,9 @@ public class StageManager : MonoBehaviour
     // ── 보스 클리어 → 다음 스테이지 ───────────────────────
     public void OnBossCleared()
     {
+        if (stageCleared) return;   // 이미 처리됐으면 무시
+        stageCleared = true;
+
         Debug.Log($"[StageManager] Stage {currentStage} 클리어!");
 
         // GameData에 스테이지 증가 저장 (씬 재로드 후에도 유지)
@@ -106,7 +123,7 @@ public class StageManager : MonoBehaviour
     void LoadNextStage()
     {
         // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
-        if (currentStage >= 2)
+        if (currentStage > 2)
         {
             Debug.Log("[StageManager] 데모 클리어! 결산 화면 표시");
             // RunResultUI가 이벤트 받아서 결산 → 씬 이동 처리
