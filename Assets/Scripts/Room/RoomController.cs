@@ -72,6 +72,8 @@ public class RoomController : MonoBehaviour
         TrySpawnBoss();
     }
 
+    
+
     // ─────────────────────────────────────────────
     //  보스 스폰
     //  BossRegistry에서 currentStage 기준 BossEntry를 꺼내 방 중앙에 스폰.
@@ -92,8 +94,9 @@ public class RoomController : MonoBehaviour
         boss = bossObj.GetComponent<Boss>();
         if (boss == null) return;
 
-        // BossData 주입
+        // BossData 및 대화 데이터 주입
         boss.bossData = entry.bossData;
+        boss.SetDialogueLines(entry.dialogueByCharacter, entry.defaultDialogue);
 
         // 이벤트 구독
         boss.OnPhaseChanged += OnBossPhaseChanged;

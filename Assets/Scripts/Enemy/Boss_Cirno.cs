@@ -245,27 +245,36 @@ public class Boss_Cirno : Boss
     //  BossLoop
     // ─────────────────────────────────────────────
     protected override IEnumerator BossLoop()
+{
+    // ── 등장 연출 + 대화 ──────────────────────────────
+    yield return StartCoroutine(EntranceAndDialogue());
+
+    yield return new WaitForSeconds(2f);
+
+    // ── 전투 패턴 ────────────────────────────────────
+    while (!isDead && currentPhase == 1)
     {
-        yield return new WaitForSeconds(2f);
+        isExecutingPattern = true;
+        int next = PickPattern(3, lastPatternIndex);
+        lastPatternIndex = next;
 
-        while (!isDead && currentPhase == 1)
+        switch (next)
         {
-            isExecutingPattern = true;
-
-            int next         = PickPattern(3, lastPatternIndex);
-            lastPatternIndex = next;
-
-            switch (next)
-            {
-                case 0: yield return StartCoroutine(Pattern1_IcicleFall());  break;
-                case 1: yield return StartCoroutine(Pattern1_FreezeBolt());  break;
-                case 2: yield return StartCoroutine(Pattern1_FreezeBurst()); break;
-            }
-
-            isExecutingPattern = false;
-            yield return new WaitForSeconds(patternCooldown);
+            case 0: yield return StartCoroutine(Pattern1_IcicleFall());  break;
+            case 1: yield return StartCoroutine(Pattern1_FreezeBolt());  break;
+            case 2: yield return StartCoroutine(Pattern1_FreezeBurst()); break;
         }
+
+        isExecutingPattern = false;
+        yield return new WaitForSeconds(patternCooldown);
     }
+}
+
+
+protected override IEnumerator EntranceSequence()
+{
+    yield return new WaitForSecondsRealtime(0.3f);
+}
 
     // ─────────────────────────────────────────────
     //  CheckPhase
