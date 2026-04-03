@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections;
-
+using System.Linq; // FirstOrDefault 사용
 public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 {
     [Header("Base Stats")]
@@ -12,6 +12,10 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public Action<int> OnPhaseChanged;
     public Action OnBossDeath;
     // ──────────────────────────────────────────────────────────
+
+    // BossRegistry.BossEntry에서 주입받을 대화 라인
+    private DialogueLine[] _entranceLines;  
+
 
     [Header("보스 데이터 (BossRegistry에서 주입됨)")]
     public BossData bossData;
@@ -107,4 +111,37 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         OnBossDeath?.Invoke();
         Destroy(gameObject, 0.5f);
     }
+
+    
+    // ── 주입 메서드 (RoomController에서 호출) ────────────
+    public void SetDialogueLines(BossRegistry.CharacterDialogueSet[] byChar,
+                                 DialogueLine[]                       defaultLines)
+    {
+    
+    var set = byChar?.FirstOrDefault(
+        d => d.character == GameData.Instance.selectedCharacter);
+    _entranceLines = set?.lines ?? defaultLines;
+    
+    }
+    
+// ── 등장 연출 + 대화 ────────────────────────────────
+protected IEnumerator EntranceAndDialogue()
+{
+    // 1. 등장 연출 (자식 클래스 override)
+    yield return StartCoroutine(EntranceSequence());
+
+    // 2. 비주얼노벨 대화
+    if (_entranceLines != null && _entranceLines.Length > 0)
+    {
+        if (DialogueSystem.Instance != null)
+            yield return StartCoroutine(
+                DialogueSystem.Instance.PlayDialogue(_entranceLines));
+    }
+}
+
+// ── 기본 등장 연출 (override 가능) ──────────────────
+protected virtual IEnumerator EntranceSequence()
+{
+    yield return new WaitForSecondsRealtime(0.5f);
+}
 }

@@ -148,30 +148,37 @@ protected override void Start()
     //  BossLoop
     // ─────────────────────────────────────────────
     protected override IEnumerator BossLoop()
+{
+    // ── 등장 연출 + 대화 ──────────────────────────────
+    yield return StartCoroutine(EntranceAndDialogue());
+
+    yield return new WaitForSeconds(1.5f);
+
+    // ── 전투 패턴 ────────────────────────────────────
+    while (!isDead)
     {
-        yield return new WaitForSeconds(1.5f);
+        isExecutingPattern = true;
+        int patternCount = (currentPhase == 1) ? 2 : 3;
+        int next = PickPattern(patternCount, lastPatternIndex);
+        lastPatternIndex = next;
 
-        while (!isDead)
+        switch (next)
         {
-            isExecutingPattern = true;
-
-            // Phase 1: 패턴 2개 중 랜덤
-            // Phase 2: 패턴 3개 중 랜덤
-            int patternCount = (currentPhase == 1) ? 2 : 3;
-            int next = PickPattern(patternCount, lastPatternIndex);
-            lastPatternIndex = next;
-
-            switch (next)
-            {
-                case 0: yield return StartCoroutine(Pattern_DarkSpread()); break;
-                case 1: yield return StartCoroutine(Pattern_DarkCurtain()); break;
-                case 2: yield return StartCoroutine(Pattern_NightRain());   break;  // Phase 2 only
-            }
-
-            isExecutingPattern = false;
-            yield return new WaitForSeconds(patternCooldown);
+            case 0: yield return StartCoroutine(Pattern_DarkSpread());  break;
+            case 1: yield return StartCoroutine(Pattern_DarkCurtain()); break;
+            case 2: yield return StartCoroutine(Pattern_NightRain());   break;
         }
+
+        isExecutingPattern = false;
+        yield return new WaitForSeconds(patternCooldown);
     }
+}
+
+protected override IEnumerator EntranceSequence()
+{
+    // 루미아 등장 연출 자리 (나중에 효과 스프라이트 등 추가)
+    yield return new WaitForSecondsRealtime(0.3f);
+}
 
     // ─────────────────────────────────────────────
     //  CheckPhase

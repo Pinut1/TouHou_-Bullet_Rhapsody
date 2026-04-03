@@ -19,6 +19,9 @@ public class BossRegistry : ScriptableObject
     [System.Serializable]
     public class BossEntry
     {
+        [Header("입장 대화 (캐릭터별)")]
+        public CharacterDialogueSet[] dialogueByCharacter; // ← 추가
+        public DialogueLine[]         defaultDialogue;      // ← 추가 (폴백)
         [Tooltip("이 보스가 등장하는 스테이지 번호 (1부터 시작)")]
         public int       stage;
         [Tooltip("스폰할 보스 프리팹 (Boss_XXX 컴포넌트 포함)")]
@@ -74,4 +77,13 @@ public class BossRegistry : ScriptableObject
 
         return pool[Random.Range(0, pool.Count)];
     }
+
+    
+    [System.Serializable]
+    public class CharacterDialogueSet
+    {
+        public GameData.CharacterType character;
+        public DialogueLine[]         lines;
+    }
+
 }
