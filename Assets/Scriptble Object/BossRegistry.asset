@@ -13,7 +13,138 @@ MonoBehaviour:
   m_Name: BossRegistry
   m_EditorClassIdentifier: Assembly-CSharp::BossRegistry
   storyBosses:
-  - stage: 1
+  - dialogueByCharacter:
+    - character: 0
+      lines:
+      - speakerName: Rumia
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uC5B4\uB460 \uC18D\uC5D0\uC11C \uB204\uAC00 \uC654\uB098~?"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "..\uB8E8\uBBF8\uC544? \uBE44\uCF1C\uC918, \uBC14\uC058\uB2C8\uAE4C"
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uBC14\uBE60? \uADF8\uB7FC \uBE68\uB9AC \uB180\uC5B4\uC8FC\uACE0 \uAC00\uBA74
+          \uB418\uC796\uC544~"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "\uB180\uC774\uAC00 \uC544\uB2C8\uB77C \uC774\uBCC0\uC774\uB77C\uAD6C.."
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uC751~ \uC54C\uACD8\uC5B4 \uBE68\uB9AC \uB180\uC790 \uC751?~"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "\uB0B4 \uB9D0\uC744 \uC804\uD600 \uC548 \uB4E3\uACE0 \uC788\uC796\uC544.."
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uB180\uC544\uC904\uB54C\uAE4C\uC9C0 \uB9C9\uACE0 \uC788\uC744\uAC70\uC57C~"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "...\uC88B\uC544, \uC774\uBCC0 \uC870\uC0AC \uACB8 \uC0C1\uB300\uD574\uC904\uAC8C.
+          \uBE68\uB9AC \uB05D\uB0B4."
+    defaultDialogue: []
+    defeatDialogueByCharacter:
+    - character: 0
+      lines:
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uC73C\uC559~ \uC84C\uB2E4!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "...\uC774\uC81C \uBE44\uCF1C\uC904 \uAC70\uC9C0?"
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uC751~ \uADFC\uB370 \uC7AC\uBC0C\uC5C8\uC5B4! \uB610 \uB180\uB7EC
+          \uC640~"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "(\uAD1C\uD788 \uCE58\uB974\uB178\uD558\uACE0 \uB178\uB294\uAC8C \uC544\uB2C8\uAD6C\uB098...)"
+      - speakerName: "\uB8E8\uBBF8\uC544"
+        characterSprite: {fileID: 21300000, guid: a75d8b665d327164c98c78f548add5af, type: 3}
+        position: 1
+        text: "\uC5B4\uB460 \uC18D\uC5D0 \uC788\uC744 \uD14C\uB2C8\uAE4C~ \uC5B8\uC81C\uB4E0\uC9C0~"
+    defaultDefeatDialogue: []
+    stage: 1
+    bossPrefab: {fileID: 7802484708937965921, guid: 34d7fc2faeb5a994da48272822f7e82f, type: 3}
+    bossData: {fileID: 11400000, guid: 74ada34702ad53c44a3456d23eeb8766, type: 2}
+  - dialogueByCharacter:
+    - character: 0
+      lines:
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uC557! \uCE68\uC785\uC790\uB2E4!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "\uCE58\uB974\uB178. \uBE44\uCF1C\uC918 \uC774\uBCC0\uC744 \uC870\uC0AC\uD558\uB294\uC911\uC774\uC57C"
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uC774\uBCC0? \uB610 \uBB34\uC2A8\uC77C \uD130\uC9C4\uAC70\uC57C?
+          \uADF8\uB798\uB3C4 \uC5EC\uAE34 \uB0B4 \uAD6C\uC5ED\uC774\uB2C8\uAE4C \uD568\uBD80\uB85C
+          \uBABB\uC9C0\uB098\uAC00!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "\uC5ED\uC2DC \uB9D0\uC774 \uD1B5\uD560 \uC0C1\uB300\uAC00 \uC544\uB2C8\uB124.."
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uB2F9\uC5F0\uD558\uC9C0 \uC774\uBAB8\uC740 \uCD5C\uAC15\uC774\uB2C8\uAE4C
+          \uADF8\uB7F0\uAC74 \uC548\uD1B5\uD55C\uB2E4\uACE0!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "(\uC9C4\uC9DC.. \uC9C4\uC9DC \uBC14\uBCF4\uB124..)"
+    defaultDialogue:
+    - speakerName: "\uCE58\uB974\uB178"
+      characterSprite: {fileID: -3209093420900581458, guid: f197a87ad5d11cb4888fed79e3d6d22d, type: 3}
+      position: 0
+      text: "\uC548\uB155~"
+    defeatDialogueByCharacter:
+    - character: 0
+      lines:
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uC73C\uC73C\uC73C... \uC774\uBAB8\uC774 \uC9C0\uB2E4\uB2C8!!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "...\uCD5C\uAC15\uC774\uB77C\uACE0 \uD588\uC796\uC544. \uB2E4\uC74C\uC5D4
+          \uC880 \uB354 \uAC15\uD574\uC838."
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uC88B\uC544! \uADF8\uB7EC\uBA74 \uBE44\uCF1C\uC8FC\uAE34 \uD558\uB294\uB370!!
+          \uB2E4\uC74C\uC5D4 \uB0B4\uAC00 \uC774\uACA8!!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "\uADF8\uB798. \uADF8\uB54C \uB610 \uBCF4\uC790."
+      - speakerName: "\uCE58\uB974\uB178"
+        characterSprite: {fileID: -1035090896633514259, guid: 12c583ea710667b428955c713cd43d5e, type: 3}
+        position: 1
+        text: "\uAF2D\uC774\uC57C! \uC57D\uC18D\uD55C \uAC70\uC57C!"
+      - speakerName: "\uB808\uC774\uC13C"
+        characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+        position: 0
+        text: "(\uC57D\uC18D\uD55C \uAE30\uC5B5\uC740 \uC5C6\uB294\uB370...)"
+    defaultDefeatDialogue: []
+    stage: 2
     bossPrefab: {fileID: 7802484708937965921, guid: b1fe3e0b822ba5749be4e6f2532bb8b8, type: 3}
     bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
   rogueBossPool: []

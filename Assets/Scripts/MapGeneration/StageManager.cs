@@ -25,6 +25,10 @@ public class StageManager : MonoBehaviour
     [Header("스테이지 설정")]
     public int currentStage = 1;
 
+    [Header("보스 포탈")]
+    [Tooltip("BossPortal.cs 포함 프리팹 — 보스 처치 후 보스방 중앙에 스폰")]
+    public GameObject bossPortalPrefab;
+
     public List<RoomNode> CurrentRooms { get; private set; } = new();
 
     // OnBossCleared 중복 호출 방지 (여러 RoomController가 구독 시 대비)
@@ -117,10 +121,30 @@ public class StageManager : MonoBehaviour
 
         currentStage = GameData.Instance != null ? GameData.Instance.currentStage : currentStage + 1;
 
-        LoadNextStage();
+        // 즉시 이동 대신 포탈 스폰
+        SpawnBossPortal();
     }
 
-    void LoadNextStage()
+    void SpawnBossPortal()
+    {
+        if (bossPortalPrefab == null)
+        {
+            Debug.LogWarning("[StageManager] bossPortalPrefab이 null 입니다. 즉시 이동으로 대체합니다.");
+            LoadNextStage();
+            return;
+        }
+
+        // 보스방 중앙에 포탈 스폰
+        RoomNode bossRoom = GetRoomByType(RoomType.Boss);
+        Vector3 spawnPos = bossRoom != null
+            ? tilemapPainter.TileToWorld(bossRoom.Center)
+            : Vector3.zero;
+
+        Instantiate(bossPortalPrefab, spawnPos, Quaternion.identity);
+        Debug.Log($"[StageManager] 보스 포탈 스폰 완료: {spawnPos}");
+    }
+
+    public void LoadNextStage()
     {
         // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
         if (currentStage > 2)

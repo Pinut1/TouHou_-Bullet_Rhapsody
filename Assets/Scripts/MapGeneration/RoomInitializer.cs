@@ -35,6 +35,13 @@ public class RoomInitializer : MonoBehaviour
     [Header("문 프리팹 (DoorController 포함)")]
     public GameObject doorPrefab;
 
+    [Header("복도 차단 배리어 (CombatBarrier 포함)")]
+    public GameObject barrierPrefab;
+    [Tooltip("방 경계에서 복도 안쪽으로 배리어를 얼마나 땁을지 (타일 단위)")]
+    public int barrierOffset = 3;
+    [Tooltip("배리어 BoxCollider2D 크기 (복도 너비에 맞게 조정)")]
+    public Vector2 barrierSize = new Vector2(1f, 4f);  // x: 두께, y: 복도 너비
+
     // Tilemap 참조 — TilemapPainter에서 주입
     Tilemap _tilemap;
 
@@ -59,6 +66,7 @@ public class RoomInitializer : MonoBehaviour
 
         // 문은 모든 방 설정 후 배치 (Controller 참조 보장)
         SpawnDoors(rooms);
+        SpawnBarriers(rooms);
     }
 
     // ── 보스방 세팅 ────────────────────────────────────────
@@ -140,6 +148,42 @@ public class RoomInitializer : MonoBehaviour
         }
     }
 
+    // ── 배리어 배치 (복도 차단용 투명 벽) ─────────────────
+    void SpawnBarriers(List<RoomNode> rooms)
+    {
+        if (barrierPrefab == null)
+        {
+            Debug.LogWarning("[RoomInitializer] barrierPrefab이 설정되지 않았습니다.");
+            return;
+        }
+
+        foreach (var room in rooms)
+        {
+            // 상점/겜블/시작방은 배리어 불필요
+            if (room.RoomType == RoomType.Shop   ||
+                room.RoomType == RoomType.Gamble ||
+                room.RoomType == RoomType.Start) continue;
+
+            if (room.Controller == null) continue;
+
+            foreach (var dir in room.OpenDoors)
+            {
+                Vector3    pos = GetBarrierWorldPos(room, dir);
+                Quaternion rot = GetBarrierRotation(dir);  // 배리어 전용 회전
+
+                GameObject barrierObj = Instantiate(barrierPrefab, pos, rot, transform);
+                barrierObj.name = $"Barrier_{room.RoomType}_{dir}";
+
+                // BoxCollider2D 크기 설정 (회전이 방향을 처리하므로 항상 같은 값)
+                if (barrierObj.TryGetComponent<BoxCollider2D>(out var col))
+                    col.size = barrierSize;
+
+                if (barrierObj.TryGetComponent<CombatBarrier>(out var cb))
+                    room.Controller.AddBarrier(cb);
+            }
+        }
+    }
+
     // ── 스폰 포인트 자동 생성 ──────────────────────────────
     Transform[] CreateSpawnPoints(Transform parent, RoomNode room)
     {
@@ -166,12 +210,14 @@ public class RoomInitializer : MonoBehaviour
     // ── 문 위치/회전 계산 ──────────────────────────────────
     Vector3 GetDoorWorldPos(RoomNode room, Direction dir)
     {
+        // BoundsInt.xMax / yMax 는 exclusive (실제 마지막 타일 + 1)
+        // 문은 방 벽 안쪽 마지막 타일에 배치해야 하므로 Max는 -1 보정
         Vector2Int tilePos = dir switch
         {
-            Direction.North => new Vector2Int(room.Center.x, room.Bounds.yMax),
-            Direction.South => new Vector2Int(room.Center.x, room.Bounds.yMin),
-            Direction.East  => new Vector2Int(room.Bounds.xMax, room.Center.y),
-            Direction.West  => new Vector2Int(room.Bounds.xMin, room.Center.y),
+            Direction.North => new Vector2Int(room.Center.x,        room.Bounds.yMax - 1),
+            Direction.South => new Vector2Int(room.Center.x,        room.Bounds.yMin),
+            Direction.East  => new Vector2Int(room.Bounds.xMax - 1, room.Center.y),
+            Direction.West  => new Vector2Int(room.Bounds.xMin,     room.Center.y),
             _               => room.Center
         };
         return _tilemap.CellToWorld(new Vector3Int(tilePos.x, tilePos.y, 0))
@@ -182,4 +228,28 @@ public class RoomInitializer : MonoBehaviour
         (dir == Direction.East || dir == Direction.West)
             ? Quaternion.Euler(0f, 0f, 90f)
             : Quaternion.identity;
+
+    // 배리어 회전 계산 — BoxCollider2D 기본 방향이 세로(1,4)이므로
+    // North/South 복도만 90° 회전시켜서 가로로 만듦
+    Quaternion GetBarrierRotation(Direction dir) =>
+        (dir == Direction.North || dir == Direction.South)
+            ? Quaternion.Euler(0f, 0f, 90f)
+            : Quaternion.identity;
+
+    // ── 배리어 위치 계산 ───────────────────────────────────
+    // 방 경계에서 barrierOffset 타일만큼 복도 안쪽에 배치합니다.
+    // 문(방 경계)보다 바깥에 있으므로 플레이어가 방에 있을 때 절대 닿지 않음.
+    Vector3 GetBarrierWorldPos(RoomNode room, Direction dir)
+    {
+        Vector2Int tilePos = dir switch
+        {
+            Direction.North => new Vector2Int(room.Center.x,        room.Bounds.yMax - 1 + barrierOffset),
+            Direction.South => new Vector2Int(room.Center.x,        room.Bounds.yMin     - barrierOffset),
+            Direction.East  => new Vector2Int(room.Bounds.xMax - 1 + barrierOffset, room.Center.y),
+            Direction.West  => new Vector2Int(room.Bounds.xMin     - barrierOffset, room.Center.y),
+            _               => room.Center
+        };
+        return _tilemap.CellToWorld(new Vector3Int(tilePos.x, tilePos.y, 0))
+               + new Vector3(_tilemap.cellSize.x * 0.5f, _tilemap.cellSize.y * 0.5f, 0f);
+    }
 }

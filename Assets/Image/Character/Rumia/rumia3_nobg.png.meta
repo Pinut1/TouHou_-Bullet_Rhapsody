@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: dc77fbe9446423d4485e7ea64a5a99de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2421553413854739572
+    second: rumia3_nobg_0
+  - first:
+      213: 8743556515877242551
+    second: rumia3_nobg_1
+  - first:
+      213: 8418236589325712031
+    second: rumia3_nobg_2
+  - first:
+      213: 2008655966550628866
+    second: rumia3_nobg_3
+  - first:
+      213: 4849196437141187613
+    second: rumia3_nobg_4
+  - first:
+      213: -1605021540503946521
+    second: rumia3_nobg_5
+  - first:
+      213: 8079796616063724878
+    second: rumia3_nobg_6
+  - first:
+      213: 1621895946116512920
+    second: rumia3_nobg_7
+  - first:
+      213: 5775679453093988381
+    second: rumia3_nobg_8
+  - first:
+      213: -4092555154520113524
+    second: rumia3_nobg_9
+  - first:
+      213: -4803552089486887124
+    second: rumia3_nobg_10
+  - first:
+      213: 6638912990346394096
+    second: rumia3_nobg_11
+  - first:
+      213: 2638522213816875248
+    second: rumia3_nobg_12
+  - first:
+      213: -686037742870001926
+    second: rumia3_nobg_13
+  - first:
+      213: -7497057616694158602
+    second: rumia3_nobg_14
+  - first:
+      213: 6240234034971667771
+    second: rumia3_nobg_15
+  - first:
+      213: 8297065211141607308
+    second: rumia3_nobg_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rumia3_nobg_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 743
+        width: 93
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c327dfff51b9120800000000000000
+      internalID: 2421553413854739572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 5
+        width: 859
+        height: 1019
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b64a6a635a575970800000000000000
+      internalID: 8743556515877242551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_2
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 911
+        width: 157
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a74f5839593d470800000000000000
+      internalID: 8418236589325712031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_3
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 231
+        width: 111
+        height: 570
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a183295fd20eb10800000000000000
+      internalID: 2008655966550628866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_4
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 831
+        width: 12
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ce3e9a77ecb4340800000000000000
+      internalID: 4849196437141187613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_5
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 319
+        width: 99
+        height: 394
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea7965a961d9b9e0800000000000000
+      internalID: -1605021540503946521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_6
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 705
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4da1e5b634312070800000000000000
+      internalID: 8079796616063724878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_7
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 687
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cbbe215c1228610800000000000000
+      internalID: 1621895946116512920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_8
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 657
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18803a9cd5572050800000000000000
+      internalID: 5775679453093988381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_9
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 623
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e722f25c25437c0800000000000000
+      internalID: -4092555154520113524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_10
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 649
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c277c0e23da565db0800000000000000
+      internalID: -4803552089486887124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_11
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 649
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9b254b038222c50800000000000000
+      internalID: 6638912990346394096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_12
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 575
+        width: 18
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8388659f9ed9420800000000000000
+      internalID: 2638522213816875248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_13
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 471
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af609b1ce44ba76f0800000000000000
+      internalID: -686037742870001926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_14
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 301
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fade4891d915f790800000000000000
+      internalID: -7497057616694158602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_15
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 223
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3de9c9eac3c99650800000000000000
+      internalID: 6240234034971667771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rumia3_nobg_16
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 5
+        width: 71
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8fc85c89d8152370800000000000000
+      internalID: 8297065211141607308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rumia3_nobg_0: 2421553413854739572
+      rumia3_nobg_1: 8743556515877242551
+      rumia3_nobg_10: -4803552089486887124
+      rumia3_nobg_11: 6638912990346394096
+      rumia3_nobg_12: 2638522213816875248
+      rumia3_nobg_13: -686037742870001926
+      rumia3_nobg_14: -7497057616694158602
+      rumia3_nobg_15: 6240234034971667771
+      rumia3_nobg_16: 8297065211141607308
+      rumia3_nobg_2: 8418236589325712031
+      rumia3_nobg_3: 2008655966550628866
+      rumia3_nobg_4: 4849196437141187613
+      rumia3_nobg_5: -1605021540503946521
+      rumia3_nobg_6: 8079796616063724878
+      rumia3_nobg_7: 1621895946116512920
+      rumia3_nobg_8: 5775679453093988381
+      rumia3_nobg_9: -4092555154520113524
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

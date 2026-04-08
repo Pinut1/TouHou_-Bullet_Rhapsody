@@ -69,6 +69,7 @@ public class Boss_Rumia : Boss
     [SerializeField] private float rainInterval     = 0.5f;
     [SerializeField] private float rainWarningTime  = 0.6f;
     [SerializeField] private float rainBulletSpeed  = 5f;
+    [SerializeField] private float rainFallHeight   = 4f;    // 낙하 시작 높이 추가
     [SerializeField] private float rainBulletScale; // 낙하탄 크기 배율 (1 = 기본)
 
     // ─────────────────────────────────────────────
@@ -335,7 +336,9 @@ protected override IEnumerator EntranceSequence()
 
         if (darkBulletPrefab != null)
         {
-            GameObject bullet = Instantiate(darkBulletPrefab, pos, Quaternion.identity);
+            // 치르노의 낙하탄처럼 실제 높이에서 스폰시킵니다.
+            Vector2 spawnPos = pos + Vector2.up * rainFallHeight;
+            GameObject bullet = Instantiate(darkBulletPrefab, spawnPos, Quaternion.identity);
 
             // 낙하탄 크기 적용
             bullet.transform.localScale = Vector3.one * rainBulletScale;
@@ -345,6 +348,18 @@ protected override IEnumerator EntranceSequence()
                 // 낙하탄이므로 위에서 떨어지는 방향으로 발사
                 rbb.linearVelocity = Vector2.down * rainBulletSpeed;
             }
+
+            if (bullet.TryGetComponent<EnemyBullet>(out var eb))
+            {
+                // 공중에서 벽과 닿아 파괴되지 않도록 충돌 무시
+                eb.ignoreWalls = true;
+            }
+
+            // 착지까지 대기 후 파괴 (웅덩이는 생략)
+            float fallTime = rainFallHeight / rainBulletSpeed;
+            yield return new WaitForSeconds(fallTime);
+
+            if (bullet != null) Destroy(bullet);
         }
     }
 

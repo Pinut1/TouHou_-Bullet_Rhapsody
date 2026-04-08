@@ -117,12 +117,13 @@ public class WeaponController : MonoBehaviour
         {
             endPoint = hit.point;
 
-            // 적이면 데미지
-            Enemy enemy = hit.collider.GetComponent<Enemy>();
-            if (enemy != null)
+            // IDamageable 인터페이스로 처리 — Enemy, Boss, 기타 피격 가능 오브젝트 모두 대응
+            // GetComponentInParent: Collider가 자식 오브젝트에 있는 경우도 탐색
+            IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
+            if (target != null)
             {
-                enemy.TakeDamage(weapon.weaponDamage);
-                Debug.Log("히트스캔 명중: " + enemy.name);
+                target.TakeDamage(weapon.weaponDamage);
+                Debug.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
             }
         }
         else
@@ -150,7 +151,12 @@ public class WeaponController : MonoBehaviour
         lr.material = new Material(Shader.Find("Sprites/Default"));
         lr.startColor = Color.red;
         lr.endColor = Color.red;
-        lr.sortingOrder = 100;
+
+        // 타일맵 위에 렌더링 — 무기 SpriteRenderer와 동일한 Sorting Layer 사용
+        lr.sortingLayerName = weaponRenderer != null
+            ? weaponRenderer.sortingLayerName
+            : "Default";
+        lr.sortingOrder = 999;  // 같은 레이어 내에서 최상단
 
         yield return new WaitForSeconds(duration);
 

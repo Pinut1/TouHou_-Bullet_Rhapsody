@@ -21,11 +21,16 @@ public class RoomController : MonoBehaviour
 
     [Header("보스 세팅")]
     public BossRegistry bossRegistry;   // TilemapPainter가 런타임 주입
+
+    [Header("상점 / 겜블방 — TilemapPainter가 런타임 주입")]
+    [HideInInspector] public ShopRoom   shopRoom;
+    [HideInInspector] public GambleRoom gambleRoom;
     // ────────────────────────────────────────────────────────
 
-    private List<DoorController> doors   = new List<DoorController>();
-    private List<Enemy>          enemies = new List<Enemy>();
-    private Boss                 boss;
+    private List<DoorController>   doors    = new List<DoorController>();
+    private List<CombatBarrier>     barriers = new List<CombatBarrier>();
+    private List<Enemy>             enemies  = new List<Enemy>();
+    private Boss                    boss;
 
     private bool isActive  = false;
     private bool isCleared = false;
@@ -37,6 +42,12 @@ public class RoomController : MonoBehaviour
     {
         if (door != null && !doors.Contains(door))
             doors.Add(door);
+    }
+
+    public void AddBarrier(CombatBarrier barrier)
+    {
+        if (barrier != null && !barriers.Contains(barrier))
+            barriers.Add(barrier);
     }
 
     // ─────────────────────────────────────────────
@@ -62,17 +73,46 @@ public class RoomController : MonoBehaviour
         if (isCleared || isActive) return;
 
         isActive = true;
+
+        // ── 상점방 / 겜블방 → 전투 없이 NPC 방식으로 운영 (문 열린 상태 유지) ──
+        RoomNode node = GetRoomNode();
+
+        if (node != null && node.RoomType == RoomType.Shop)
+            return;  // 상점방: 문 닫지 않음, ShopRoom NPC가 직접 처리
+
+        if (node != null && node.RoomType == RoomType.Gamble)
+            return;  // 겜블방: 문 닫지 않음, GambleRoom NPC가 직접 처리
+        // ─────────────────────────────────────────
+
         CloseDoors();
 
-        // 잡몹 스폰
         if (enemySpawner != null)
             enemies = enemySpawner.SpawnEnemies();
 
-        // 보스 스폰
         TrySpawnBoss();
     }
 
-    
+
+    // ─────────────────────────────────────────────
+    //  현재 방 RoomNode 탐색
+    // ─────────────────────────────────────────────
+    private RoomNode _cachedNode = null;
+
+    private RoomNode GetRoomNode()
+    {
+        if (_cachedNode != null) return _cachedNode;
+        if (StageManager.Instance == null) return null;
+
+        foreach (var room in StageManager.Instance.CurrentRooms)
+        {
+            if (room.Controller == this)
+            {
+                _cachedNode = room;
+                return _cachedNode;
+            }
+        }
+        return null;
+    }
 
     // ─────────────────────────────────────────────
     //  보스 스폰
@@ -97,6 +137,7 @@ public class RoomController : MonoBehaviour
         // BossData 및 대화 데이터 주입
         boss.bossData = entry.bossData;
         boss.SetDialogueLines(entry.dialogueByCharacter, entry.defaultDialogue);
+        boss.SetDefeatDialogueLines(entry.defeatDialogueByCharacter, entry.defaultDefeatDialogue);
 
         // 이벤트 구독
         boss.OnPhaseChanged += OnBossPhaseChanged;
@@ -160,8 +201,17 @@ public class RoomController : MonoBehaviour
     // ─────────────────────────────────────────────
     //  문 제어
     // ─────────────────────────────────────────────
-    void OpenDoors()  { foreach (var d in doors) d?.Open();  }
-    void CloseDoors() { foreach (var d in doors) d?.Close(); }
+    void OpenDoors()
+    {
+        foreach (var d in doors)    d?.Open();
+        foreach (var b in barriers) b?.Open();
+    }
+
+    void CloseDoors()
+    {
+        foreach (var d in doors)    d?.Close();
+        foreach (var b in barriers) b?.Close();
+    }
 
     // ─────────────────────────────────────────────
     //  하위 호환 — Boss_Cirno.Start()에서 직접 등록하는 경우 대비

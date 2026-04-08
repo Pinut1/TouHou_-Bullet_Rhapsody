@@ -23,7 +23,7 @@ MonoBehaviour:
   bulletSpeed: 15
   bulletLifeTime: 4
   fireRate: 0.3
-  weaponDamage: 100
+  weaponDamage: 15
   bulletsPerShot: 1
   spreadAngle: 0
   isHitscan: 0

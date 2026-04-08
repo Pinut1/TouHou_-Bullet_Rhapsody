@@ -17,6 +17,9 @@ public class EnemyBullet : MonoBehaviour
     public int       maxBounces = 0;             // 0이면 안 튕기고 소멸
     private int      currentBounces = 0;
 
+    [Header("충돌 무시")]
+    public bool      ignoreWalls = false;        // 위에서 떨어지는 낙하탄 등에 사용
+
     private Rigidbody2D rb;
 
     void Awake()
@@ -51,6 +54,8 @@ public class EnemyBullet : MonoBehaviour
     {
         if (other.CompareTag("Wall"))
         {
+            if (ignoreWalls) return;
+
             if (currentBounces < maxBounces)
             {
                 currentBounces++;
