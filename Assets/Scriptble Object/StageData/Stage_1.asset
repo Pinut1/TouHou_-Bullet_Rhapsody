@@ -17,5 +17,5 @@ MonoBehaviour:
   - {fileID: 3988318563452546822, guid: 58fff0f02568ac74a8d10f6ee95db162, type: 3}
   - {fileID: 7187655667436054278, guid: 612ffbd67c1f3824aa368c817d6ae96a, type: 3}
   minEnemies: 3
-  maxEnemies: 3
+  maxEnemies: 4
   healthMultiplier: 1

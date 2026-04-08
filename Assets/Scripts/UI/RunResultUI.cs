@@ -108,7 +108,7 @@ public class RunResultUI : MonoBehaviour
 
             if (shardsText  != null) shardsText.text  = $"획득 조각    {shards} 개";
             if (enemiesText != null) enemiesText.text = $"처치    {enemies} 마리";
-            if (stageText   != null) stageText.text   = $"도달 스테이지  {stage}";
+            if (stageText   != null) stageText.text   = $"도달 스테이지  {stage-1}";
         }
 
         // 버튼 연결

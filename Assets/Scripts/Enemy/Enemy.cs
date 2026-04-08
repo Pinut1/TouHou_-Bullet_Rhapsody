@@ -27,6 +27,11 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
     // Bomber vars
     private bool isTriggered = false;
 
+    [Header("상대 플레이어 인식 대기 시간")]
+    [Tooltip("소환 직후 플레이어 인식 전까지 대기 시간 (초)")]
+    public float activationDelay = 1.5f;
+    private bool _isActivated = false;
+
     protected virtual void Awake()
     {
         maxHealth = data != null ? data.maxHealth : 100;
@@ -43,11 +48,23 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         {
             player = playerObj.transform;
         }
+
+        // 플레이어 인식 대기 코루틴 시작
+        if (activationDelay > 0f)
+            StartCoroutine(ActivateAfterDelay());
+        else
+            _isActivated = true;
+    }
+
+    IEnumerator ActivateAfterDelay()
+    {
+        yield return new WaitForSeconds(activationDelay);
+        _isActivated = true;
     }
 
     void Update()
     {
-        if (data == null || player == null || isTriggered) return;
+        if (data == null || player == null || isTriggered || !_isActivated) return;
 
         if (sr != null)
         {

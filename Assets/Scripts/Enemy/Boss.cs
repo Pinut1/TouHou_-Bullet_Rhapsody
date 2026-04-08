@@ -14,7 +14,8 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     // ──────────────────────────────────────────────────────────
 
     // BossRegistry.BossEntry에서 주입받을 대화 라인
-    private DialogueLine[] _entranceLines;  
+    private DialogueLine[] _entranceLines;
+    private DialogueLine[] _defeatLines;   // 격파 후 대사
 
 
     [Header("보스 데이터 (BossRegistry에서 주입됨)")]
@@ -99,14 +100,24 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 
     protected virtual void Die()
     {
+        if (isDead) return;
         isDead = true;
         StopAllCoroutines();
 
-        // ── 집계 호출 ──────────────────────────────
+        // 집계 호출
         int score = bossData != null ? bossData.scoreValue : 50;
         GameData.Instance?.AddEnemyKill(score);
         GameData.Instance?.AddBossDefeat();
-        // ──────────────────────────────────────────
+
+        // 격파 대사가 있으면 재생 후 OnBossDeath, 없으면 즉시 발동
+        StartCoroutine(DieSequence());
+    }
+
+    private IEnumerator DieSequence()
+    {
+        // 격파 대사 재생 (있을 경우)
+        if (_defeatLines != null && _defeatLines.Length > 0 && DialogueSystem.Instance != null)
+            yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_defeatLines));
 
         OnBossDeath?.Invoke();
         Destroy(gameObject, 0.5f);
@@ -117,11 +128,18 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public void SetDialogueLines(BossRegistry.CharacterDialogueSet[] byChar,
                                  DialogueLine[]                       defaultLines)
     {
-    
-    var set = byChar?.FirstOrDefault(
-        d => d.character == GameData.Instance.selectedCharacter);
-    _entranceLines = set?.lines ?? defaultLines;
-    
+        var set = byChar?.FirstOrDefault(
+            d => d.character == GameData.Instance.selectedCharacter);
+        _entranceLines = set?.lines ?? defaultLines;
+    }
+
+    /// <summary>격파 후 대사 주입 — RoomController에서 호출</summary>
+    public void SetDefeatDialogueLines(BossRegistry.CharacterDialogueSet[] byChar,
+                                       DialogueLine[]                       defaultLines)
+    {
+        var set = byChar?.FirstOrDefault(
+            d => d.character == GameData.Instance.selectedCharacter);
+        _defeatLines = set?.lines ?? defaultLines;
     }
     
 // ── 등장 연출 + 대화 ────────────────────────────────

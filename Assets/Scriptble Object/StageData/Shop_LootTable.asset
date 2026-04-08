@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeccc1ee10e06f64499219034efd0540, type: 3}
+  m_Name: Shop_LootTable
+  m_EditorClassIdentifier: Assembly-CSharp::LootTableData
+  tableName: Shop_LootTable
+  lootTable:
+  - item: {fileID: 11400000, guid: 2095773301dfeda47bd00b69be829833, type: 2}
+    weight: 30
+  - item: {fileID: 11400000, guid: a18f992e229e1384c9bd60e3fa67b575, type: 2}
+    weight: 40
+  - item: {fileID: 11400000, guid: 228c734e5f9e56a4b9bd6adc3b26a4d5, type: 2}
+    weight: 30
+  - item: {fileID: 11400000, guid: a54130fde3fa13b439a322ef870d89d8, type: 2}
+    weight: 10
+  - item: {fileID: 11400000, guid: 40bc5cfd7956fe44eaa996f6464d2ba2, type: 2}
+    weight: 30

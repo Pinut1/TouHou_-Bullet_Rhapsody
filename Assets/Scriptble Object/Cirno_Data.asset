@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Cirno_Data
   m_EditorClassIdentifier: Assembly-CSharp::BossData
   bossName: Cirno
-  bossBGM: {fileID: 8300000, guid: 79493ca567ef4a644abff72d9e62b105, type: 3}
-  spellCardIllustration: {fileID: -1204523966424549860, guid: c0d35b42d397a894d94b3425d0220478, type: 3}
-  spellCardName: "\uB3D9\uBD80\uD638 \u300E\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988\u300F"
+  bossSprite: {fileID: 0}
+  scoreValue: 50
+  bossBGM: {fileID: 8300000, guid: 86d97d84a3f7c1c48bf62982adbc6e83, type: 3}
+  spellCardIllustration: {fileID: 3718231556744362896, guid: d26501ca8afe09c42bf32a18c7893542, type: 3}
+  spellCardName: "\uB3D9\uBD80 \u300E\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988\u300F"
   spellCardDisplayTime: 3

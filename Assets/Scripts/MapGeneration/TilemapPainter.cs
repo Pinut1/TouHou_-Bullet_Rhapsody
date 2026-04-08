@@ -5,10 +5,9 @@ using System.Collections.Generic;
 /// <summary>
 /// MapGenerator가 생성한 방/복도 좌표를 실제 Tilemap에 페인팅합니다.
 ///
-/// [변경사항]
-/// - bossRegistry 필드 추가 (Inspector에 한 번만 연결)
-/// - SpawnRoomControllers()에서 보스방 RoomController 생성 시 bossRegistry 자동 주입
-/// - 보스 추가 시 씬 수정 불필요 → BossRegistry ScriptableObject만 수정하면 됨
+/// [수정사항]
+/// 1. BattleTrigger — Start/Shop/Gamble/Secret 방에는 추가하지 않음
+/// 2. 문 위치 — 복도가 벽에 닿는 실제 교차점 기준으로 계산
 /// </summary>
 [RequireComponent(typeof(MapGenerator))]
 [RequireComponent(typeof(RoomInitializer))]
@@ -24,6 +23,16 @@ public class TilemapPainter : MonoBehaviour
     [Tooltip("BossRegistry ScriptableObject 연결 — 보스방 RoomController에 자동 주입됨")]
     public BossRegistry bossRegistry;
 
+    [Header("상점 / 겜블방")]
+    [Tooltip("상점 NPC 프리팩 (ShopRoom 컴포넌트 포함)")]
+    public GameObject    shopNpcPrefab;
+    [Tooltip("겜블 NPC 프리팩 (GambleRoom 컴폴넌트 포함)")]
+    public GameObject    gambleNpcPrefab;
+    [Tooltip("상점방 아이템 풀 ScriptableObject")]
+    public LootTableData shopLootTable;
+    [Tooltip("겜블방 아이템 풀 ScriptableObject")]
+    public LootTableData gambleLootTable;
+
     MapGenerator    _gen;
     RoomInitializer _initializer;
 
@@ -34,36 +43,24 @@ public class TilemapPainter : MonoBehaviour
         _initializer.SetTilemap(tilemap);
     }
 
-    // 맵 생성 완료 이벤트 — LoadingManager가 구독해 페이드아웃 타이밍을 잡습니다.
     public static event System.Action OnMapReady;
 
-    // ─────────────────────────────────────────────────────
-    /// <summary>맵을 새로 생성하고 Tilemap에 페인팅합니다.</summary>
     public List<RoomNode> GenerateAndPaint()
     {
         tilemap.ClearAllTiles();
         foreach (Transform child in transform)
             Destroy(child.gameObject);
 
-        // 1. 방/복도 좌표 생성
         List<RoomNode> rooms = _gen.Generate();
 
-        // 2. Tilemap 페인팅
         PaintAll(rooms);
-
-        // 3. 방 오브젝트(RoomController + BoxCollider2D + BattleTrigger) 생성
         SpawnRoomControllers(rooms);
-
-        // 4. 게임플레이 세팅 (적/보상/문) — RoomInitializer에 위임
         _initializer.Initialize(rooms);
 
-        // 5. Composite Collider 재계산
         if (tilemap.TryGetComponent<CompositeCollider2D>(out var comp))
             comp.GenerateGeometry();
 
-        // 6. 맵 완성 알림
         OnMapReady?.Invoke();
-
         return rooms;
     }
 
@@ -108,17 +105,45 @@ public class TilemapPainter : MonoBehaviour
             col.isTrigger = true;
             col.size      = new Vector2(worldMax.x - worldMin.x, worldMax.y - worldMin.y);
 
-            obj.AddComponent<BattleTrigger>();
+            // ── 수정 1: 전투가 있는 방에만 BattleTrigger 추가 ──
+            // Start / Shop / Gamble 방은 전투 없음
+            bool hasBattle = room.RoomType == RoomType.Normal   ||
+                             room.RoomType == RoomType.Boss      ||
+                             room.RoomType == RoomType.EliteBoss ||
+                             room.RoomType == RoomType.Secret;
+
+            if (hasBattle)
+                obj.AddComponent<BattleTrigger>();
+
             var controller = obj.AddComponent<RoomController>();
 
-            // ── 보스방이면 BossRegistry 자동 주입 ──────────
             if (room.RoomType == RoomType.Boss && bossRegistry != null)
             {
                 controller.bossRegistry = bossRegistry;
                 Debug.Log($"[TilemapPainter] 보스방 RoomController에 BossRegistry 주입 완료");
             }
-            // ──────────────────────────────────────────────
+            // ── Shop / Gamble : NPC 프리팩 스폰 + 참조 RoomController에 주입 ──
+            if (room.RoomType == RoomType.Shop && shopNpcPrefab != null)
+            {
+                GameObject npcObj = Instantiate(shopNpcPrefab, worldPos, Quaternion.identity, transform);
+                ShopRoom shopRoom = npcObj.GetComponent<ShopRoom>();
+                if (shopRoom != null)
+                {
+                    shopRoom.lootTable  = shopLootTable;
+                    controller.shopRoom = shopRoom;
+                }
+            }
 
+            if (room.RoomType == RoomType.Gamble && gambleNpcPrefab != null)
+            {
+                GameObject npcObj    = Instantiate(gambleNpcPrefab, worldPos, Quaternion.identity, transform);
+                GambleRoom gambleRoom = npcObj.GetComponent<GambleRoom>();
+                if (gambleRoom != null)
+                {
+                    gambleRoom.lootTable    = gambleLootTable;
+                    controller.gambleRoom   = gambleRoom;
+                }
+            }
             room.Controller = controller;
         }
     }

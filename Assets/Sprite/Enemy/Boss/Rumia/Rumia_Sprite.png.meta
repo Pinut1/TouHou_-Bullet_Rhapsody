@@ -1,0 +1,1807 @@
+fileFormatVersion: 2
+guid: 3bc8f22c97f154045928fcd1f1024878
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8604489436489540814
+    second: Rumia_Sprite_0
+  - first:
+      213: -5208810352733286684
+    second: Rumia_Sprite_1
+  - first:
+      213: 8747083194679475429
+    second: Rumia_Sprite_2
+  - first:
+      213: -423720982456420293
+    second: Rumia_Sprite_3
+  - first:
+      213: 167756910634864217
+    second: Rumia_Sprite_4
+  - first:
+      213: -5790499126992614151
+    second: Rumia_Sprite_5
+  - first:
+      213: 837610307930845131
+    second: Rumia_Sprite_6
+  - first:
+      213: 5169624972386280078
+    second: Rumia_Sprite_7
+  - first:
+      213: 31905128681429228
+    second: Rumia_Sprite_8
+  - first:
+      213: 2748031469291586482
+    second: Rumia_Sprite_9
+  - first:
+      213: 3663095618181471738
+    second: Rumia_Sprite_10
+  - first:
+      213: 2781502623492013824
+    second: Rumia_Sprite_11
+  - first:
+      213: 2599599226111416709
+    second: Rumia_Sprite_12
+  - first:
+      213: 8501500711457791821
+    second: Rumia_Sprite_13
+  - first:
+      213: -7805159321649855401
+    second: Rumia_Sprite_14
+  - first:
+      213: 5675844463458616674
+    second: Rumia_Sprite_15
+  - first:
+      213: -705951891562894971
+    second: Rumia_Sprite_16
+  - first:
+      213: 47419305186818497
+    second: Rumia_Sprite_17
+  - first:
+      213: 8102536595777881118
+    second: Rumia_Sprite_18
+  - first:
+      213: 1533445422448296750
+    second: Rumia_Sprite_19
+  - first:
+      213: -8223697111316363908
+    second: Rumia_Sprite_20
+  - first:
+      213: -5665662633085934604
+    second: Rumia_Sprite_21
+  - first:
+      213: -3357052822551632456
+    second: Rumia_Sprite_22
+  - first:
+      213: -6646315256201987108
+    second: Rumia_Sprite_23
+  - first:
+      213: -7138845965273907445
+    second: Rumia_Sprite_24
+  - first:
+      213: 3760898942766644543
+    second: Rumia_Sprite_25
+  - first:
+      213: 8898999177376638288
+    second: Rumia_Sprite_26
+  - first:
+      213: -6597999543886623814
+    second: Rumia_Sprite_27
+  - first:
+      213: 5182400451874636811
+    second: Rumia_Sprite_28
+  - first:
+      213: -2013936877473719701
+    second: Rumia_Sprite_29
+  - first:
+      213: 4052937866846642349
+    second: Rumia_Sprite_30
+  - first:
+      213: 4477820811906194442
+    second: Rumia_Sprite_31
+  - first:
+      213: 1172107418958090206
+    second: Rumia_Sprite_32
+  - first:
+      213: 2792085476194292329
+    second: Rumia_Sprite_33
+  - first:
+      213: -5141238971535071917
+    second: Rumia_Sprite_34
+  - first:
+      213: 9109161212423344596
+    second: Rumia_Sprite_35
+  - first:
+      213: -3973510116486223365
+    second: Rumia_Sprite_36
+  - first:
+      213: 5128000363379006821
+    second: Rumia_Sprite_37
+  - first:
+      213: -7459478602761424498
+    second: Rumia_Sprite_38
+  - first:
+      213: 2991636765617463259
+    second: Rumia_Sprite_39
+  - first:
+      213: 1115837447826893569
+    second: Rumia_Sprite_40
+  - first:
+      213: -1979010286210609916
+    second: Rumia_Sprite_41
+  - first:
+      213: -4698538285966158315
+    second: Rumia_Sprite_42
+  - first:
+      213: -1063591051003310132
+    second: Rumia_Sprite_43
+  - first:
+      213: -6091900750580289562
+    second: Rumia_Sprite_44
+  - first:
+      213: 2029900767724427801
+    second: Rumia_Sprite_45
+  - first:
+      213: 8109668556882470227
+    second: Rumia_Sprite_46
+  - first:
+      213: -6605661523613137118
+    second: Rumia_Sprite_47
+  - first:
+      213: 8402425571718688545
+    second: Rumia_Sprite_48
+  - first:
+      213: 6881221866085361744
+    second: Rumia_Sprite_49
+  - first:
+      213: 1726857220946691938
+    second: Rumia_Sprite_50
+  - first:
+      213: -4772159466410465111
+    second: Rumia_Sprite_51
+  - first:
+      213: 2065676176327220810
+    second: Rumia_Sprite_52
+  - first:
+      213: -7199304531172463219
+    second: Rumia_Sprite_53
+  - first:
+      213: -1887290147485215589
+    second: Rumia_Sprite_54
+  - first:
+      213: -6288317655083784422
+    second: Rumia_Sprite_55
+  - first:
+      213: -3170311723155584469
+    second: Rumia_Sprite_56
+  - first:
+      213: -8293261270067198573
+    second: Rumia_Sprite_57
+  - first:
+      213: -6081426537160560297
+    second: Rumia_Sprite_58
+  - first:
+      213: 1082583875182861964
+    second: Rumia_Sprite_59
+  - first:
+      213: -5993038985816330693
+    second: Rumia_Sprite_60
+  - first:
+      213: -4567841558231187815
+    second: Rumia_Sprite_61
+  - first:
+      213: -4783666013105446981
+    second: Rumia_Sprite_62
+  - first:
+      213: -4560242377670763366
+    second: Rumia_Sprite_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rumia_Sprite_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1807
+        width: 178
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b90703276b69880800000000000000
+      internalID: -8604489436489540814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1807
+        width: 179
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee84f6e49696b7b0800000000000000
+      internalID: -5208810352733286684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_2
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1807
+        width: 178
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ecb8af42d1e36970800000000000000
+      internalID: 8747083194679475429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_3
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1808
+        width: 180
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b383ecce204ae1af0800000000000000
+      internalID: -423720982456420293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_4
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1815
+        width: 180
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e020b750ef35200800000000000000
+      internalID: 167756910634864217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_5
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 1815
+        width: 181
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc456f29b304afa0800000000000000
+      internalID: -5790499126992614151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_6
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 1814
+        width: 180
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf6c60232acf9b00800000000000000
+      internalID: 837610307930845131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_7
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 1815
+        width: 180
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82a215c5823eb740800000000000000
+      internalID: 5169624972386280078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1551
+        width: 122
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8d195ab89517000800000000000000
+      internalID: 31905128681429228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_9
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 1551
+        width: 120
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b348b6cf08f22620800000000000000
+      internalID: 2748031469291586482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_10
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1551
+        width: 123
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd1ffb8e0ee5d230800000000000000
+      internalID: 3663095618181471738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_11
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1551
+        width: 121
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ffe0726e1e99620800000000000000
+      internalID: 2781502623492013824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_12
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 1560
+        width: 154
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58950ce09b1a31420800000000000000
+      internalID: 2599599226111416709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_13
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 1559
+        width: 155
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f1c2caad56bf570800000000000000
+      internalID: 8501500711457791821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_14
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 1559
+        width: 155
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7544bb153f08ea390800000000000000
+      internalID: -7805159321649855401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_15
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1559
+        width: 156
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26581d4b776a4ce40800000000000000
+      internalID: 5675844463458616674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_16
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 1295
+        width: 176
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589e0e2be74f336f0800000000000000
+      internalID: -705951891562894971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_17
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1295
+        width: 179
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9f7295b9778a000800000000000000
+      internalID: 47419305186818497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_18
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1295
+        width: 178
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1481f2da1ef17070800000000000000
+      internalID: 8102536595777881118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_19
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1294
+        width: 178
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23ca77bc74e74510800000000000000
+      internalID: 1533445422448296750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_20
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 1303
+        width: 162
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75059b5c0f8fdd80800000000000000
+      internalID: -8223697111316363908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_21
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1303
+        width: 164
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f365b96ad58f51b0800000000000000
+      internalID: -5665662633085934604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_22
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 1303
+        width: 162
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5669b8e3a5961d0800000000000000
+      internalID: -3357052822551632456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_23
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 1303
+        width: 164
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb32d8fc7b83c3a0800000000000000
+      internalID: -6646315256201987108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_24
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1038
+        width: 122
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f3e95fa69bdec90800000000000000
+      internalID: -7138845965273907445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_25
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 1038
+        width: 122
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d7fbf89a5613430800000000000000
+      internalID: 3760898942766644543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_26
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 1038
+        width: 123
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05527085a989f7b70800000000000000
+      internalID: 8898999177376638288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_27
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 1039
+        width: 122
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbc27e5f523f64a0800000000000000
+      internalID: -6597999543886623814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_28
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 1057
+        width: 130
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04cfc1e0c59be740800000000000000
+      internalID: 5182400451874636811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_29
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 1057
+        width: 131
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a9e1a841f0d04e0800000000000000
+      internalID: -2013936877473719701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_30
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 1057
+        width: 130
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0af1a348dee3830800000000000000
+      internalID: 4052937866846642349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_31
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 1057
+        width: 131
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c158dcd4a642e30800000000000000
+      internalID: 4477820811906194442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_32
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 783
+        width: 177
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edfc899cc79244010800000000000000
+      internalID: 1172107418958090206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_33
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 782
+        width: 177
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962961f82fa7fb620800000000000000
+      internalID: 2792085476194292329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_34
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 783
+        width: 177
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355e1441566a6a8b0800000000000000
+      internalID: -5141238971535071917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_35
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 783
+        width: 182
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1924c3cdd3a6e70800000000000000
+      internalID: 9109161212423344596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_36
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 799
+        width: 179
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9ea630a914bd8c0800000000000000
+      internalID: -3973510116486223365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_37
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 800
+        width: 180
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d974349215a2740800000000000000
+      internalID: 5128000363379006821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_38
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 799
+        width: 179
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8137c89bbb9a7890800000000000000
+      internalID: -7459478602761424498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_39
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 799
+        width: 180
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf90a7b9cd648920800000000000000
+      internalID: 2991636765617463259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_40
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 526
+        width: 124
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10becc03f304c7f00800000000000000
+      internalID: 1115837447826893569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_41
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 526
+        width: 121
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d829341a42984e0800000000000000
+      internalID: -1979010286210609916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_42
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 526
+        width: 123
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5161a65a2507bceb0800000000000000
+      internalID: -4698538285966158315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_43
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 526
+        width: 121
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfc9a2039d5d31f0800000000000000
+      internalID: -1063591051003310132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_44
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 543
+        width: 129
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efe9ba2b88357ba0800000000000000
+      internalID: -6091900750580289562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_45
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 543
+        width: 128
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ad18d4ef7ab2c10800000000000000
+      internalID: 2029900767724427801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_46
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 543
+        width: 130
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355622be5945b8070800000000000000
+      internalID: 8109668556882470227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_47
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 543
+        width: 128
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227c292b7d9f354a0800000000000000
+      internalID: -6605661523613137118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_48
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 270
+        width: 124
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f63fd1a896b9470800000000000000
+      internalID: 8402425571718688545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_49
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 270
+        width: 122
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0582ba434d20f7f50800000000000000
+      internalID: 6881221866085361744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_50
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 270
+        width: 124
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26788504e7707f710800000000000000
+      internalID: 1726857220946691938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_51
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 270
+        width: 122
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a82611df32e5cdb0800000000000000
+      internalID: -4772159466410465111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_52
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 280
+        width: 138
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e98f6b981caac10800000000000000
+      internalID: 2065676176327220810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_53
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 280
+        width: 138
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dea952caee61c90800000000000000
+      internalID: -7199304531172463219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_54
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 280
+        width: 138
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b949c033c9ffec5e0800000000000000
+      internalID: -1887290147485215589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_55
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 279
+        width: 138
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17e9edd8686bb8a0800000000000000
+      internalID: -6288317655083784422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_56
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 14
+        width: 179
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a0e0ae84ac004d0800000000000000
+      internalID: -3170311723155584469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_57
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 14
+        width: 180
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395c32080da68ec80800000000000000
+      internalID: -8293261270067198573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_58
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 14
+        width: 180
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75139e409ce6a9ba0800000000000000
+      internalID: -6081426537160560297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_59
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 14
+        width: 179
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e17d77c4c160f00800000000000000
+      internalID: 1082583875182861964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_60
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 23
+        width: 137
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ea95d7bc274dca0800000000000000
+      internalID: -5993038985816330693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_61
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 22
+        width: 138
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99efc53ed44cb90c0800000000000000
+      internalID: -4567841558231187815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_62
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 23
+        width: 140
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf9db42b110d9db0800000000000000
+      internalID: -4783666013105446981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rumia_Sprite_63
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 22
+        width: 137
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c504df7b3c6b0c0800000000000000
+      internalID: -4560242377670763366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rumia_Sprite_0: -8604489436489540814
+      Rumia_Sprite_1: -5208810352733286684
+      Rumia_Sprite_10: 3663095618181471738
+      Rumia_Sprite_11: 2781502623492013824
+      Rumia_Sprite_12: 2599599226111416709
+      Rumia_Sprite_13: 8501500711457791821
+      Rumia_Sprite_14: -7805159321649855401
+      Rumia_Sprite_15: 5675844463458616674
+      Rumia_Sprite_16: -705951891562894971
+      Rumia_Sprite_17: 47419305186818497
+      Rumia_Sprite_18: 8102536595777881118
+      Rumia_Sprite_19: 1533445422448296750
+      Rumia_Sprite_2: 8747083194679475429
+      Rumia_Sprite_20: -8223697111316363908
+      Rumia_Sprite_21: -5665662633085934604
+      Rumia_Sprite_22: -3357052822551632456
+      Rumia_Sprite_23: -6646315256201987108
+      Rumia_Sprite_24: -7138845965273907445
+      Rumia_Sprite_25: 3760898942766644543
+      Rumia_Sprite_26: 8898999177376638288
+      Rumia_Sprite_27: -6597999543886623814
+      Rumia_Sprite_28: 5182400451874636811
+      Rumia_Sprite_29: -2013936877473719701
+      Rumia_Sprite_3: -423720982456420293
+      Rumia_Sprite_30: 4052937866846642349
+      Rumia_Sprite_31: 4477820811906194442
+      Rumia_Sprite_32: 1172107418958090206
+      Rumia_Sprite_33: 2792085476194292329
+      Rumia_Sprite_34: -5141238971535071917
+      Rumia_Sprite_35: 9109161212423344596
+      Rumia_Sprite_36: -3973510116486223365
+      Rumia_Sprite_37: 5128000363379006821
+      Rumia_Sprite_38: -7459478602761424498
+      Rumia_Sprite_39: 2991636765617463259
+      Rumia_Sprite_4: 167756910634864217
+      Rumia_Sprite_40: 1115837447826893569
+      Rumia_Sprite_41: -1979010286210609916
+      Rumia_Sprite_42: -4698538285966158315
+      Rumia_Sprite_43: -1063591051003310132
+      Rumia_Sprite_44: -6091900750580289562
+      Rumia_Sprite_45: 2029900767724427801
+      Rumia_Sprite_46: 8109668556882470227
+      Rumia_Sprite_47: -6605661523613137118
+      Rumia_Sprite_48: 8402425571718688545
+      Rumia_Sprite_49: 6881221866085361744
+      Rumia_Sprite_5: -5790499126992614151
+      Rumia_Sprite_50: 1726857220946691938
+      Rumia_Sprite_51: -4772159466410465111
+      Rumia_Sprite_52: 2065676176327220810
+      Rumia_Sprite_53: -7199304531172463219
+      Rumia_Sprite_54: -1887290147485215589
+      Rumia_Sprite_55: -6288317655083784422
+      Rumia_Sprite_56: -3170311723155584469
+      Rumia_Sprite_57: -8293261270067198573
+      Rumia_Sprite_58: -6081426537160560297
+      Rumia_Sprite_59: 1082583875182861964
+      Rumia_Sprite_6: 837610307930845131
+      Rumia_Sprite_60: -5993038985816330693
+      Rumia_Sprite_61: -4567841558231187815
+      Rumia_Sprite_62: -4783666013105446981
+      Rumia_Sprite_63: -4560242377670763366
+      Rumia_Sprite_7: 5169624972386280078
+      Rumia_Sprite_8: 31905128681429228
+      Rumia_Sprite_9: 2748031469291586482
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

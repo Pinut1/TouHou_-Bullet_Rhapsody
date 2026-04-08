@@ -46,8 +46,9 @@ public class Boss_Cirno : Boss
     [SerializeField] private float icicleFallInterval   = 0.4f;
     [SerializeField] private float icicleFallRadius     = 1.5f;
     [SerializeField] private float icicleWarningTime    = 0.8f;
-    [SerializeField] private float iciklePillarDuration = 0.5f;
-    [SerializeField] private float puddleDuration       = 2f;
+    [SerializeField] private float icicleFallSpeed      = 8f;   // 낙하 속도 (Rumia NightRain 참고)
+    [SerializeField] private float icicleFallHeight     = 4f;   // 낙하 시작 높이 (위쪽)
+    [SerializeField] private float puddleDuration       = 2f;   // 슬로우 웅덩이 지속 시간
     [SerializeField] private float icicleFallScale      = 3f;
 
     // ─────────────────────────────────────────────
@@ -94,11 +95,13 @@ public class Boss_Cirno : Boss
     //  Inspector — 페이즈 2: 아이시클 레인
     // ─────────────────────────────────────────────
     [Header("페이즈 2: 아이시클 레인 (백그라운드)")]
-    [SerializeField] private float icicleRainInterval = 0.9f;
-    [SerializeField] private float icicleRainRadius   = 3f;
-    [SerializeField] private float icicleRainScale    = 1.5f;
-    [SerializeField] private float icicleRainDuration = 5f;
-    [SerializeField] private float slowPuddleDuration = 2f;
+    [SerializeField] private float icicleRainInterval    = 0.9f;
+    [SerializeField] private float icicleRainRadius      = 3f;
+    [SerializeField] private float icicleRainScale       = 1.5f;
+    [SerializeField] private float icicleRainWarningTime = 0.6f;  // Rumia rainWarningTime 대응
+    [SerializeField] private float icicleRainFallSpeed   = 6f;    // Rumia rainBulletSpeed 대응
+    [SerializeField] private float icicleRainFallHeight  = 5f;    // 낙하 시작 높이
+    [SerializeField] private float icicleRainPuddleDur   = 1.5f;  // 레인 착지 웅덩이 지속
 
     // ─────────────────────────────────────────────
     //  Inspector — 레퍼런스 (패턴용 프리팹만 남김)
@@ -376,8 +379,11 @@ protected override IEnumerator EntranceSequence()
         yield return new WaitForSeconds(icicleWarningTime);
     }
 
-    private IEnumerator IcicleStrike(Vector2 pos)
+    private IEnumerator IcicleStrike(Vector2 pos, float scale = -1f)
     {
+        float useScale = scale < 0f ? icicleFallScale : scale;
+
+        // 예고 서클
         GameObject warning = null;
         if (warningCirclePrefab != null)
         {
@@ -391,23 +397,34 @@ protected override IEnumerator EntranceSequence()
         if (warning != null) Destroy(warning);
         if (isDead) yield break;
 
+        // 위에서 낙하탄 생성 (Rumia NightRain 방식)
         if (iceBulletPrefab != null)
         {
-            GameObject pillar = Instantiate(iceBulletPrefab, pos, Quaternion.identity);
-            Track(pillar);
-            if (pillar.TryGetComponent<Rigidbody2D>(out var prb)) prb.linearVelocity = Vector2.zero;
+            Vector2    spawnPos = pos + Vector2.up * icicleFallHeight;
+            GameObject icicle   = Instantiate(iceBulletPrefab, spawnPos, Quaternion.identity);
+            Track(icicle);
+            icicle.transform.localScale = Vector3.one * useScale;
 
-            yield return new WaitForSeconds(iciklePillarDuration);
+            if (icicle.TryGetComponent<Rigidbody2D>(out var prb))
+                prb.linearVelocity = Vector2.down * icicleFallSpeed;
 
-            Untrack(pillar);
-            if (pillar != null) Destroy(pillar);
-        }
+            if (icicle.TryGetComponent<EnemyBullet>(out var eb))
+                eb.ignoreWalls = true;
 
-        if (slowPuddlePrefab != null)
-        {
-            GameObject puddle = Instantiate(slowPuddlePrefab, pos, Quaternion.identity);
-            Track(puddle);
-            Destroy(puddle, puddleDuration);
+            // 착지까지 대기 (높이 / 속도)
+            float fallTime = icicleFallHeight / icicleFallSpeed;
+            yield return new WaitForSeconds(fallTime);
+
+            Untrack(icicle);
+            if (icicle != null) Destroy(icicle);
+
+            // 착지 지점에 슬로우 웅덩이
+            if (slowPuddlePrefab != null)
+            {
+                GameObject puddle = Instantiate(slowPuddlePrefab, pos, Quaternion.identity);
+                Track(puddle);
+                Destroy(puddle, puddleDuration);
+            }
         }
     }
 
@@ -529,6 +546,10 @@ protected override IEnumerator EntranceSequence()
     // ─────────────────────────────────────────────
     //  페이즈 2: 아이시클 레인 (백그라운드)
     // ─────────────────────────────────────────────
+    // ─────────────────────────────────────────────
+    //  페이즈 2: 아이시클 레인 (백그라운드)
+    //  Rumia NightRain 구조 참고 — 전용 설정값 사용
+    // ─────────────────────────────────────────────
     private IEnumerator Phase2_IcicleRain_Background()
     {
         while (!isDead && currentPhase == 2)
@@ -536,9 +557,56 @@ protected override IEnumerator EntranceSequence()
             if (player != null)
             {
                 Vector2 strikePos = (Vector2)player.position + Random.insideUnitCircle * icicleRainRadius;
-                StartCoroutine(IcicleStrike(strikePos));
+                StartCoroutine(IcicleRainStrike(strikePos));
             }
             yield return new WaitForSeconds(icicleRainInterval);
+        }
+    }
+
+    // Rumia RainStrike와 동일한 구조 — Phase 2 레인 전용 설정 사용
+    private IEnumerator IcicleRainStrike(Vector2 pos)
+    {
+        // 예고 서클
+        GameObject warning = null;
+        if (warningCirclePrefab != null)
+        {
+            warning = Instantiate(warningCirclePrefab, pos, Quaternion.identity);
+            Track(warning);
+        }
+
+        yield return new WaitForSeconds(icicleRainWarningTime);  // 전용 경고 시간
+
+        Untrack(warning);
+        if (warning != null) Destroy(warning);
+        if (isDead) yield break;
+
+        // 위에서 낙하
+        if (iceBulletPrefab != null)
+        {
+            Vector2    spawnPos = pos + Vector2.up * icicleRainFallHeight;
+            GameObject icicle   = Instantiate(iceBulletPrefab, spawnPos, Quaternion.identity);
+            Track(icicle);
+            icicle.transform.localScale = Vector3.one * icicleRainScale;  // 전용 크기
+
+            if (icicle.TryGetComponent<Rigidbody2D>(out var prb))
+                prb.linearVelocity = Vector2.down * icicleRainFallSpeed;  // 전용 속도
+
+            if (icicle.TryGetComponent<EnemyBullet>(out var eb))
+                eb.ignoreWalls = true;
+
+            float fallTime = icicleRainFallHeight / icicleRainFallSpeed;
+            yield return new WaitForSeconds(fallTime);
+
+            Untrack(icicle);
+            if (icicle != null) Destroy(icicle);
+
+            // 착지 웅덩이
+            if (slowPuddlePrefab != null)
+            {
+                GameObject puddle = Instantiate(slowPuddlePrefab, pos, Quaternion.identity);
+                Track(puddle);
+                Destroy(puddle, icicleRainPuddleDur);  // 전용 웅덩이 지속 시간
+            }
         }
     }
 
