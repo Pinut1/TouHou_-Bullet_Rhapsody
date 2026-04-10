@@ -1910,7 +1910,7 @@ GameObject:
   - component: {fileID: 1117843100}
   - component: {fileID: 1117843099}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2088,12 +2088,12 @@ MonoBehaviour:
   maxHPLevelText: {fileID: 818970759}
   maxHPCostText: {fileID: 844874379}
   maxHPBuyButton: {fileID: 696890624}
-  gaugeLevelText: {fileID: 891314481}
-  gaugeCostText: {fileID: 826665324}
-  gaugeBuyButton: {fileID: 1219864325}
+  gaugeLevelText: {fileID: 565556792}
+  gaugeCostText: {fileID: 886073398}
+  gaugeBuyButton: {fileID: 1714081204}
   startGoldLevelText: {fileID: 891314481}
   startGoldCostText: {fileID: 826665324}
-  startGoldBuyButton: {fileID: 1714081204}
+  startGoldBuyButton: {fileID: 1219864325}
 --- !u!1 &1219864323
 GameObject:
   m_ObjectHideFlags: 0
@@ -2653,8 +2653,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1531715952}
   - component: {fileID: 1531715953}
-  - component: {fileID: 1531715955}
   - component: {fileID: 1531715954}
+  - component: {fileID: 1531715955}
   m_Layer: 0
   m_Name: StagePortal
   m_TagString: Untagged
@@ -2671,8 +2671,8 @@ Transform:
   m_GameObject: {fileID: 1531715951}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.45, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 1}
+  m_LocalPosition: {x: 0, y: -0.38, z: 0}
+  m_LocalScale: {x: 0.03, y: 0.03, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1117843100}
@@ -2726,8 +2726,8 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.31044555, g: 1, b: 0, a: 1}
+  m_Sprite: {fileID: 6843260786103050814, guid: 09e8421a6acdc1a4ba5e9ff8d231e62a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2784,17 +2784,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.6186278, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 8.9, y: 9.49}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 7.662744, y: 9.49}
   m_EdgeRadius: 0
 --- !u!1 &1557002866
 GameObject:
@@ -3287,7 +3287,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  m_Sprite: {fileID: 4554707663528924942, guid: 03615dddc4eeeac4780f79b6fdad2f34, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3306,8 +3306,8 @@ Transform:
   m_GameObject: {fileID: 1877037742}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.32500002, y: -0.149, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 1}
+  m_LocalPosition: {x: -0.338, y: -0.089, z: 0}
+  m_LocalScale: {x: 0.04, y: 0.04, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1117843100}
@@ -3326,8 +3326,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeTrigger
   upgradePanel: {fileID: 1168794828}
   interactPrompt: {fileID: 0}
---- !u!60 &1877037746
-PolygonCollider2D:
+--- !u!61 &1877037746
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3363,19 +3363,15 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.28866667}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 7.66, y: 6.33}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0, y: 0.5773587}
-      - {x: -0.5, y: -0.28866667}
-      - {x: 0.5, y: -0.28866667}
-  m_UseDelaunayMesh: 1
+  m_Size: {x: 7.66, y: 6.33}
+  m_EdgeRadius: 0
 --- !u!1 &2044979534
 GameObject:
   m_ObjectHideFlags: 0

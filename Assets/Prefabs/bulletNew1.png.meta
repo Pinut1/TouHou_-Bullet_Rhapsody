@@ -302,7 +302,7 @@ TextureImporter:
         width: 128
         height: 67
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -407,10 +407,10 @@ TextureImporter:
       name: bulletNew1_5
       rect:
         serializedVersion: 2
-        x: 1079
-        y: 2896
-        width: 221
-        height: 199
+        x: 1082
+        y: 2919
+        width: 180
+        height: 167
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -495,10 +495,10 @@ TextureImporter:
       name: bulletNew1_9
       rect:
         serializedVersion: 2
-        x: 1079
-        y: 2685
-        width: 221
-        height: 218
+        x: 1077
+        y: 2719
+        width: 193
+        height: 179
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -628,9 +628,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1079
-        y: 2500
-        width: 221
-        height: 211
+        y: 2524
+        width: 196
+        height: 177
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1547,6 +1547,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: bulletNew1_57
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 2064
+        width: 119
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2ef45497890a444adfe3de25515c5f
+      internalID: 1285831249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bulletNew1_58
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 2905
+        width: 120
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 638da30238a4bb1498040318580f72e9
+      internalID: 773306197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1616,6 +1660,8 @@ TextureImporter:
       bulletNew1_54: 3653708736008925840
       bulletNew1_55: -2049284105846822494
       bulletNew1_56: 2672565811816333645
+      bulletNew1_57: 1285831249
+      bulletNew1_58: 773306197
       bulletNew1_6: 611555279633287898
       bulletNew1_7: 2934751162384816435
       bulletNew1_8: 7807554566727043257

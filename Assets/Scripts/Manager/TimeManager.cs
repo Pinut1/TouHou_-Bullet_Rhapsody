@@ -29,7 +29,7 @@ public class TimeManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKey(KeyCode.LeftShift) && currentGauge > 0)
+        if(Input.GetMouseButton(1) && currentGauge > 0)
         {
             if(!isBulletTime) StartBulletTime();
 
