@@ -189,25 +189,45 @@ BossRegistry에서 CharacterDialogueSet[]으로 캐릭터별 대사 주입
 ### 완료
 - [x] 맵 생성 (BSP) + 문 방향 버그 수정
 - [x] 보스 시스템 (Boss.cs 추상 클래스 + 스펠카드 시스템)
-- [x] Boss.cs 리팩토링
-  - FireBullet() 탄막 자동 추적
-  - ClearAllBullets() 스펠카드 진입/격파/사망 시 자동 소거
-  - BreakSpellCard() IEnumerator → void (이중 호출 방지)
-  - Start() 초기화 순서 보장 (base.Start() 마지막 호출)
-  - SummonEnemy() 런타임 적 소환 기반 추가
 - [x] Boss_Rumia.cs (스펠카드 2개, 시야 제한 기믹)
 - [x] Boss_Cirno.cs (스펠카드 2개, 퍼펙트 프리즈 개편)
 - [x] BossHPBar.cs (노멀/스펠카드 슬라이더 분리)
-- [x] BossData.cs (스펠카드 필드 제거, SpellCardEntry로 이전)
 - [x] 상점/겜블 시스템 (미스티아, 산뇨)
 - [x] 대화 시스템 (비주얼노벨, 캐릭터별 대사 분기)
 - [x] 재화 시스템 (Shards 영구 이월, Gold 런 내 소비)
-- [x] 플레이어 DontDestroyOnLoad (스테이지 간 인벤토리 이월)
 - [x] DebugCheats.cs (F3 무적 모드)
 - [x] 데모 시연 완료
+- [x] **Patch06 (2026-04-14)**
+  - 플레이어 런 상태 이월 (HP/무기/인벤토리) — GameData 저장 방식
+  - PlayerController DontDestroyOnLoad 제거, 씬 로컬 플레이어 + GameData 보관
+  - Boss.Update() → FixedUpdate() (진동/맵탈출 버그 수정)
+  - CinemachineTargetUpdater — Cinemachine 3.x Follow 런타임 주입
+  - UI 자동 참조 (HPDisplay, InventoryUI, AmmoDisplay, WeaponSlotUI) — 태그 탐색
+  - SaveSlotManager / SaveSlotUI / CharacterSelectUI 스크립트 완성
+  - PermanentData 슬롯별 키 prefix 분리 (s{n}_)
 
-### 진행 예정
-- [ ] 리팩토링 (TankEnemy, GambleRoom 대사 교체, FindObjectOfType 정리)
+### 다음 세션 시작 전 에디터 작업 (코드 완료, UI 조립만 남음)
+
+#### MainMenuScene
+1. 빈 오브젝트 `SaveSlotManager` 생성 → `SaveSlotManager` 컴포넌트 추가
+2. `SlotSelectPanel` UI 생성 (`SaveSlotUI` 컴포넌트 부착)
+   - 슬롯 버튼 3개: SlotNameText, ShardsText, CharacterText, DateText, DeleteButton
+   - BackButton
+3. `TitleManager.saveSlotUI` 필드 → SlotSelectPanel 연결
+
+#### EternalScene
+1. `CharacterSelectPanel` UI 생성 (`CharacterSelectUI` 컴포넌트 부착)
+   - 캐릭터 카드 (레이센만 `isUnlocked: true`, 나머지 false)
+   - SelectedNameText / StartButton / BackButton
+2. StartButton.OnClick → `HubManager.GoToStage()` 연결
+3. `HubManager.characterSelectUI` 필드 → CharacterSelectPanel 연결
+
+#### SampleScene
+- CinemachineCamera 오브젝트에 `CinemachineTargetUpdater` 컴포넌트 추가
+
+### 진행 예정 (코드 작업)
+- [ ] 캐릭터별 플레이어 프리팹 분리
+- [ ] 리팩토링 (TankEnemy, FindObjectOfType 정리)
 - [ ] 대요정 (3면) — SummonEnemy() 활용 소환 기믹
 - [ ] 메이링 (4면) — 근접 돌진 기믹
 - [ ] 파츄리 (5면) — 속성 전환 시스템
