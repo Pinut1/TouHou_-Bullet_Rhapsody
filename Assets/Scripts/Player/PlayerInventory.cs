@@ -9,8 +9,18 @@ public class PlayerInventory : MonoBehaviour
 
     void Start()
     {
-        // 영구 업그레이드 시작 골드 보너스 반영
-        gold += PermanentData.GetStartGoldBonus();
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData)
+        {
+            // 이전 스테이지에서 이월된 인벤토리 복원
+            gold  = GameData.Instance.savedGold;
+            keys  = GameData.Instance.savedKeys;
+            bombs = GameData.Instance.savedBombs;
+        }
+        else
+        {
+            // 런 첫 시작 — 영구 업그레이드 보너스만 적용
+            gold += PermanentData.GetStartGoldBonus();
+        }
     }
 
     public void AddGold(int amount)

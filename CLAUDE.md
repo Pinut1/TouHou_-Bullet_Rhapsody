@@ -2,193 +2,227 @@
 
 ## 프로젝트 개요
 
-- **장르**: 탄막 로그라이크 (엔터 더 건전 + 아이작 스타일, 탑다운 뷰)
-- **엔진**: Unity 2D (C#)
-- **개발 형태**: 1인 개발
-- **데모 목표**: 루미아 → 치르노 스테이지 + 간단한 엔딩
-- **데모 마감**: 2026년 4월 10일
+- **장르**: 탄막 로그라이크 (동방 팬게임)
+- **엔진**: Unity 2022.2+ (C#)
+- **개발 형태**: 1인 개발 (Solo Indie)
+- **목표**: 포트폴리오 + 스팀 출시
 
 ---
 
-## 씬 구조
+## 코딩 컨벤션 (반드시 준수)
 
 ```
-씬 0: MainMenuScene — 타이틀 + 버튼 (게임 시작 / 종료)
-씬 1: StoryScene    — 인트로 스토리 (말풍선 타자기 연출, StoryDirector 제어)
-씬 2: EternalScene  — 영원정 허브 (NPC 대화, 스테이지 입구, HubManager)
-씬 3: SampleScene   — 실제 게임 (맵 생성, 전투, 보스)
+✅ Rigidbody2D.linearVelocity       (velocity 사용 금지)
+✅ FindFirstObjectByType<T>()        (FindObjectOfType 사용 금지)
+❌ .unity / .prefab / .asset / .meta 파일 직접 수정 금지
 ```
-
-> Build Settings 순서: MainMenuScene(0) → StoryScene(1) → EternalScene(2) → SampleScene(3)
 
 ---
 
-## 핵심 아키텍처
+## 아키텍처 개요
+
+### 씬 구성
+```
+MainMenuScene  → 타이틀
+LoadingScene   → 씬 전환 중간 화면 (LoadingManager.cs)
+SampleScene    → 메인 게임 (탄막 로그라이크)
+EternalScene   → 영원정 허브 (업그레이드, 스테이지 선택)
+StoryScene     → 스토리 연출
+```
+
+### 핵심 싱글턴
+```
+GameData.cs          DontDestroyOnLoad — 런 데이터, 재화(Shards), 스테이지
+PermanentData.cs     PlayerPrefs 기반 — 영구 업그레이드 (MD5 해시 보안)
+StageManager.cs      맵 생성 + 플레이어 스폰 + 보스 클리어 처리
+GameDirector.cs      스펠카드 컷씬 (timeScale 조작)
+FieldBGMController.cs 필드 BGM 페이드인/아웃
+DialogueSystem.cs    비주얼노벨 대화 시스템 (timeScale=0에서도 동작)
+```
+
+### 플레이어
+```
+PlayerController.cs  이동, 구르기(무적), 폭탄
+PlayerStats.cs       HP, 아머, 피격 무적 (IDamageable)
+PlayerInventory.cs   골드, 키, 폭탄
+WeaponInventory.cs   무기 슬롯 3개, 교체
+WeaponController.cs  조준, 발사, 재장전
+PlayerLightController.cs  루미아 기믹용 Point Light 2D 제어
+```
+
+### 맵 생성
+```
+MapGenerator.cs      BSP 알고리즘으로 방/복도 생성
+TilemapPainter.cs    타일맵 페인팅 + RoomController 생성
+RoomInitializer.cs   문/배리어/적 스폰 포인트 배치
+RoomController.cs    전투 흐름 (문 열고닫기, 보스 스폰, 클리어)
+RoomNode.cs          방 데이터 (RoomType: Normal/Start/Boss/Shop/Gamble/Secret)
+```
+
+### 보스 시스템 (핵심)
+
+#### Boss.cs (추상 기반 클래스)
+```
+스펠카드 시스템:
+  - 노멀 HP / 스펠카드 HP 분리 관리 (원작 동방 방식)
+  - TakeDamage() → 노멀/스펠카드 HP 분기
+  - 노멀 HP 0 → TryTriggerNextSpellCard() → RunSpellCard()
+  - 스펠카드 HP 0 → BreakSpellCard() [void, 즉시 실행]
+  - 마지막 스펠카드 격파 → Die()
+
+탄막 관리:
+  - FireBullet() → _activeBullets 자동 추적
+  - ClearAllBullets() → 스펠카드 진입/격파/사망 시 자동 호출
+  - SummonEnemy() → 대요정/레밀리아 등 런타임 적 소환용
+
+자식 클래스 구현 포인트:
+  - Start() override 시 마지막에 base.Start() 호출 (초기화 순서 보장)
+  - BossLoop()          노멀 패턴 루프
+  - ExecuteSpellCard()  스펠카드 패턴 (while isSpellActive 루프)
+  - OnSpellCardEnd()    격파 후 콜백
+  - HandleMovement()    이동 로직
+
+Inspector 설정:
+  - maxHP              노멀 구간 HP
+  - spellCards[]       스펠카드 목록 (이름/일러스트/시간/HP)
+```
+
+#### 구현된 보스
+```
+Boss_Rumia.cs   루미아 (0.5면 튜토리얼)
+  - 시야 제한 기믹 (GlobalLight intensity 조절)
+  - 스펠카드 0: 어둠의 부호 「다크 사이드 오브 더 문」
+  - 스펠카드 1: 경계 「어둠과 빛의 나선」
+  - 탄막 프리팹 3종: darkBulletPrefab / moonBulletPrefab / spiralBulletPrefab
+
+Boss_Cirno.cs   치르노 (1면)
+  - 스펠카드 0: 퍼펙트 프리즈 (탄 발사 → 정지 → 수렴 → 재발사)
+  - 스펠카드 1: ⑨식 프리즈 크로스 (링 → 수렴 → 십자(+) → X자)
+  - 노멀 2구간: 아이시클 레인 백그라운드 추가
+```
+
+#### BossRegistry.cs
+```
+ScriptableObject — 스테이지별 보스 프리팹 + 대화 데이터 등록
+CharacterDialogueSet — 선택 캐릭터별 대사 분기
+```
+
+#### BossHPBar.cs
+```
+슬라이더 2개 구조:
+  normalHPSlider    노멀 구간 HP 표시
+  spellCardHPSlider 스펠카드 진행 중 표시 (isSpellActive 기준 전환)
+Boss.IsSpellActive / CurrentSpellMaxHP 프로퍼티로 접근
+```
+
+### 상점/겜블 시스템
+```
+ShopRoom.cs + ShopUIManager.cs   미스티아 NPC 상점
+GambleRoom.cs + GambleUIManager.cs  코마쿠사 산뇨 NPC 겜블방
+LootTableData.cs  ScriptableObject — weight 기반 랜덤 아이템
+ItemApplier.cs    아이템 효과 적용 공통 유틸
+```
 
 ### 재화 시스템
-- **조각 (Shard)**: 유일한 영구 재화. 런 중 적 처치/방 클리어/보스 처치로 획득.
-  이월됨 — 런 종료 후에도 보존. 영원정에서 강화(메인) 또는 겜블(보조)에 소비.
-- **런 중 골드**: PlayerInventory.gold — 런 전용, 상점에서 소비
-- **럭키코인**: **폐지됨** — 언급하지 말 것
-
-조각 획득량:
-- 잡몹 처치: EnemyData.scoreValue (1~2개)
-- 방 클리어: 3개 고정 (AddRoomClear 내부 처리)
-- 보스 처치: 15개 고정 (AddBossDefeat 내부 처리)
-
-### 보스 구조
 ```
-BossRegistry (ScriptableObject)
-  └ storyBosses[] — stage번호 : BossEntry(prefab + BossData) 1:1 매핑
-
-TilemapPainter → 보스방 RoomController에 bossRegistry 자동 주입
-RoomController.TrySpawnBoss() → BossRegistry.GetStoryBoss(currentStage) → 스폰
+Shards — 영구 재화 (런 이월, PlayerPrefs 저장)
+Gold   — 런 내 소비 재화 (상점/겜블)
+런 종료/사망 시 GameData.ResetRunData() → Gold 초기화, Shards 이월
 ```
-보스 추가 시 BossRegistry ScriptableObject에 항목만 추가하면 됨. 씬 수정 불필요.
 
-### 이벤트 구독 패턴
-- UnityEvent 대신 C# `Action` 사용 (`Boss.OnBossDeath`, `Boss.OnPhaseChanged`)
-- 오브젝트 풀링: `PoolManager` 사용
-
----
-
-## 스크립트 폴더 구조
-
+### 대화 시스템
 ```
-Assets/Scripts/
-  Audio/         BossBGMController.cs
-  Bullet/        BulletController.cs
-  Camera/        CameraFollow.cs (클래스명 CameraFallow — 오타지만 그대로)
-  Data/          GameData.cs, PermanentData.cs
-  Enemy/         Boss.cs, Boss_Cirno.cs, BossData.cs, BossRegistry.cs
-                 Enemy.cs, EnemyBullet.cs, EnemyData.cs
-                 SandBag.cs, TankEnemy.cs
-  Interfaces/    IDamageable.cs, IExplodable.cs, ITrackableEnemy.cs
-  Item/          BombProjectile.cs, ItemData.cs, ItemPickup.cs
-  Manager/       GameDirector.cs, GameManager.cs, EternalManager.cs (미적용)
-  MapGeneration/ DoorController.cs, MapGenerator.cs, RoomInitializer.cs
-                 RoomNode.cs, StageManager.cs, TilemapPainter.cs
-  Player/        PlayerController.cs, PlayerHitbox.cs
-                 PlayerInventory.cs, PlayerStats.cs
-                 WeaponController.cs, WeaponInventory.cs
-  Room/          BattleTrigger.cs, DestructibleObject.cs
-                 LootTableData.cs, RewardManager.cs
-                 RoomController.cs, RoomData.cs
-  Stage/         EnemySpawner.cs, StageData.cs
-  Story/         StoryScriptData.cs  — 대사 데이터 ScriptableObject
-                 DialogueBubble.cs   — 말풍선 UI (타자기 효과)
-                 StoryDirector.cs    — 스토리 씬 흐름 제어
-                 HubManager.cs       — 영원정 허브 관리
-  UI/            AmmoDisplay.cs, BossHPBar.cs, BulletTimeGauge.cs
-                 DamageVignette.cs, GameOverUI.cs, HPDisplay.cs
-                 InventoryUI.cs, ReloadUI.cs, SpellCardDisplay.cs
-                 WeaponSlotUI.cs
-  Weapon/        WeaponData.cs
-  TimeManager.cs
+DialogueLine.cs      대사 1줄 데이터 (화자/스프라이트/위치/텍스트)
+DialogueSystem.cs    비주얼노벨 UI (타임스케일 0에서도 동작)
+BossRegistry에서 CharacterDialogueSet[]으로 캐릭터별 대사 주입
+격파 대사: Boss.SetDefeatDialogueLines() → DieSequence()에서 재생
 ```
 
 ---
 
-## 파일별 주요 설계 결정
+## 전투 흐름 (보스)
 
-### GameData.cs (⚠️ 프로젝트에 구버전 있음 — 교체 필요)
-- DontDestroyOnLoad 싱글턴
-- `shards` 필드 — 조각 (구버전은 `totalScore`로 돼있음, 교체 필요)
-- `shardsEarnedThisRun` — 이번 런 획득량 (결과 화면용)
-- `ResetRunData()`에서 shards 초기화 안 함 (이월)
-- `CalculateFinalCoins()` — 삭제됨 (구버전에 있음, 제거 필요)
-
-### PermanentData.cs (⚠️ 프로젝트에 구버전 있음 — 교체 필요)
-- static 클래스, PlayerPrefs 래퍼
-- MD5 해시 변조 방지 (SECRET 키 포함)
-- `PurchaseUpgrade()` — GameData.Instance.shards 직접 차감
-- LuckyCoins 관련 메서드 전부 삭제됨 (구버전에 있음, 제거 필요)
-- 강화 비용 (데모 기준): HP 10/20/35, 게이지 15/25/40, 골드 8/15/25 조각
-
-### Boss.cs
-- abstract 클래스
-- `BossData` 주입: RoomController가 스폰 시 `boss.bossData = entry.bossData`
-- `CurrentHP => currentHP` 프로퍼티로 읽기 전용 노출
-- `Die()`에서 `GameData.Instance?.AddEnemyKill(score)` + `AddBossDefeat()` 호출
-
-### RoomController.cs
-- `bossSpawnPoint` 없음 — 보스는 `transform.position` (방 중앙)에 스폰
-- `enemySpawner` — `[HideInInspector]`, RoomInitializer가 런타임 주입
-- `bossRegistry` — TilemapPainter가 런타임 주입
-
-### PlayerStats.cs
-- `maxHP`, `currentHP`, `isDead`, `hasTakenDamage` (노다이 트래커)
-- 영구 강화 수치는 EternalManager.ApplyPermanentUpgrades()에서 Start 시 반영
+```
+1. 노멀 패턴 반복 (maxHP 소진까지)
+2. 노멀 HP 0 → 스펠카드 선언 (ClearAllBullets() 자동 호출)
+3. 스펠카드 패턴 반복 (while isSpellActive)
+4. 스펠카드 HP 0 → 격파 → ClearAllBullets() → 노멀 HP 리셋
+5. 다시 노멀 패턴 (OnSpellCardEnd 콜백으로 구간 전환 처리)
+6. 남은 스펠카드 없으면 → Die()
+```
 
 ---
 
-## 미적용 파일 목록 (뽑았지만 프로젝트에 아직 안 넣은 것)
+## 플레이어 DontDestroyOnLoad 구조
 
-다음 파일들은 설계/작성됐지만 실제 프로젝트에 아직 교체/추가 안 됨:
+```
+스테이지 진입 시 StageManager.SpawnPlayerAtStartRoom()
+  → 기존 플레이어 있으면 위치만 이동 (인벤토리/무기 이월)
+  → 없으면 새로 Instantiate + DontDestroyOnLoad
 
-| 파일 | 위치 | 상태 |
-|------|------|------|
-| GameData.cs (shards 버전) | Assets/Scripts/Data/ | ⚠️ 교체 필요 |
-| PermanentData.cs (조각 버전) | Assets/Scripts/Data/ | ⚠️ 교체 필요 |
-| EternalManager.cs | Assets/Scripts/Manager/ | 🔲 신규 추가 필요 |
-| UpgradeUI.cs | Assets/Scripts/UI/ | 🔲 신규 추가 필요 |
-| TitleManager.cs | Assets/Scripts/Manager/ | 🔲 신규 추가 필요 |
-| StoryScriptData.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| DialogueBubble.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| StoryDirector.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| HubManager.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| NPCInteraction.cs | Assets/Scripts/Room/ | 🔲 신규 추가 필요 |
-| StagePortal.cs | Assets/Scripts/Room/ | 🔲 신규 추가 필요 |
+영원정 복귀 시 (사망/클리어):
+  → GameOverUI.OnReturn() or RunResultUI.OnReturn()
+  → GameObject.FindWithTag("Player") Destroy
+  → EternalScene 로드 (영원정 씬의 별도 플레이어 오브젝트 사용)
+```
 
 ---
 
-## 데모 남은 작업 (우선순위 순)
+## 노션 주요 페이지 ID
 
-1. **GameData.cs / PermanentData.cs 교체** — shards 버전으로
-2. **EternalScene 씬 세팅** — 프리미티브로 빠르게 (타일맵 없이 색깔 블록)
-   - 바닥 스프라이트 + 벽 BoxCollider2D
-   - 에이린/카구야 NPC 오브젝트 배치
-   - 스테이지 입구 오브젝트 배치
-3. **Boss_Rumia.cs 구현** (3/24~3/30)
-4. **스테이지 2개 연결** 루미아 → 치르노 (3/31~4/6)
-5. **TitleScene 세팅** — BGM + 버튼 3개 (TitleManager.cs 사용)
-6. **버그 픽스 + 데모 마무리** (4/7~4/10)
-
-데모 이후 작업: 겜블방(테위), 타일맵 제대로 된 영원정, 호감도 시스템
-
----
-
-## 🔄 CLI 작업 대기 목록
-
-> Antigravity 설계 완료 후 Claude CLI에서 처리할 작업 목록.
-> 완료 시 [완료 날짜]로 업데이트.
-
-| 상태 | 작업 | 메모 |
-|------|------|------|
-| 🔲 대기 | StoryScene 빌드 세팅 추가 | Build Settings에 씬 4개 순서대로 등록 |
-| 🔲 대기 | MainMenuScene 버튼 → StoryScene 으로 전환 연결 | 기존 "게임 시작" 버튼 씬 이름 수정 |
-| 🔲 대기 | Boss_Rumia.cs 구현 | [AG:설계예정] 3페이즈, 시야 제한 기믹 |
+| 페이지 | ID |
+|---|---|
+| 프로젝트 루트 | `3252391f-7a83-808c-ac01-ef9e236327a7` |
+| 보스 패턴 기획서 | `3262391f-7a83-8159-b890-d5b407d8698f` |
+| 홍마관 루트 대사집 | `3262391f-7a83-81d4-8f2f-d55510f48f94` |
+| 미스티아 대사집 | `33b2391f-7a83-81d3-a1c8-db19a1e5aa61` |
+| 산뇨 겜블방 대사집 | `33c2391f-7a83-8174-87b9-cf98e2dce810` |
+| 테위 영원정 대사집 | `33c2391f-7a83-81b2-8fd8-f737a2d80fbe` |
+| 로드맵 | `3412391f-7a83-812b-b0f3-ec8b036a0380` |
+| 리팩토링 체크리스트 | `33c2391f-7a83-8193-b97d-ce9075efab4f` |
+| 치르노 스펠카드 기획 | `3412391f-7a83-810c-b2ee-dc55bfee658a` |
 
 ---
 
-## 코딩 컨벤션
+## 현재 진행 상황 (2026-04-14)
 
-- C# Action 사용 (UnityEvent 사용 안 함)
-- 싱글턴: `public static XXX Instance { get; private set; }` + Awake에서 처리
-- `FindFirstObjectByType` 사용 (`FindObjectOfType` deprecated)
-- ScriptableObject 기반 데이터 분리 (BossData, BossRegistry, StageData 등)
-- 오브젝트 풀링: PoolManager 사용
-- Header 어트리뷰트로 Inspector 섹션 구분
+### 완료
+- [x] 맵 생성 (BSP) + 문 방향 버그 수정
+- [x] 보스 시스템 (Boss.cs 추상 클래스 + 스펠카드 시스템)
+- [x] Boss.cs 리팩토링
+  - FireBullet() 탄막 자동 추적
+  - ClearAllBullets() 스펠카드 진입/격파/사망 시 자동 소거
+  - BreakSpellCard() IEnumerator → void (이중 호출 방지)
+  - Start() 초기화 순서 보장 (base.Start() 마지막 호출)
+  - SummonEnemy() 런타임 적 소환 기반 추가
+- [x] Boss_Rumia.cs (스펠카드 2개, 시야 제한 기믹)
+- [x] Boss_Cirno.cs (스펠카드 2개, 퍼펙트 프리즈 개편)
+- [x] BossHPBar.cs (노멀/스펠카드 슬라이더 분리)
+- [x] BossData.cs (스펠카드 필드 제거, SpellCardEntry로 이전)
+- [x] 상점/겜블 시스템 (미스티아, 산뇨)
+- [x] 대화 시스템 (비주얼노벨, 캐릭터별 대사 분기)
+- [x] 재화 시스템 (Shards 영구 이월, Gold 런 내 소비)
+- [x] 플레이어 DontDestroyOnLoad (스테이지 간 인벤토리 이월)
+- [x] DebugCheats.cs (F3 무적 모드)
+- [x] 데모 시연 완료
+
+### 진행 예정
+- [ ] 리팩토링 (TankEnemy, GambleRoom 대사 교체, FindObjectOfType 정리)
+- [ ] 대요정 (3면) — SummonEnemy() 활용 소환 기믹
+- [ ] 메이링 (4면) — 근접 돌진 기믹
+- [ ] 파츄리 (5면) — 속성 전환 시스템
+- [ ] 사쿠야 (6면) — 시간 정지 기믹
+- [ ] 레밀리아 (7면) — 분신 소환
+- [ ] EX 유카리 — 메타픽션 연출
+- [ ] GitHub 공개 + itch.io 배포
+- [ ] 스팀 출시 준비
 
 ---
 
-## 노션 문서
+## 주의사항
 
-- 프로젝트 루트: https://www.notion.so/TouhouBulletRphasody-3252391f7a83808cac01ef9e236327a7
-- DevLog: https://www.notion.so/3252391f7a8381069afdee4cadc1f3c1
-- 게임 전체 설정: https://www.notion.so/3252391f7a83815291f9e0bb123bcf90
-- 시스템 기획서: https://www.notion.so/3262391f7a8381c99dbaffd7259c2499
-- 조각 재화 시스템: https://www.notion.so/3282391f7a8381f2b6edd6705943adb9
-- 테위 겜블방: https://www.notion.so/3282391f7a838155847dd032077a604d
-- 테위 대사집: https://www.notion.so/3282391f7a83818f9553fd123df0a2e5
-- 대사집: https://www.notion.so/3262391f7a838149a548c866dd3316a8
+- `spellCards[]` 배열은 발동 순서대로 등록할 것
+- 각 보스 `Start()`에서 `base.Start()`는 **반드시 마지막에** 호출
+- 스펠카드 패턴 코루틴은 `while (isSpellActive && !isDead)` 로 감쌀 것
+- `GlobalLight` 태그는 씬의 Global Light 2D 오브젝트에 달아야 루미아 기믹 동작
+- 플레이어 태그: `"Player"` (대소문자 구분)

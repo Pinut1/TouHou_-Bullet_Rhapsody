@@ -1,35 +1,39 @@
 using UnityEngine;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
 /// 보스 추상 기반 클래스
 ///
 /// ── 스펠카드 시스템 ───────────────────────────────────────
-/// 원작 동방 방식으로 노멀 HP / 스펠카드 HP를 분리 관리합니다.
+/// 원작 동방 방식 — 노멀 HP / 스펠카드 HP 분리 관리
 ///
-/// [HP 구조]
-/// 노멀 HP (maxHP)
-///   └─ 0 도달 시 → 다음 SpellCardEntry 스펠카드 선언
+/// [전투 흐름]
+/// 노멀 HP 0 → 스펠카드 선언 → 스펠카드 HP 0 → 격파
+/// → 노멀 HP 리셋 → 다음 노멀 구간 → 반복
+/// → 마지막 스펠카드 격파 → 사망
 ///
-/// 스펠카드 HP (SpellCardEntry.spellCardHP)
-///   └─ 0 도달 시 → 스펠카드 격파 → 노멀 HP 리셋 → 다음 노멀 구간
-///   └─ 마지막 스펠카드 격파 → 사망
+/// ── 탄막 관리 ────────────────────────────────────────────
+/// FireBullet()으로 발사한 모든 탄은 _activeBullets에 자동 추적됨
+/// ClearAllBullets() — 스펠카드 진입 시 호출하면 전체 소거
 ///
-/// [로그 예시]
+/// ── 자식 클래스 구현 가이드 ──────────────────────────────
+/// 1. Start() override 시 마지막에 base.Start() 호출
+///    (BossLoop 시작 + _spellTriggered 초기화)
+/// 2. BossLoop()        — 노멀 패턴 루프
+/// 3. ExecuteSpellCard() — 스펠카드별 패턴 (while isSpellActive 루프)
+/// 4. OnSpellCardEnd()   — 격파 후 콜백
+/// 5. HandleMovement()   — 이동 로직
+/// 6. Inspector의 spellCards 배열에 스펠카드 등록
+///
+/// ── 로그 예시 ────────────────────────────────────────────
 /// [노멀] HP: 3500 / 4000
 /// [스펠카드 1] 선언: 어둠의 부호 「다크 사이드 오브 더 문」 | HP: 1000
 /// [스펠카드 1] HP: 750 / 1000
 /// [스펠카드 1] 격파!
 /// [노멀] HP 리셋: 4000
-///
-/// ── 자식 클래스 구현 가이드 ──────────────────────────────
-/// 1. ExecuteSpellCard(int index) — 스펠카드별 패턴 코루틴 구현
-/// 2. OnSpellCardEnd(int index)   — 격파 후 처리 (노멀 구간 전환 등)
-/// 3. BossLoop()                  — 노멀 패턴 루프 구현
-/// 4. HandleMovement()            — 이동 로직 구현
-/// 5. Inspector에서 spellCards 배열에 스펠카드 등록
 /// </summary>
 public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 {
@@ -42,7 +46,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         [Tooltip("스펠카드 이름 (컷씬 및 로그에 표시)")]
         public string spellCardName         = "스펠카드";
 
-        [Tooltip("스펠카드 일러스트 (없으면 BossData 기본값 사용)")]
+        [Tooltip("스펠카드 일러스트 (없으면 null)")]
         public Sprite spellCardIllustration;
 
         [Tooltip("컷씬 표시 시간 (초)")]
@@ -78,12 +82,12 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public Action      OnBossDeath;
 
     // ─────────────────────────────────────────────
-    //  ITrackableEnemy / 프로퍼티
+    //  프로퍼티 (외부 접근용)
     // ─────────────────────────────────────────────
-    public bool IsDead        => isDead;
-    public int  CurrentHP     => currentHP;
-    public int  CurrentSpellHP    => currentSpellHP;
-    public bool IsSpellActive  => isSpellActive;   // BossHPBar UI용
+    public bool IsDead          => isDead;
+    public bool IsSpellActive   => isSpellActive;   // BossHPBar UI용
+    public int  CurrentHP       => currentHP;
+    public int  CurrentSpellHP  => currentSpellHP;  // BossHPBar 스펠카드 슬라이더용
     public int  CurrentSpellMaxHP =>
         (spellCards != null && currentSpellIndex >= 0 && currentSpellIndex < spellCards.Length)
             ? spellCards[currentSpellIndex].spellCardHP
@@ -103,8 +107,18 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     protected bool isExecutingPattern = false;
     protected bool isSpellActive      = false;
 
+    // ─────────────────────────────────────────────
+    //  스펠카드 관리
+    // ─────────────────────────────────────────────
     private bool[]    _spellTriggered;
     private Coroutine _spellCoroutine;
+
+    // ─────────────────────────────────────────────
+    //  탄막 추적 리스트
+    //  FireBullet()으로 발사한 모든 탄이 자동 등록됨
+    //  ClearAllBullets()로 전체 소거 가능
+    // ─────────────────────────────────────────────
+    private readonly List<GameObject> _activeBullets = new List<GameObject>();
 
     // ─────────────────────────────────────────────
     //  컴포넌트 참조
@@ -121,22 +135,28 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 
     // ─────────────────────────────────────────────
     //  Start
+    //  자식 클래스에서 override 시 마지막에 base.Start() 호출
+    //  → 자식 Start()에서 필요한 세팅 완료 후 BossLoop 시작 보장
     // ─────────────────────────────────────────────
     protected virtual void Start()
     {
-        currentHP       = maxHP;
-        rb              = GetComponent<Rigidbody2D>();
+        currentHP = maxHP;
+        rb        = GetComponent<Rigidbody2D>();
         rb.freezeRotation = true;
-        player          = GameObject.FindGameObjectWithTag("Player")?.transform;
-        spriteRenderer  = GetComponent<SpriteRenderer>();
+        player    = GameObject.FindGameObjectWithTag("Player")?.transform;
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
+        // 스펠카드 발동 여부 배열 초기화
         _spellTriggered = new bool[spellCards?.Length ?? 0];
 
         ApplyBossData();
+
+        // BossLoop 시작 — 자식 Start()의 마지막에 base.Start()를 호출하므로
+        // 이 시점엔 자식의 모든 초기화가 완료된 상태
         StartCoroutine(BossLoop());
     }
 
-    protected virtual void Update()
+    protected virtual void FixedUpdate()
     {
         if (isDead || player == null) return;
         HandleMovement();
@@ -155,7 +175,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     protected virtual void HandleMovement() { }
 
     // ─────────────────────────────────────────────
-    //  탄막 발사
+    //  탄막 발사 — 발사한 탄을 _activeBullets에 자동 추적
     // ─────────────────────────────────────────────
     protected GameObject FireBullet(GameObject prefab, Vector2 pos, float angle, float speed)
     {
@@ -171,7 +191,47 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         }
 
         Destroy(bullet, 8f);
+
+        // 탄막 추적 등록
+        _activeBullets.Add(bullet);
         return bullet;
+    }
+
+    // ─────────────────────────────────────────────
+    //  탄막 전체 소거
+    //  스펠카드 진입 시 호출 — 노멀 패턴 탄막을 모두 제거
+    // ─────────────────────────────────────────────
+    protected void ClearAllBullets()
+    {
+        // FireBullet()으로 추적된 탄막 소거
+        foreach (var b in _activeBullets)
+            if (b != null) Destroy(b);
+        _activeBullets.Clear();
+
+        // FireBullet()을 거치지 않고 직접 Instantiate된 탄막도 소거
+        // (EnemyBullet 컴포넌트 기준으로 씬 전체 검색)
+        var allBullets = FindObjectsByType<EnemyBullet>(FindObjectsSortMode.None);
+        foreach (var eb in allBullets)
+            if (eb != null) Destroy(eb.gameObject);
+
+        Debug.Log("[Boss] 탄막 전체 소거 완료");
+    }
+
+    // ─────────────────────────────────────────────
+    //  런타임 적 소환 (대요정, 레밀리아 등 소환 기믹용)
+    //  자식 클래스에서 직접 호출
+    // ─────────────────────────────────────────────
+    protected GameObject SummonEnemy(GameObject prefab, Vector2 pos)
+    {
+        if (prefab == null)
+        {
+            Debug.LogWarning("[Boss] SummonEnemy: prefab이 null입니다.");
+            return null;
+        }
+
+        GameObject enemy = Instantiate(prefab, pos, Quaternion.identity);
+        Debug.Log($"[Boss] 적 소환: {prefab.name} at {pos}");
+        return enemy;
     }
 
     // ─────────────────────────────────────────────
@@ -191,7 +251,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
                       $"{currentSpellHP} / {spellCards[currentSpellIndex].spellCardHP}");
 
             if (currentSpellHP <= 0)
-                StartCoroutine(BreakSpellCard(currentSpellIndex));
+                BreakSpellCard(currentSpellIndex); // void — 즉시 실행, 이중 호출 방지
 
             return;
         }
@@ -236,6 +296,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 
     // ─────────────────────────────────────────────
     //  스펠카드 실행 (공통)
+    //  컷씬 → 자식 클래스 패턴 위임
     // ─────────────────────────────────────────────
     private IEnumerator RunSpellCard(int index)
     {
@@ -244,9 +305,11 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         currentSpellHP    = spellCards[index].spellCardHP;
         rb.linearVelocity = Vector2.zero;
 
-        // 스펠카드 진입 시 노멀 HP 풀 회복
-        // (스펠카드는 별도 HP바이므로 노멀 HP가 0인 채로 남아있으면 안 됨)
+        // 노멀 HP 풀 회복 (스펠카드는 별도 HP바)
         currentHP = maxHP;
+
+        // 노멀 패턴 탄막 전체 소거
+        ClearAllBullets();
 
         Debug.Log($"[스펠카드 {index + 1}] 선언: {spellCards[index].spellCardName}" +
                   $" | HP: {currentSpellHP}");
@@ -264,35 +327,44 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         }
 
         // 자식 클래스 패턴 실행
+        // 자식의 ExecuteSpellCard()에서 while (isSpellActive && !isDead)로 반복 관리
         yield return StartCoroutine(ExecuteSpellCard(index));
-
-        // 패턴 웨이브가 먼저 끝난 경우 → HP가 0 될 때까지 대기
-        // (BossLoop은 isSpellActive == true인 동안 멈춰있으므로 여기서 대기해야 함)
-        while (isSpellActive && !isDead)
-            yield return null;
     }
 
     // ─────────────────────────────────────────────
-    //  스펠카드 격파
+    //  스펠카드 격파 — void로 변경
+    //  IEnumerator였을 때 이중 호출 문제 해결
+    //  TakeDamage()에서 즉시 실행되어 isSpellActive가 바로 반영됨
     // ─────────────────────────────────────────────
-    private IEnumerator BreakSpellCard(int index)
+    private void BreakSpellCard(int index)
     {
-        if (!isSpellActive) yield break;
+        // 이중 호출 방지 — 이미 처리됐으면 무시
+        if (!isSpellActive) return;
 
         isSpellActive  = false;
         currentSpellHP = 0;
 
         Debug.Log($"[스펠카드 {index + 1}] 격파!");
 
+        // 진행 중인 스펠카드 패턴 코루틴 중단
+        if (_spellCoroutine != null)
+        {
+            StopCoroutine(_spellCoroutine);
+            _spellCoroutine = null;
+        }
+
+        // 스펠카드 종료 시 탄막 소거
+        ClearAllBullets();
+
         // 마지막 스펠카드 격파 → 사망
         if (index >= spellCards.Length - 1)
         {
             Debug.Log("[Boss] 마지막 스펠카드 격파 → 사망");
             Die();
-            yield break;
+            return;
         }
 
-        // 노멀 HP 리셋
+        // 노멀 HP 리셋 (다음 노멀 구간)
         currentHP = maxHP;
         Debug.Log($"[노멀] HP 리셋: {currentHP}");
 
@@ -304,16 +376,19 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     //  자식 클래스 override 포인트
     // ─────────────────────────────────────────────
 
-    /// <summary>스펠카드별 패턴 코루틴 — index 기반으로 구현</summary>
+    /// <summary>
+    /// 스펠카드별 패턴 코루틴.
+    /// while (isSpellActive && !isDead) 로 반복 관리할 것.
+    /// </summary>
     protected virtual IEnumerator ExecuteSpellCard(int index) { yield break; }
 
-    /// <summary>스펠카드 격파 후 콜백 — 노멀 구간 전환 등 보스별 처리</summary>
+    /// <summary>스펠카드 격파 후 콜백 — 노멀 2구간 전환 등 보스별 처리</summary>
     protected virtual void OnSpellCardEnd(int index) { }
 
     /// <summary>노멀 패턴 루프</summary>
     protected abstract IEnumerator BossLoop();
 
-    /// <summary>기존 호환성 유지용 — 스펠카드 시스템 사용 시 비워도 됨</summary>
+    /// <summary>기존 호환성 유지용</summary>
     protected virtual void CheckPhase() { }
 
     // ─────────────────────────────────────────────
@@ -324,6 +399,9 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         if (isDead) return;
         isDead = true;
         StopAllCoroutines();
+
+        // 사망 시 탄막 소거
+        ClearAllBullets();
 
         int score = bossData != null ? bossData.scoreValue : 50;
         GameData.Instance?.AddEnemyKill(score);

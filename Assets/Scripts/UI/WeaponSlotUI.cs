@@ -18,8 +18,22 @@ public class WeaponSlotUI : MonoBehaviour
 
     private int lastIndex = -1;
 
+    void Start()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+            weaponInventory = player.GetComponent<WeaponInventory>();
+    }
+
     void Update()
     {
+        if (weaponInventory == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null) weaponInventory = player.GetComponent<WeaponInventory>();
+            return;
+        }
+
         UpdateSlotIcons();
         UpdateSelection();
     }

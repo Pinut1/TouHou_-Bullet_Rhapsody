@@ -19,12 +19,24 @@ public static class PermanentData
     private const string SECRET = "TBR_2026_secret_@#!";
 
     // ─────────────────────────────────────────────
-    //  PlayerPrefs 키
+    //  슬롯 관리
+    //  세이브 슬롯별로 모든 키에 "s{slot}_" prefix를 붙임
     // ─────────────────────────────────────────────
-    private const string KEY_SHARDS        = "perm_shards";
-    private const string KEY_HP_UPGRADE    = "upgrade_maxhp";
-    private const string KEY_GAUGE_UPGRADE = "upgrade_gauge";
-    private const string KEY_GOLD_UPGRADE  = "upgrade_startgold";
+    private static int _activeSlot = 0;
+
+    /// <summary>현재 활성 슬롯 인덱스 (0~2)</summary>
+    public static int ActiveSlot => _activeSlot;
+
+    /// <summary>슬롯 선택 시 SaveSlotManager에서 호출</summary>
+    public static void SetSlot(int slot) => _activeSlot = Mathf.Clamp(slot, 0, 2);
+
+    // ─────────────────────────────────────────────
+    //  PlayerPrefs 키 (슬롯 prefix 포함)
+    // ─────────────────────────────────────────────
+    private static string KEY_SHARDS        => $"s{_activeSlot}_shards";
+    private static string KEY_HP_UPGRADE    => $"s{_activeSlot}_hp_up";
+    private static string KEY_GAUGE_UPGRADE => $"s{_activeSlot}_gauge_up";
+    private static string KEY_GOLD_UPGRADE  => $"s{_activeSlot}_gold_up";
 
     // ─────────────────────────────────────────────
     //  업그레이드 종류
@@ -116,6 +128,30 @@ public static class PermanentData
         DeleteSecure(KEY_GOLD_UPGRADE);
         PlayerPrefs.Save();
         Debug.Log("[PermanentData] 전체 초기화 완료");
+    }
+
+    /// <summary>특정 슬롯만 초기화 (슬롯 삭제 시 SaveSlotManager에서 호출)</summary>
+    public static void ResetSlot(int slot)
+    {
+        int prev = _activeSlot;
+        SetSlot(slot);
+        DeleteSecure(KEY_SHARDS);
+        DeleteSecure(KEY_HP_UPGRADE);
+        DeleteSecure(KEY_GAUGE_UPGRADE);
+        DeleteSecure(KEY_GOLD_UPGRADE);
+        PlayerPrefs.Save();
+        SetSlot(prev);
+        Debug.Log($"[PermanentData] 슬롯 {slot} 초기화 완료");
+    }
+
+    /// <summary>슬롯 전환 없이 특정 슬롯의 Shards만 조회 (슬롯 UI 표시용)</summary>
+    public static int PeekShards(int slot)
+    {
+        int prev = _activeSlot;
+        SetSlot(slot);
+        int value = LoadShards();
+        SetSlot(prev);
+        return value;
     }
 
     // ─────────────────────────────────────────────

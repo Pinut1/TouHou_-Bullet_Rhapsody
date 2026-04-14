@@ -20,22 +20,28 @@ public class InventoryUI : MonoBehaviour
 
     void Start()
     {
+        // 씬 재로드마다 항상 태그로 재탐색 (DontDestroyOnLoad 플레이어 대응)
+        // Inspector 연결은 에디터 테스트용으로만 사용하고 런타임에서는 무시
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+            playerInventory = player.GetComponent<PlayerInventory>();
+
         if (playerInventory == null)
-        {
-            // 혹시 Inspector에서 연결 안 했을 경우를 대비해 태그로 직접 찾음
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null)
-            {
-                playerInventory = player.GetComponent<PlayerInventory>();
-            }
-        }
+            Debug.LogWarning("[InventoryUI] PlayerInventory를 찾을 수 없습니다.");
 
         UpdateUI();
     }
 
     void Update()
     {
-        if (playerInventory == null) return;
+        // 플레이어 스폰 타이밍 차이로 Start에서 못 찾은 경우 재시도
+        if (playerInventory == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+                playerInventory = player.GetComponent<PlayerInventory>();
+            return;
+        }
 
         // 인벤토리 값이 예전 값과 달라졌다면 UI 글씨 업데이트
         if (playerInventory.gold != lastGold || 

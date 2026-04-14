@@ -20,29 +20,33 @@ public class CameraFallow : MonoBehaviour
     void Start()
     {
         // Inspector 연결이 없는 경우(프리팹 Instantiate 등) "Player" 태그로 자동 탐색
+        // StageManager가 Start()에서 플레이어를 스폰하므로 여기서 못 찾을 수 있음
+        // → SpawnPlayerAtStartRoom()에서 SetTarget()으로 명시 주입
         if (target == null)
         {
             GameObject player = GameObject.FindWithTag("Player");
             if (player != null)
-                target = player.transform;
-            else
-                Debug.LogWarning("[CameraFallow] 'Player' 태그 오브젝트를 찾을 수 없습니다.");
+                SetTarget(player.transform);
         }
-
-        if (target != null)
-            offset = transform.position - target.position;
     }
 
-    /// <summary>캐릭터 선택 시스템에서 프리팹 스폰 후 외부에서 타겟을 재설정할 때 사용</summary>
+    /// <summary>
+    /// 타겟 설정 + 카메라를 플레이어 위치로 즉시 스냅
+    /// 씬 전환 시 카메라가 엉뚱한 곳에서 lerp되는 현상 방지
+    /// </summary>
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
-        if (target != null)
-            offset = transform.position - target.position;
+        if (target == null) return;
+
+        // xy는 플레이어 위치로 즉시 스냅, z는 카메라 z 그대로 유지
+        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z);
+        offset = transform.position - target.position; // 결과: (0, 0, camZ)
     }
 
     void LateUpdate()
     {
+        if (target == null) return;
         Vector3 desiredPosition = target.position + offset;
         Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
         transform.position = smoothedPosition + shakeOffset;

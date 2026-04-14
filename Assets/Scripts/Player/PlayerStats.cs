@@ -35,7 +35,12 @@ public class PlayerStats : MonoBehaviour, IDamageable
         // 영구 업그레이드 보너스 반영
         maxHP += PermanentData.GetMaxHPBonus();
 
-        currentHP = maxHP;
+        // 이전 스테이지에서 이월된 HP 복원 (없으면 maxHP로 시작)
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData && GameData.Instance.savedHP > 0)
+            currentHP = Mathf.Min(GameData.Instance.savedHP, maxHP);
+        else
+            currentHP = maxHP;
+
         currentArmor = 0;
         pc = GetComponent<PlayerController>();
         sr = GetComponent<SpriteRenderer>();

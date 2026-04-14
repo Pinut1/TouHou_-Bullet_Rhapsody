@@ -134,10 +134,11 @@ public class Boss_Rumia : Boss
 
         PlayerLightController.Instance?.Enable();
 
-        base.Start(); // Boss.cs Start() — BossLoop 시작 + _spellTriggered 초기화
-
         RoomController room = FindFirstObjectByType<RoomController>();
         if (room != null) room.RegisterBoss(this);
+
+        // 마지막에 base.Start() 호출 — 모든 초기화 완료 후 BossLoop 시작 보장
+        base.Start();
     }
 
     // ── 노멀 패턴 루프 ──────────────────────────────────────

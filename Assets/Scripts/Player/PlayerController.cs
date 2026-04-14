@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         inventory = GetComponent<PlayerInventory>();
         animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        // DontDestroyOnLoad 제거 — 런 상태는 GameData가 보관, 플레이어는 씬 로컬
     }
 
     void FixedUpdate()
