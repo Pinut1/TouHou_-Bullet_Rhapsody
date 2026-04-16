@@ -62,7 +62,7 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         _isActivated = true;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (data == null || player == null || isTriggered || !_isActivated) return;
 

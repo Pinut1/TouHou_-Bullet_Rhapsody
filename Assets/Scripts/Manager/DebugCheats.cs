@@ -7,6 +7,7 @@ using TMPro;
 ///
 /// [치트키 목록]
 /// F3 — 무적 모드 토글 (PlayerController.isInvincible 영구 고정)
+/// F5 — 보스방으로 순간이동
 /// </summary>
 public class DebugCheats : MonoBehaviour
 {
@@ -22,6 +23,12 @@ public class DebugCheats : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F3))
             ToggleInvincible();
+
+        if (Input.GetKeyDown(KeyCode.F4))
+            MaxWeaponDamage();
+
+        if (Input.GetKeyDown(KeyCode.F5))
+            TeleportToBossRoom();
     }
 
     private void ToggleInvincible()
@@ -50,6 +57,64 @@ public class DebugCheats : MonoBehaviour
             invincibleText.text    = _invincibleMode ? "무적 ON" : "";
             invincibleText.color   = _invincibleMode ? Color.yellow : Color.white;
             invincibleText.enabled = _invincibleMode;
+        }
+    }
+
+    private void MaxWeaponDamage()
+    {
+        WeaponInventory inventory = FindFirstObjectByType<WeaponInventory>();
+        if (inventory != null && inventory.currentWeapon != null)
+        {
+            inventory.currentWeapon.weaponDamage = 100;
+            Debug.Log("[DebugCheats] 무기 데미지가 100으로 증가했습니다.");
+        }
+        else
+        {
+            Debug.LogWarning("[DebugCheats] WeaponInventory 또는 현재 무기를 찾을 수 없습니다.");
+        }
+    }
+
+    private void TeleportToBossRoom()
+    {
+        if (_pc == null) _pc = FindFirstObjectByType<PlayerController>();
+
+        if (_pc == null)
+        {
+            Debug.LogWarning("[DebugCheats] 플레이어를 찾을 수 없습니다.");
+            return;
+        }
+
+        if (StageManager.Instance == null)
+        {
+            Debug.LogWarning("[DebugCheats] StageManager가 없습니다. SampleScene에서만 사용 가능.");
+            return;
+        }
+
+        RoomNode bossRoom = StageManager.Instance.GetRoomByType(RoomType.Boss);
+        if (bossRoom == null)
+        {
+            Debug.LogWarning("[DebugCheats] 보스방을 찾을 수 없습니다.");
+            return;
+        }
+
+        // 보스방의 이웃 방(보스방 바로 앞 방)으로 순간이동
+        if (bossRoom.Neighbors.Count > 0)
+        {
+            RoomNode beforeBossRoom = bossRoom.Neighbors[0];
+            if (beforeBossRoom.Controller != null)
+            {
+                _pc.transform.position = beforeBossRoom.Controller.transform.position;
+                Debug.Log($"[DebugCheats] 보스방 앞 통로 방으로 순간이동: {beforeBossRoom.Controller.transform.position}");
+            }
+        }
+        else
+        {
+            // 연결된 방이 없는 예외적인 경우 (혹은 직접 생성 맵의 경우), 원래대로 보스방 떨어짐
+            if (bossRoom.Controller != null)
+            {
+                _pc.transform.position = bossRoom.Controller.transform.position;
+                Debug.Log($"[DebugCheats] (통로방 없음) 보스방으로 순간이동: {bossRoom.Controller.transform.position}");
+            }
         }
     }
 

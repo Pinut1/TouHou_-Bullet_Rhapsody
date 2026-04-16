@@ -44,17 +44,18 @@ public class TankEnemy : Enemy
             SpreadShot();
         }
 
-        Move();
-    }
-
-    void Move()
-    {
+        // 이동 방향 갱신 (물리 적용은 FixedUpdate에서)
         moveTimer += Time.deltaTime;
         if (moveTimer >= moveChangeTime)
         {
             moveTimer = 0f;
             moveDirection = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
         }
+    }
+
+    void FixedUpdate()
+    {
+        if (player == null) return;
         rb.linearVelocity = moveDirection * moveSpeed;
     }
 

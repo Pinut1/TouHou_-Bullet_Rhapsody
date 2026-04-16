@@ -259,6 +259,17 @@ MonoBehaviour:
   bossesDefeated: 0
   shards: 0
   shardsEarnedThisRun: 0
+  hasRunPlayerData: 0
+  savedHP: -1
+  savedGold: 0
+  savedKeys: 0
+  savedBombs: 0
+  savedWeaponSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  savedAmmoSlots: 000000000000000000000000
+  savedWeaponIndex: 0
 --- !u!4 &201722804
 Transform:
   m_ObjectHideFlags: 0

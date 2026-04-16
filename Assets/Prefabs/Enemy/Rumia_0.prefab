@@ -192,13 +192,13 @@ MonoBehaviour:
   moonLayerAngleOffset: 15
   moonLayerDelay: 0.15
   moonWaveCount: 6
-  moonWaveInterval: 1.3
+  moonWaveInterval: 1.6
   moonWaveRotation: 20
-  spiralBulletsPerArm: 25
-  spiralAngleStep: 3
+  spiralBulletsPerArm: 45
+  spiralAngleStep: 18
   spiralSpeedBase: 4
-  spiralFireInterval: 0.06
-  scatterCount: 16
+  spiralFireInterval: 0.08
+  scatterCount: 30
   scatterSpeed: 1.5
   scatterAngleStep: 22.5
   scatterFireInterval: 0.1
