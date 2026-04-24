@@ -154,8 +154,8 @@ MonoBehaviour:
   icicleFallSpeed: 8
   icicleFallHeight: 4
   puddleDuration: 2
-  icicleFallScale: 3
-  freezeBoltCount: 3
+  icicleFallScale: 1
+  freezeBoltCount: 8
   freezeBoltInterval: 0.3
   freezeBoltSpeed: 8
   burstShotCount: 3
@@ -170,23 +170,23 @@ MonoBehaviour:
   icicleRainFallSpeed: 6
   icicleRainFallHeight: 5
   icicleRainPuddleDur: 1.5
-  novaLayers: 3
-  novaBulletsPerLayer: 16
-  novaBaseSpeed: 5
+  novaLayers: 4
+  novaBulletsPerLayer: 32
+  novaBaseSpeed: 3
   novaSpeedPerLayer: 1
   novaLayerDelay: 0.2
   novaLayerAngleOffset: 5
-  novaFreezeDelay: 1.5
+  novaFreezeDelay: 2
   novaFrozenDuration: 1
-  novaReturnSpeed: 6
-  novaReturnDuration: 1.2
+  novaReturnSpeed: 5
+  novaReturnDuration: 4
   novaPauseDuration: 0.5
-  novaSecondSpeed: 7
+  novaSecondSpeed: 5
   novaCooldown: 1.5
   ringBulletCount: 48
   ringSpeed: 4
-  ringExpandDuration: 1.5
-  ringFreezeWait: 0.3
+  ringExpandDuration: 2
+  ringFreezeWait: 0.5
   ringReturnSpeed: 7
   ringReturnDuration: 1.2
   ringPauseDuration: 0.4
