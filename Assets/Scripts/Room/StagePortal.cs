@@ -2,13 +2,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// EternalScene 하단 트리거 영역에 부착.
-/// 플레이어가 영역 안에 들어오면 스테이지 선택 UI를 표시합니다.
+/// EternalScene 포털 트리거.
+/// 플레이어 접근 → 캐릭터 선택 → 스테이지 선택 → 씬 로드 순서로 진행.
 /// </summary>
 public class StagePortal : MonoBehaviour
 {
     [Header("UI")]
-    [Tooltip("스테이지 선택 UI 패널 (Canvas 안의 Panel)")]
+    [Tooltip("캐릭터 선택 UI (CharacterSelectUI 컴포넌트)")]
+    [SerializeField] private CharacterSelectUI characterSelectUI;
+
+    [Tooltip("스테이지 선택 UI 패널 — 캐릭터 선택 확정 후 표시")]
     [SerializeField] private GameObject stageSelectPanel;
 
     [Header("Scene Names")]
@@ -20,6 +23,15 @@ public class StagePortal : MonoBehaviour
     {
         if (stageSelectPanel != null)
             stageSelectPanel.SetActive(false);
+
+        if (characterSelectUI != null)
+            characterSelectUI.OnCharacterConfirmed += OpenStageSelect;
+    }
+
+    private void OnDestroy()
+    {
+        if (characterSelectUI != null)
+            characterSelectUI.OnCharacterConfirmed -= OpenStageSelect;
     }
 
     // ── 트리거 감지 ────────────────────────────────────────
@@ -28,7 +40,9 @@ public class StagePortal : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        if (stageSelectPanel != null)
+        if (characterSelectUI != null)
+            characterSelectUI.Show();
+        else if (stageSelectPanel != null)
             stageSelectPanel.SetActive(true);
     }
 
@@ -36,20 +50,28 @@ public class StagePortal : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
+        characterSelectUI?.Hide();
+
         if (stageSelectPanel != null)
             stageSelectPanel.SetActive(false);
     }
 
+    // ── 스테이지 선택 패널 열기 ───────────────────────────
+
+    private void OpenStageSelect()
+    {
+        if (stageSelectPanel != null)
+            stageSelectPanel.SetActive(true);
+    }
+
     // ── 버튼 연결 메서드 ──────────────────────────────────
 
-    /// <summary>
-    /// 스테이지 1 버튼 OnClick에 연결하세요.
-    /// </summary>
+    /// <summary>스테이지 1 버튼 OnClick에 연결하세요.</summary>
     public void GoToStage1()
     {
         if (GameData.Instance != null)
         {
-            GameData.Instance.ResetRunData(); // 런 집계 초기화 (shards는 이월)
+            GameData.Instance.ResetRunData();
             GameData.Instance.currentStage = 1;
         }
 

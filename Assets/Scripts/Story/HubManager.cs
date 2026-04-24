@@ -31,9 +31,7 @@ public class HubManager : MonoBehaviour
             eirinBubble.Show("에이린", deathReturnDialogue);
         }
 
-        // 허브 진입 시 캐릭터 선택 패널 자동 표시
-        if (characterSelectUI != null)
-            characterSelectUI.Show();
+        // 캐릭터 선택은 StagePortal 접근 시 표시 (자동 표시 없음)
     }
 
     // ── 버튼 연결 메서드 ──────────────────────────────────

@@ -2,27 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-/// <summary>
-/// 영원정 허브 캐릭터 선택 UI
-///
-/// [씬 구성 — EternalScene]
-/// Canvas
-///   └── CharacterSelectPanel (이 컴포넌트)
-///         ├── CharacterCard_0 (레이센)
-///         │     ├── PortraitImage
-///         │     ├── NameText
-///         │     ├── DescText
-///         │     └── SelectButton
-///         ├── CharacterCard_1 (레이무) ...
-///         ├── SelectedNameText  ("선택: 레이센")
-///         ├── StartButton       (캐릭터 선택 후 활성화)
-///         └── BackButton
-///
-/// [연결 방법]
-/// - characterEntries : 각 캐릭터 엔트리 배열 (Inspector에서 설정)
-/// - selectedNameText : 현재 선택된 캐릭터 이름 표시
-/// - startButton      : HubManager.GoToStage()에 연결됨
-/// </summary>
 public class CharacterSelectUI : MonoBehaviour
 {
     [System.Serializable]
@@ -38,6 +17,8 @@ public class CharacterSelectUI : MonoBehaviour
         public bool                   isUnlocked = true;
     }
 
+    private const int PAGE_SIZE = 3;
+
     [Header("패널")]
     [SerializeField] private GameObject panel;
 
@@ -49,25 +30,42 @@ public class CharacterSelectUI : MonoBehaviour
     [SerializeField] private Button          startButton;
     [SerializeField] private Button          backButton;
 
+    [Header("페이지 이동")]
+    [SerializeField] private Button          prevButton;
+    [SerializeField] private Button          nextButton;
+    [SerializeField] private TextMeshProUGUI pageText; // 선택 사항: "1 / 2" 표시
+
     [Header("색상")]
     [SerializeField] private Color selectedColor = new Color(1f, 0.9f, 0.3f, 1f);
     [SerializeField] private Color normalColor   = Color.white;
 
+    /// <summary>캐릭터 선택 확정 시 발행 — StagePortal 등에서 구독해 다음 패널을 열 것</summary>
+    public event System.Action OnCharacterConfirmed;
+
     private GameData.CharacterType _currentSelected = GameData.CharacterType.Reisen;
     private bool _hasSelected = false;
+    private int  _currentPage = 0;
+
+    private int TotalPages => Mathf.CeilToInt((float)characterEntries.Length / PAGE_SIZE);
 
     // ── 공개 메서드 (HubManager에서 호출) ────────────────────
     public void Show()
     {
         if (panel != null) panel.SetActive(true);
 
-        // 이전에 선택된 캐릭터 복원
         if (GameData.Instance != null)
         {
             _currentSelected = GameData.Instance.selectedCharacter;
             _hasSelected = true;
+            // 선택된 캐릭터가 있는 페이지로 이동
+            _currentPage = GetPageOf(_currentSelected);
+        }
+        else
+        {
+            _currentPage = 0;
         }
 
+        RefreshPage();
         RefreshUI();
     }
 
@@ -85,20 +83,66 @@ public class CharacterSelectUI : MonoBehaviour
         for (int i = 0; i < characterEntries.Length; i++)
         {
             var entry = characterEntries[i];
-            if (entry.selectButton == null) continue;
-
             var type = entry.characterType;
             bool unlocked = entry.isUnlocked;
 
-            entry.selectButton.interactable = unlocked;
-            if (entry.lockOverlay != null) entry.lockOverlay.SetActive(!unlocked);
+            if (entry.selectButton != null)
+            {
+                entry.selectButton.interactable = unlocked;
+                if (unlocked)
+                    entry.selectButton.onClick.AddListener(() => OnCharacterSelected(type));
+            }
 
-            if (unlocked)
-                entry.selectButton.onClick.AddListener(() => OnCharacterSelected(type));
+            // 잠긴 캐릭터: 초상화 실루엣 + 잠금 오버레이 표시
+            if (entry.portraitImage != null)
+                entry.portraitImage.color = unlocked ? normalColor : Color.black;
+
+            if (entry.lockOverlay != null)
+                entry.lockOverlay.SetActive(!unlocked);
         }
 
-        if (backButton != null)
-            backButton.onClick.AddListener(Hide);
+        if (prevButton  != null) prevButton.onClick.AddListener(OnPrevPage);
+        if (nextButton  != null) nextButton.onClick.AddListener(OnNextPage);
+        if (backButton  != null) backButton.onClick.AddListener(Hide);
+        if (startButton != null) startButton.onClick.AddListener(OnStartClicked);
+    }
+
+    void OnStartClicked()
+    {
+        Hide();
+        OnCharacterConfirmed?.Invoke();
+    }
+
+    // ── 페이지 이동 ──────────────────────────────────────────
+    void OnPrevPage()
+    {
+        _currentPage = Mathf.Max(0, _currentPage - 1);
+        RefreshPage();
+        RefreshUI();
+    }
+
+    void OnNextPage()
+    {
+        _currentPage = Mathf.Min(TotalPages - 1, _currentPage + 1);
+        RefreshPage();
+        RefreshUI();
+    }
+
+    // 현재 페이지 범위 카드만 활성화
+    void RefreshPage()
+    {
+        int start = _currentPage * PAGE_SIZE;
+
+        for (int i = 0; i < characterEntries.Length; i++)
+        {
+            bool visible = (i >= start && i < start + PAGE_SIZE);
+            var root = GetCardRoot(characterEntries[i]);
+            if (root != null) root.SetActive(visible);
+        }
+
+        if (prevButton != null) prevButton.interactable = _currentPage > 0;
+        if (nextButton != null) nextButton.interactable = _currentPage < TotalPages - 1;
+        if (pageText   != null) pageText.text = $"{_currentPage + 1} / {TotalPages}";
     }
 
     // ── 캐릭터 선택 ──────────────────────────────────────────
@@ -111,33 +155,49 @@ public class CharacterSelectUI : MonoBehaviour
             GameData.Instance.selectedCharacter = type;
 
         SaveSlotManager.Instance?.SaveCurrentMeta();
-
         RefreshUI();
     }
 
-    // ── UI 갱신 ──────────────────────────────────────────────
+    // ── UI 갱신 (선택 표시, 버튼 활성화) ────────────────────
     void RefreshUI()
     {
-        // 선택된 캐릭터 이름 표시
         if (selectedNameText != null)
             selectedNameText.text = _hasSelected
                 ? $"선택됨: {CharacterDisplayName(_currentSelected)}"
                 : "캐릭터를 선택하세요";
 
-        // 출발 버튼 활성화
         if (startButton != null)
             startButton.interactable = _hasSelected;
 
-        // 선택된 카드 하이라이트
         foreach (var entry in characterEntries)
         {
             if (entry.portraitImage == null) continue;
-            bool isSelected = (entry.characterType == _currentSelected) && _hasSelected;
+            bool isSelected = _hasSelected && entry.characterType == _currentSelected;
             entry.portraitImage.color = isSelected ? selectedColor : normalColor;
         }
     }
 
-    // ── 캐릭터 표시 이름 ─────────────────────────────────────
+    // ── 유틸 ─────────────────────────────────────────────────
+    // 카드의 루트 GameObject — selectButton의 부모를 카드 루트로 간주
+    private GameObject GetCardRoot(CharacterEntry entry)
+    {
+        if (entry.selectButton != null)
+            return entry.selectButton.transform.parent.gameObject;
+        if (entry.portraitImage != null)
+            return entry.portraitImage.transform.parent.gameObject;
+        return null;
+    }
+
+    private int GetPageOf(GameData.CharacterType type)
+    {
+        for (int i = 0; i < characterEntries.Length; i++)
+        {
+            if (characterEntries[i].characterType == type)
+                return i / PAGE_SIZE;
+        }
+        return 0;
+    }
+
     private string CharacterDisplayName(GameData.CharacterType type) => type switch
     {
         GameData.CharacterType.Reisen => "레이센",
