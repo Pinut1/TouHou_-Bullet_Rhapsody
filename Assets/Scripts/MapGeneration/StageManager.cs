@@ -18,8 +18,10 @@ public class StageManager : MonoBehaviour
     public TilemapPainter tilemapPainter;
 
     [Header("플레이어 스폰")]
-    [Tooltip("플레이어 프리팹 또는 씬에 이미 있는 플레이어 오브젝트")]
-    public GameObject playerPrefab;   // 프리팹으로 스폰할 경우 연결
+    [Tooltip("캐릭터 타입 → 프리팹 매핑. 연결 시 GameData.selectedCharacter 기준으로 자동 선택")]
+    public CharacterRegistry characterRegistry;
+    [Tooltip("CharacterRegistry 미연결 시 폴백으로 사용하는 프리팹")]
+    public GameObject playerPrefab;
     public GameObject playerObject;   // 씬에 이미 있는 플레이어는 여기에 연결
 
     [Header("스테이지 설정")]
@@ -91,9 +93,22 @@ public class StageManager : MonoBehaviour
         Vector3 spawnPos = tilemapPainter.TileToWorld(startRoom.Center);
         GameObject spawnedPlayer = null;
 
-        if (playerPrefab != null)
+        // CharacterRegistry가 있으면 선택된 캐릭터 프리팹 우선 사용
+        // GameData 없으면 Registry 첫 번째 엔트리(기본 캐릭터)로 폴백
+        GameObject prefabToSpawn = playerPrefab;
+        if (characterRegistry != null && characterRegistry.entries.Length > 0)
         {
-            spawnedPlayer = Instantiate(playerPrefab, spawnPos, Quaternion.identity);
+            var type = GameData.Instance != null
+                ? GameData.Instance.selectedCharacter
+                : characterRegistry.entries[0].characterType;
+
+            GameObject registryPrefab = characterRegistry.GetPrefab(type);
+            if (registryPrefab != null) prefabToSpawn = registryPrefab;
+        }
+
+        if (prefabToSpawn != null)
+        {
+            spawnedPlayer = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
             Debug.Log($"[StageManager] 플레이어 스폰: {spawnPos}");
         }
         else if (playerObject != null)

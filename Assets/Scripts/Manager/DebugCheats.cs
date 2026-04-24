@@ -6,8 +6,10 @@ using TMPro;
 /// 별도 오브젝트에 붙여서 사용 (GameManager 오브젝트 권장)
 ///
 /// [치트키 목록]
-/// F3 — 무적 모드 토글 (PlayerController.isInvincible 영구 고정)
+/// F3 — 무적 모드 토글
+/// F4 — 무기 데미지 100
 /// F5 — 보스방으로 순간이동
+/// F6 — 게이지 무한 토글
 /// </summary>
 public class DebugCheats : MonoBehaviour
 {
@@ -15,7 +17,8 @@ public class DebugCheats : MonoBehaviour
     [Tooltip("무적 상태 표시 텍스트 (없어도 됨)")]
     [SerializeField] private TextMeshProUGUI invincibleText;
 
-    private bool _invincibleMode = false;
+    private bool _invincibleMode  = false;
+    private bool _infiniteGauge   = false;
     private PlayerController _pc;
     private PlayerStats      _ps;
 
@@ -29,6 +32,9 @@ public class DebugCheats : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.F5))
             TeleportToBossRoom();
+
+        if (Input.GetKeyDown(KeyCode.F6))
+            ToggleInfiniteGauge();
     }
 
     private void ToggleInvincible()
@@ -118,11 +124,18 @@ public class DebugCheats : MonoBehaviour
         }
     }
 
+    private void ToggleInfiniteGauge()
+    {
+        _infiniteGauge = !_infiniteGauge;
+        Debug.Log($"[DebugCheats] 게이지 무한: {(_infiniteGauge ? "ON" : "OFF")}");
+    }
+
     void LateUpdate()
     {
-        // 무적 모드 ON이면 매 프레임 강제 유지
-        // (PlayerStats의 InvincibilityFrame 코루틴이 꺼도 덮어씀)
         if (_invincibleMode && _pc != null)
             _pc.isInvincible = true;
+
+        if (_infiniteGauge && TimeManager.Instance != null)
+            TimeManager.Instance.currentGauge = TimeManager.Instance.maxGauge;
     }
 }

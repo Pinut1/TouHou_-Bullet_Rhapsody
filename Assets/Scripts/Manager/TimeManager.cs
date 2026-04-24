@@ -14,7 +14,7 @@ public class TimeManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        if (Instance != null && Instance != this) { Destroy(this); return; }
         Instance = this;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created

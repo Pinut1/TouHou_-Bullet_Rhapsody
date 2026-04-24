@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b05a650bbec1a246a655d6f2078f00b, type: 3}
+  m_Name: CharacterRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterRegistry
+  entries:
+  - characterType: 0
+    playerPrefab: {fileID: 3610407280787727753, guid: d40036330b8979047b105ca306ea083b, type: 3}
+    displayName: Reisen
+    portrait: {fileID: 21300000, guid: 28c1a984ea5c87d4b92c5c4c1747aaa8, type: 3}
