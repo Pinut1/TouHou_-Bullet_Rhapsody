@@ -3,22 +3,31 @@ using System.Collections;
 using System.Collections.Generic;
 
 /// <summary>
-/// 치르노 「⑨」
+/// 치르노 「⑨」  — 스테이지 1 보스 (튜토리얼성)
 ///
 /// ── 전투 흐름 ─────────────────────────────────────────────
-/// 노멀 구간 (maxHP 소진 시 스펠카드 0 발동)
-///   - 아이시클 폴
-///   - 프리즈 볼트
-///   - 프리즈 버스트
+/// 노멀 구간 1  (maxHP 소진 시 스펠카드 0 발동)
+///   - 아이시클 폴 / 프리즈 볼트 / 프리즈 버스트
 ///
 /// 스펠카드 0 「퍼펙트 프리즈」
 ///   - 동심원 발사 → 정지 → 수렴(반전) → 재발사
-///   - 유도탄 제거, 탄 수렴 방식으로 개편
 ///
-/// 노멀 구간 2 (격파 후, 속도 상승 + 아이시클 레인 추가)
+/// 노멀 구간 2  (격파 후, 이동속도↑ + 탄속↑ + 아이시클 레인 백그라운드)
 ///
 /// 스펠카드 1 「⑨식 프리즈 크로스」
-///   - 링 발사 → 수렴 → 십자(+) → 45도 회전(X자)
+///   - 링 발사 → 수렴 → 십자 레이저(+) 경고 점멸 → 발사 → +→X 회전 → 소멸
+///
+/// ── HP 분배 (권장 — 인스펙터 세팅 필요) ──────────────────
+/// 체감상 SC0 ~72%, SC1 ~28% 구간 진입을 노리는 튜닝.
+/// Boss.cs 아키텍처상 각 구간 HP는 별도 풀이므로, 아래 값으로 체감 트리거를 맞춤.
+///   maxHP               : 300   (노멀 1·2 공유 풀)
+///   spellCards[0].HP    : 350   (퍼펙트 프리즈)
+///   spellCards[1].HP    : 400   (⑨식 프리즈 크로스)
+///   총 1350 HP — 플레이어 평균 DPS 30 기준 ~45초 전투
+///
+/// ── 설계 의도 ────────────────────────────────────────────
+/// 1면 보스 = dodge-reading 학습용. 패턴 반복 금지(직전 패턴 제외),
+/// 경고 링으로 텔레그래프, 2차 진입 전까지 탄속 보수적.
 ///
 /// ── Inspector 설정 ────────────────────────────────────────
 /// spellCards[0]: 퍼펙트 프리즈
@@ -45,41 +54,41 @@ public class Boss_Cirno : Boss
     //  Inspector — 패턴 1: 아이시클 폴
     // ─────────────────────────────────────────────
     [Header("패턴 1: 아이시클 폴")]
-    [SerializeField] private int   icicleFallCount     = 8;
-    [SerializeField] private float icicleFallInterval  = 0.4f;
-    [SerializeField] private float icicleFallRadius    = 1.5f;
-    [SerializeField] private float icicleWarningTime   = 0.8f;
-    [SerializeField] private float icicleFallSpeed     = 8f;
+    [SerializeField] private int   icicleFallCount     = 6;      // 1면 기준 소폭 완화 (8→6)
+    [SerializeField] private float icicleFallInterval  = 0.45f;  // 경고 간격 확보
+    [SerializeField] private float icicleFallRadius    = 1.7f;   // 낙하 범위 확장
+    [SerializeField] private float icicleWarningTime   = 0.9f;   // 텔레그래프 시간 ↑
+    [SerializeField] private float icicleFallSpeed     = 7f;     // 낙하 속도 완화 (8→7)
     [SerializeField] private float icicleFallHeight    = 4f;
     [SerializeField] private float puddleDuration      = 2f;
     [SerializeField] private float icicleFallScale     = 3f;
 
     // ─────────────────────────────────────────────
-    //  Inspector — 패턴 2: 프리즈 볼트
+    //  Inspector — 패턴 2: 프리즈 볼트 (직격)
     // ─────────────────────────────────────────────
     [Header("패턴 2: 프리즈 볼트")]
     [SerializeField] private int   freezeBoltCount     = 3;
-    [SerializeField] private float freezeBoltInterval  = 0.3f;
-    [SerializeField] private float freezeBoltSpeed     = 8f;
+    [SerializeField] private float freezeBoltInterval  = 0.35f;
+    [SerializeField] private float freezeBoltSpeed     = 6.5f;   // 1면 기준 완화 (8→6.5)
 
     // ─────────────────────────────────────────────
-    //  Inspector — 패턴 3: 프리즈 버스트
+    //  Inspector — 패턴 3: 프리즈 버스트 (부채꼴)
     // ─────────────────────────────────────────────
     [Header("패턴 3: 프리즈 버스트")]
     [SerializeField] private int   burstShotCount      = 3;
     [SerializeField] private int   burstBulletsPerShot = 5;
-    [SerializeField] private float burstSpread         = 60f;
-    [SerializeField] private float burstBulletSpeed    = 6f;
-    [SerializeField] private float burstInterval       = 0.55f;
+    [SerializeField] private float burstSpread         = 55f;
+    [SerializeField] private float burstBulletSpeed    = 5.5f;   // 1면 기준 완화 (6→5.5)
+    [SerializeField] private float burstInterval       = 0.6f;
 
     // ─────────────────────────────────────────────
     //  Inspector — 노멀 2구간: 아이시클 레인 (백그라운드)
     // ─────────────────────────────────────────────
     [Header("노멀 2구간: 아이시클 레인 (백그라운드)")]
-    [SerializeField] private float icicleRainInterval    = 0.9f;
-    [SerializeField] private float icicleRainRadius      = 3f;
+    [SerializeField] private float icicleRainInterval    = 1.3f;  // 0.9→1.3 (1면 공정성)
+    [SerializeField] private float icicleRainRadius      = 3.2f;
     [SerializeField] private float icicleRainScale       = 1.5f;
-    [SerializeField] private float icicleRainWarningTime = 0.6f;
+    [SerializeField] private float icicleRainWarningTime = 0.75f; // 0.6→0.75 (텔레그래프 ↑)
     [SerializeField] private float icicleRainFallSpeed   = 6f;
     [SerializeField] private float icicleRainFallHeight  = 5f;
     [SerializeField] private float icicleRainPuddleDur   = 1.5f;
@@ -90,36 +99,40 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     [Header("스펠카드 0: 퍼펙트 프리즈")]
     [SerializeField] private int   novaLayers           = 3;
-    [SerializeField] private int   novaBulletsPerLayer  = 16;
-    [SerializeField] private float novaBaseSpeed        = 5f;
-    [SerializeField] private float novaSpeedPerLayer    = 1f;
-    [SerializeField] private float novaLayerDelay       = 0.2f;
+    [SerializeField] private int   novaBulletsPerLayer  = 14;    // 16→14 (1면 기준 탄막 밀도 완화)
+    [SerializeField] private float novaBaseSpeed        = 4f;    // 5→4 (초기 탄속 완화)
+    [SerializeField] private float novaSpeedPerLayer    = 0.8f;  // 1→0.8
+    [SerializeField] private float novaLayerDelay       = 0.22f;
     [SerializeField] private float novaLayerAngleOffset = 5f;
-    [SerializeField] private float novaFreezeDelay      = 1.5f;  // 발사 후 정지까지 시간
-    [SerializeField] private float novaFrozenDuration   = 1.0f;  // 정지 유지 시간
-    [SerializeField] private float novaReturnSpeed      = 6f;    // 수렴 속도
-    [SerializeField] private float novaReturnDuration   = 1.2f;  // 수렴에 걸리는 시간
-    [SerializeField] private float novaPauseDuration    = 0.5f;  // 수렴 완료 후 멈춤 시간
-    [SerializeField] private float novaSecondSpeed      = 7f;    // 2차 발사 속도 (더 빠름)
-    [SerializeField] private float novaCooldown         = 1.5f;  // 사이클 간 쿨다운
+    [SerializeField] private float novaFreezeDelay      = 1.3f;  // 발사 후 정지까지
+    [SerializeField] private float novaFrozenDuration   = 1.2f;  // 정지 유지 (1→1.2, 관찰 시간 확보)
+    [SerializeField] private float novaReturnSpeed      = 5.5f;  // 수렴 속도 (6→5.5)
+    [SerializeField] private float novaReturnDuration   = 1.1f;
+    [SerializeField] private float novaPauseDuration    = 0.6f;  // DPS 타이밍
+    [SerializeField] private float novaSecondSpeed      = 6f;    // 2차 발사 (7→6)
+    [SerializeField] private float novaCooldown         = 1.8f;  // 1.5→1.8 (사이클 호흡)
 
     // ─────────────────────────────────────────────
     //  Inspector — 스펠카드 1: ⑨식 프리즈 크로스
     //  링 발사 → 수렴 → 십자(+) → X자 회전
     // ─────────────────────────────────────────────
-    [Header("스펠카드 1: ⑨식 프리즈 크로스")]
-    [SerializeField] private int   ringBulletCount      = 24;    // 링 탄 수
-    [SerializeField] private float ringSpeed            = 4f;    // 링 발사 속도
-    [SerializeField] private float ringExpandDuration   = 1.5f;  // 링이 퍼지는 시간
-    [SerializeField] private float ringFreezeWait       = 0.3f;  // 정지 대기
-    [SerializeField] private float ringReturnSpeed      = 7f;    // 수렴 속도
-    [SerializeField] private float ringReturnDuration   = 1.2f;  // 수렴 시간
-    [SerializeField] private float ringPauseDuration    = 0.4f;  // 수렴 완료 후 멈춤 (DPS 타이밍)
-    [SerializeField] private int   crossBulletsPerArm   = 8;     // 십자 팔당 탄 수
-    [SerializeField] private float crossBulletSpeed     = 6f;    // 십자 탄속
-    [SerializeField] private float crossBulletSpacing   = 0.3f;  // 십자 탄 간격
-    [SerializeField] private float crossRotateDuration  = 0.8f;  // + → X 회전 시간
-    [SerializeField] private float crossCooldown        = 1.2f;  // 사이클 간 쿨다운
+    [Header("스펠카드 1: ⑨식 프리즈 크로스 — 링")]
+    [SerializeField] private int   ringBulletCount      = 20;    // 24→20 (1면 탄막 완화)
+    [SerializeField] private float ringSpeed            = 3.5f;  // 4→3.5
+    [SerializeField] private float ringExpandDuration   = 1.5f;
+    [SerializeField] private float ringFreezeWait       = 0.4f;
+    [SerializeField] private float ringReturnSpeed      = 6f;
+    [SerializeField] private float ringReturnDuration   = 1.2f;
+    [SerializeField] private float ringPauseDuration    = 0.5f;  // DPS 타이밍
+
+    [Header("스펠카드 1: 크로스 레이저")]
+    [SerializeField] private float laserWarningDuration = 0.9f;  // 경고 점멸 시간
+    [SerializeField] private float laserFreezeDuration  = 0.3f;  // 활성 후 회전 직전 + 유지
+    [SerializeField] private float laserRotateDuration  = 1.2f;  // + → X 회전 시간
+    [SerializeField] private float laserHoldAtXDuration = 0.4f;  // X 형태 유지 시간
+    [SerializeField] private int   laserDamage          = 1;
+    [SerializeField] private float laserActiveWidth     = 0.45f;
+    [SerializeField] private float crossCooldown        = 1.4f;
 
     // ─────────────────────────────────────────────
     //  Inspector — 레퍼런스
@@ -167,6 +180,14 @@ public class Boss_Cirno : Boss
         if (room != null) room.RegisterBoss(this);
         else Debug.LogWarning("[Boss_Cirno] RoomController를 찾지 못했습니다.");
 
+        // 프리팹 필수 레퍼런스 검증
+        if (iceBulletPrefab == null)
+            Debug.LogError("[Boss_Cirno] iceBulletPrefab 미할당 — 모든 패턴이 탄을 발사하지 않습니다.");
+        if (warningCirclePrefab == null)
+            Debug.LogWarning("[Boss_Cirno] warningCirclePrefab 미할당 — 아이시클 경고링 표시 안 됨.");
+        if (spellCards == null || spellCards.Length < 2)
+            Debug.LogWarning("[Boss_Cirno] spellCards 배열 길이 < 2 — 스펠카드 누락 가능성.");
+
         // 마지막에 base.Start() 호출 — 모든 초기화 완료 후 BossLoop 시작 보장
         base.Start();
     }
@@ -179,12 +200,13 @@ public class Boss_Cirno : Boss
         yield return StartCoroutine(EntranceAndDialogue());
         yield return new WaitForSeconds(2f);
 
+        int lastPattern = -1;
         while (!isDead)
         {
             if (isSpellActive) { yield return null; continue; }
 
             isExecutingPattern = true;
-            int next = PickPattern(3, -1);
+            int next = PickPattern(3, lastPattern); // 직전 패턴 제외 — 예측 가능성 확보
 
             switch (next)
             {
@@ -193,6 +215,7 @@ public class Boss_Cirno : Boss
                 case 2: yield return StartCoroutine(Pattern_FreezeBurst()); break;
             }
 
+            lastPattern = next;
             isExecutingPattern = false;
             yield return new WaitForSeconds(patternCooldown);
         }
@@ -252,7 +275,7 @@ public class Boss_Cirno : Boss
                 float angle = (i * (360f / novaBulletsPerLayer)) + (layer * novaLayerAngleOffset);
                 float speed = novaBaseSpeed + (layer * novaSpeedPerLayer);
 
-                GameObject b = FireIce(angle, speed);
+                GameObject b = FireIcePiercing(angle, speed); // 동심원 형태 유지
                 if (b != null && b.TryGetComponent<Rigidbody2D>(out var brb))
                     bullets.Add((brb, angle, speed));
             }
@@ -306,7 +329,7 @@ public class Boss_Cirno : Boss
             {
                 float angle = (i * (360f / novaBulletsPerLayer)) + (layer * novaLayerAngleOffset);
                 float speed = novaSecondSpeed + (layer * novaSpeedPerLayer);
-                FireIce(angle, speed);
+                FireIcePiercing(angle, speed); // 2차 발사도 형태 유지
             }
             yield return new WaitForSeconds(novaLayerDelay);
         }
@@ -328,7 +351,7 @@ public class Boss_Cirno : Boss
         for (int i = 0; i < ringBulletCount; i++)
         {
             float angle = i * (360f / ringBulletCount);
-            GameObject b = FireIce(angle, ringSpeed);
+            GameObject b = FireIcePiercing(angle, ringSpeed); // 링 형태 유지
             if (b != null && b.TryGetComponent<Rigidbody2D>(out var brb))
                 ringBullets.Add((brb, angle));
         }
@@ -370,46 +393,86 @@ public class Boss_Cirno : Boss
         yield return new WaitForSeconds(ringPauseDuration);
         if (!isSpellActive || isDead) yield break;
 
-        // 7. 십자(+) 탄막 발사 — 상하좌우 4방향
-        var crossBullets = new List<(Rigidbody2D rb, float baseAngle)>();
-        float[] crossAngles = { 0f, 90f, 180f, 270f }; // 우, 위, 좌, 아래
+        // 7. 십자 레이저 생성 — 4방향 동시 경고 → 발사 → 회전(+→X)
+        //    기존 탄막 방식은 벽에 막혀 사라지는 문제로 레이저로 개편.
+        //    RayCast 기반, Wall 레이어에서 자동으로 길이 축소.
+        float[] crossAngles = { 0f, 90f, 180f, 270f };
+        var lasers = new List<BossLaser>();
 
         foreach (float baseAngle in crossAngles)
         {
-            for (int i = 0; i < crossBulletsPerArm; i++)
-            {
-                if (!isSpellActive || isDead) yield break;
-
-                Vector2 dir      = Quaternion.Euler(0, 0, baseAngle) * Vector2.right;
-                Vector2 spawnPos = (Vector2)transform.position + dir * (i * crossBulletSpacing);
-
-                GameObject b = base.FireBullet(iceBulletPrefab, spawnPos, baseAngle, crossBulletSpeed);
-                if (b != null && b.TryGetComponent<Rigidbody2D>(out var brb))
-                    crossBullets.Add((brb, baseAngle));
-            }
+            var laser = BossLaser.Create(transform, laserDamage);
+            laser.activeWidth = laserActiveWidth;
+            laser.SetAngle(baseAngle);
+            lasers.Add(laser);
+            Track(laser.gameObject); // Die() 시 CleanupSpawnedObjects로 자동 제거
         }
 
-        // 8. + → X자 회전 (45도)
-        elapsed = 0f;
-        while (elapsed < crossRotateDuration)
+        // 8. 전 레이저 동시 경고 점멸 (빨간색)
+        var warnCoroutines = new List<Coroutine>();
+        foreach (var laser in lasers)
+            warnCoroutines.Add(StartCoroutine(laser.PlayWarning(laserWarningDuration)));
+
+        float warnTimer = 0f;
+        while (warnTimer < laserWarningDuration)
         {
-            if (!isSpellActive || isDead) yield break;
+            if (!isSpellActive || isDead) { CleanupLasers(lasers); yield break; }
+            warnTimer += Time.deltaTime;
+            yield return null;
+        }
 
-            float t        = elapsed / crossRotateDuration;
-            float rotAngle = Mathf.Lerp(0f, 45f, t);
+        // 9. + 형태 발사 — 짧게 유지해서 현재 형태 보여줌
+        foreach (var laser in lasers) laser.Activate();
 
-            foreach (var (brb, baseAngle) in crossBullets)
-            {
-                if (brb == null) continue;
-                float newAngle = baseAngle + rotAngle;
-                brb.linearVelocity = Quaternion.Euler(0, 0, newAngle) * Vector2.right * crossBulletSpeed;
-            }
+        float freezeTimer = 0f;
+        while (freezeTimer < laserFreezeDuration)
+        {
+            if (!isSpellActive || isDead) { CleanupLasers(lasers); yield break; }
+            freezeTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        // 10. + → X 회전 — 각 레이저 각도를 baseAngle+45°로 보간
+        elapsed = 0f;
+        while (elapsed < laserRotateDuration)
+        {
+            if (!isSpellActive || isDead) { CleanupLasers(lasers); yield break; }
+
+            float t        = elapsed / laserRotateDuration;
+            float rotAngle = Mathf.SmoothStep(0f, 45f, t);
+
+            for (int i = 0; i < lasers.Count; i++)
+                lasers[i].SetAngle(crossAngles[i] + rotAngle);
 
             elapsed += Time.deltaTime;
             yield return null;
         }
 
+        // 11. X 형태 잠깐 유지
+        float holdTimer = 0f;
+        while (holdTimer < laserHoldAtXDuration)
+        {
+            if (!isSpellActive || isDead) { CleanupLasers(lasers); yield break; }
+            holdTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        // 12. 소멸
+        CleanupLasers(lasers);
+
         yield return new WaitForSeconds(crossCooldown);
+    }
+
+    private void CleanupLasers(List<BossLaser> lasers)
+    {
+        foreach (var laser in lasers)
+        {
+            if (laser == null) continue;
+            laser.Deactivate();
+            Untrack(laser.gameObject);
+            Destroy(laser.gameObject);
+        }
+        lasers.Clear();
     }
 
     // ─────────────────────────────────────────────
@@ -530,13 +593,15 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     private IEnumerator Pattern_FreezeBolt()
     {
+        float speedMult = isPhase2Normal ? phase2SpeedMult : 1f;
+
         for (int i = 0; i < freezeBoltCount; i++)
         {
             if (player == null || isDead) yield break;
 
             Vector2 toPlayer = ((Vector2)player.position - (Vector2)transform.position).normalized;
             float   angle    = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
-            FireIce(angle, freezeBoltSpeed);
+            FireIce(angle, freezeBoltSpeed * speedMult);
             yield return new WaitForSeconds(freezeBoltInterval);
         }
     }
@@ -546,6 +611,8 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     private IEnumerator Pattern_FreezeBurst()
     {
+        float speedMult = isPhase2Normal ? phase2SpeedMult : 1f;
+
         for (int b = 0; b < burstShotCount; b++)
         {
             if (player == null || isDead) yield break;
@@ -557,7 +624,7 @@ public class Boss_Cirno : Boss
             {
                 float t           = (burstBulletsPerShot == 1) ? 0.5f : (float)i / (burstBulletsPerShot - 1);
                 float spreadAngle = Mathf.Lerp(-burstSpread * 0.5f, burstSpread * 0.5f, t);
-                FireIce(baseAngle + spreadAngle, burstBulletSpeed);
+                FireIce(baseAngle + spreadAngle, burstBulletSpeed * speedMult);
             }
 
             yield return new WaitForSeconds(burstInterval);
@@ -668,6 +735,11 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     private GameObject FireIce(float angle, float speed)
         => base.FireBullet(iceBulletPrefab, transform.position, angle, speed);
+
+    // 벽 관통 + 긴 수명 — 퍼펙트 프리즈 / 링 등 정지·수렴·재발사로 긴 사이클이 필요한 패턴
+    private GameObject FireIcePiercing(float angle, float speed)
+        => base.FireBullet(iceBulletPrefab, transform.position, angle, speed,
+                           pierceWalls: true, lifetime: 15f);
 
     private int PickPattern(int count, int exclude)
     {

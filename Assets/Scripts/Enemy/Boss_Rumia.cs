@@ -268,7 +268,8 @@ public class Boss_Rumia : Boss
             if (isDead || !isSpellActive) yield break;
 
             GameObject bullet = base.FireBullet(
-                spiralBulletPrefab, transform.position, -currentAngle, scatterSpeed);
+                spiralBulletPrefab, transform.position, -currentAngle, scatterSpeed,
+                pierceWalls: true, lifetime: 15f);
 
             if (bullet != null)
                 bullet.transform.localScale = Vector3.one * scatterScale;
@@ -412,11 +413,15 @@ public class Boss_Rumia : Boss
     private void FireDark(float angle, float speed)
         => base.FireBullet(darkBulletPrefab, transform.position, angle, speed);
 
+    // 다크 사이드 오브 더 문 동심원 — 벽 관통 + 긴 수명 (6웨이브 1.8s 간격 ~11s 누적)
     private void FireMoon(float angle, float speed)
-        => base.FireBullet(moonBulletPrefab, transform.position, angle, speed);
+        => base.FireBullet(moonBulletPrefab, transform.position, angle, speed,
+                           pierceWalls: true, lifetime: 15f);
 
+    // 나선 — 벽 관통 + 긴 수명 (회전 팔이 오래 유지되어야 포메이션 성립)
     private void FireSpiral(float angle, float speed)
-        => base.FireBullet(spiralBulletPrefab, transform.position, angle, speed);
+        => base.FireBullet(spiralBulletPrefab, transform.position, angle, speed,
+                           pierceWalls: true, lifetime: 15f);
 
     private int PickPattern(int count, int exclude)
     {

@@ -177,7 +177,13 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     // ─────────────────────────────────────────────
     //  탄막 발사 — 발사한 탄을 _activeBullets에 자동 추적
     // ─────────────────────────────────────────────
-    protected GameObject FireBullet(GameObject prefab, Vector2 pos, float angle, float speed)
+    /// <summary>
+    /// 보스 탄막 발사 — 추적 리스트 자동 등록, 옵션으로 벽 관통/수명 오버라이드.
+    /// lifetime은 EnemyBullet.lifetime에 주입되어 Start()에서 소멸 타이머가 걸림.
+    /// 기본 8s는 일반 직사/부채꼴용 — 포메이션 압박형 패턴은 15s 내외로 올려 사용.
+    /// </summary>
+    protected GameObject FireBullet(GameObject prefab, Vector2 pos, float angle, float speed,
+                                    bool pierceWalls = false, float lifetime = 8f)
     {
         if (prefab == null) return null;
 
@@ -190,7 +196,17 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
             bulletRb.linearVelocity = rot * Vector2.right * speed;
         }
 
-        Destroy(bullet, 8f);
+        // EnemyBullet 옵션 주입 (Start 전에 적용되어야 함 — Instantiate 직후라 OK)
+        if (bullet.TryGetComponent<EnemyBullet>(out var eb))
+        {
+            if (pierceWalls) eb.ignoreWalls = true;
+            eb.lifetime = lifetime; // EnemyBullet.Start에서 Destroy(, lifetime) 세팅
+        }
+        else
+        {
+            // EnemyBullet 없는 프리팹 대비 fallback
+            Destroy(bullet, lifetime);
+        }
 
         // 탄막 추적 등록
         _activeBullets.Add(bullet);

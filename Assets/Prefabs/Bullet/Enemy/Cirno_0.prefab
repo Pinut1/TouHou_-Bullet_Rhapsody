@@ -130,17 +130,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec841a1360d0831498388ca0e2a90f21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
-  maxHP: 4000
+  maxHP: 1000
   moveSpeed: 2
   spellCards:
-  - spellCardName: 
-    spellCardIllustration: {fileID: 0}
-    displayTime: 0
-    spellCardHP: 0
-  - spellCardName: 
-    spellCardIllustration: {fileID: 0}
-    displayTime: 0
-    spellCardHP: 0
+  - spellCardName: "\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988 "
+    spellCardIllustration: {fileID: 3718231556744362896, guid: d26501ca8afe09c42bf32a18c7893542, type: 3}
+    displayTime: 1.5
+    spellCardHP: 1000
+  - spellCardName: "\u2468\uC2DD \uD504\uB9AC\uC988 \uD06C\uB85C\uC2A4"
+    spellCardIllustration: {fileID: 3718231556744362896, guid: d26501ca8afe09c42bf32a18c7893542, type: 3}
+    displayTime: 1.5
+    spellCardHP: 1000
   bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
   preferredDist: 5
   distDeadzone: 1.5
@@ -183,17 +183,19 @@ MonoBehaviour:
   novaPauseDuration: 0.5
   novaSecondSpeed: 7
   novaCooldown: 1.5
-  ringBulletCount: 24
+  ringBulletCount: 48
   ringSpeed: 4
   ringExpandDuration: 1.5
   ringFreezeWait: 0.3
   ringReturnSpeed: 7
   ringReturnDuration: 1.2
   ringPauseDuration: 0.4
-  crossBulletsPerArm: 8
-  crossBulletSpeed: 6
-  crossBulletSpacing: 0.3
-  crossRotateDuration: 0.8
+  laserWarningDuration: 0.9
+  laserFreezeDuration: 0.3
+  laserRotateDuration: 1.2
+  laserHoldAtXDuration: 0.4
+  laserDamage: 1
+  laserActiveWidth: 0.45
   crossCooldown: 1.2
   iceBulletPrefab: {fileID: 9067202916627406737, guid: 9bb10c2dae3efba4aa0c97878d3f88f5, type: 3}
   warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
