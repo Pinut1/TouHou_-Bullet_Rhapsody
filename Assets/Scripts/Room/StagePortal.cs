@@ -15,7 +15,7 @@ public class StagePortal : MonoBehaviour
     [SerializeField] private GameObject stageSelectPanel;
 
     [Header("Scene Names")]
-    [SerializeField] private string stage1SceneName = "SampleScene";
+    [SerializeField] private string stage1SceneName = "StageScene";
 
     // ─────────────────────────────────────────────────────
 

@@ -54,7 +54,7 @@ public class StageManager : MonoBehaviour
         else
         {
             Debug.LogError("[StageManager] Start — GameData.Instance가 null! " +
-                           "SampleScene에 GameData 오브젝트가 배치되어 있는지 확인하세요.");
+                           "StageScene에 GameData 오브젝트가 배치되어 있는지 확인하세요.");
         }
 
         GenerateStage();
@@ -123,7 +123,6 @@ public class StageManager : MonoBehaviour
             return;
         }
 
-        CameraFallow.Instance?.SetTarget(spawnedPlayer.transform);
         CinemachineTargetUpdater.Instance?.SetTarget(spawnedPlayer.transform);
     }
 
@@ -157,7 +156,7 @@ public class StageManager : MonoBehaviour
             GameData.Instance.savedWeaponIndex = wInv.currentWeaponIndex;
         }
 
-        if (wCtrl != null)
+        if (wCtrl != null && wInv != null)
         {
             // 현재 장착 무기의 잔탄을 savedAmmo에 먼저 반영
             wCtrl.savedAmmo[wInv.currentWeaponIndex] = wCtrl.currentAmmo;

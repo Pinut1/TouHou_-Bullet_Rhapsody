@@ -62,6 +62,9 @@ public class BossHPBar : MonoBehaviour
     // ─────────────────────────────────────────────
     public void SetBoss(Boss boss, string bossName)
     {
+        if (currentBoss != null)
+            currentBoss.OnBossDeath -= HideBossHP;
+
         currentBoss = boss;
 
         if (bossNameText != null)
@@ -85,5 +88,11 @@ public class BossHPBar : MonoBehaviour
     {
         bossHPRoot.SetActive(false);
         currentBoss = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (currentBoss != null)
+            currentBoss.OnBossDeath -= HideBossHP;
     }
 }

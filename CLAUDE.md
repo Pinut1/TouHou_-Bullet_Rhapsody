@@ -3,9 +3,10 @@
 ## 프로젝트 개요
 
 - **장르**: 탄막 로그라이크 (동방 팬게임)
-- **엔진**: Unity 2022.2+ (C#)
+- **엔진**: Unity 6000.3.6f1 (Unity 6, C#)
 - **개발 형태**: 1인 개발 (Solo Indie)
 - **목표**: 포트폴리오 + 스팀 출시
+- **MCP**: Unity MCP 연동 중 — 씬 조립/오브젝트 생성/Inspector 연결 작업은 MCP로 처리 가능
 
 ---
 
@@ -57,11 +58,14 @@
 ```
 1. 노션 「보스 패턴 기획서」읽기  →  ID: 3262391f-7a83-8159-b890-d5b407d8698f
 2. 노션 「홍마관 루트 대사집」읽기  →  ID: 3262391f-7a83-81d4-8f2f-d55510f48f94
-3. Assets/Scripts/Boss/ 폴더 탐색
+3. Assets/Scripts/Enemy/ 폴더 탐색  ← Boss 스크립트 위치 (Boss/ 아님)
 4. Boss.cs 추상 클래스 상속해서 Boss_{Name}.cs 생성
 5. BossRegistry.cs에 등록 코드 추가
 6. 격파 대사 → SetDefeatDialogueLines() 주입
 ```
+
+⚠️ 노션 보스 패턴 기획서에는 루미아·치르노만 상세 기재됨.
+대요정 이후 보스는 기획서 미작성 → 패턴 창작 필요 → 반드시 개발자에게 확인 후 구현.
 
 ### 대사/텍스트 작업 요청 시 자동으로 할 것
 ```
@@ -108,20 +112,37 @@
 ```
 MainMenuScene  → 타이틀
 LoadingScene   → 씬 전환 중간 화면 (LoadingManager.cs)
-SampleScene    → 메인 게임 (탄막 로그라이크)
+StageScene     → 메인 게임 (탄막 로그라이크) ← 구 SampleScene (2026-05-12 rename)
 EternalScene   → 영원정 허브 (업그레이드, 스테이지 선택)
 StoryScene     → 스토리 연출
+DebugScene     → 보스/기능 단독 테스트용 (Build Settings 미포함)
 ```
+
+⚠️ "SampleScene"은 없음. 코드/Inspector에서 모두 "StageScene"으로 교체 완료.
 
 ### 핵심 싱글턴
 ```
-GameData.cs          DontDestroyOnLoad — 런 데이터, 재화(Shards), 스테이지
-PermanentData.cs     PlayerPrefs 기반 — 영구 업그레이드 (MD5 해시 보안)
-StageManager.cs      맵 생성 + 플레이어 스폰 + 보스 클리어 처리
-GameDirector.cs      스펠카드 컷씬 (timeScale 조작)
-FieldBGMController.cs 필드 BGM 페이드인/아웃
-DialogueSystem.cs    비주얼노벨 대화 시스템 (timeScale=0에서도 동작)
+GameData.cs               DontDestroyOnLoad — 런 데이터, 재화(Shards), 스테이지
+PermanentData.cs          PlayerPrefs 기반 — 영구 업그레이드 (MD5 해시 보안)
+SaveSlotManager.cs        DontDestroyOnLoad — 슬롯 선택/저장/삭제 (3슬롯)
+StageManager.cs           맵 생성 + 플레이어 스폰 + 보스 클리어 처리
+GameDirector.cs           스펠카드 컷씬 (timeScale 조작)
+FieldBGMController.cs     필드 BGM 페이드인/아웃
+DialogueSystem.cs         비주얼노벨 대화 시스템 (timeScale=0에서도 동작)
+CinemachineTargetUpdater  StageScene 전용 — 플레이어 스폰 후 Cinemachine Follow 주입
 ```
+
+### 카메라 구조
+```
+StageScene:
+  Main Camera → CinemachineBrain + CinemachineTargetUpdater
+  CinemachineCamera → Follow는 StageManager.SpawnPlayerAtStartRoom()에서 런타임 주입
+
+EternalScene:
+  Main Camera → CinemachineBrain
+  CinemachineCamera → Follow = Player (Inspector 직접 연결, 고정)
+```
+⚠️ CameraFollow.cs (레거시 커스텀 팔로우)는 삭제됨. 절대 재생성하지 말 것.
 
 ### 플레이어
 ```
@@ -172,16 +193,25 @@ Inspector 설정:
 
 #### 구현된 보스
 ```
-Boss_Rumia.cs   루미아 (0.5면 튜토리얼)
+Boss_Rumia.cs      루미아 (0.5면 튜토리얼)
   - 시야 제한 기믹 (GlobalLight intensity 조절)
   - 스펠카드 0: 어둠의 부호 「다크 사이드 오브 더 문」
   - 스펠카드 1: 경계 「어둠과 빛의 나선」
   - 탄막 프리팹 3종: darkBulletPrefab / moonBulletPrefab / spiralBulletPrefab
 
-Boss_Cirno.cs   치르노 (1면)
+Boss_Cirno.cs      치르노 (1면)
   - 스펠카드 0: 퍼펙트 프리즈 (탄 발사 → 정지 → 수렴 → 재발사)
   - 스펠카드 1: ⑨식 프리즈 크로스 (링 → 수렴 → 십자(+) → X자)
   - 노멀 2구간: 아이시클 레인 백그라운드 추가
+
+Boss_Daiyousei.cs  대요정 (2면) ← 2026-05-12 구현, DebugScene 테스트 필요
+  - 기믹: 쫄몹 소환 (Nomal_Enemy_01), 생존 수에 따라 탄막 강도 변화
+  - 노멀 패턴: 요정 소환 + 빛의 산탄 (3갈래)
+  - 스펠카드 0: 요정「스타 오브 더 이너 문」(8방향 회전 방사탄 + 요정 3마리 소환)
+  - 스펠카드 1: 우정「프리즘 서클」(삼각형 포메이션 요정 + 교차 탄막)
+  - Inspector: bulletPrefab(Enemy_Purple_Bullet_01), fairyPrefab(Nomal_Enemy_01) 연결 필요
+  - maxHP: 250 / SC0 HP: 300 / SC1 HP: 350 권장
+  - ⚠️ BossRegistry 등록 + 프리팹 생성 아직 안 됨
 ```
 
 #### BossRegistry.cs
@@ -267,58 +297,46 @@ BossRegistry에서 CharacterDialogueSet[]으로 캐릭터별 대사 주입
 
 ---
 
-## 현재 진행 상황 (2026-04-14)
+## 현재 진행 상황 (2026-05-12)
 
 ### 완료
 - [x] 맵 생성 (BSP) + 문 방향 버그 수정
 - [x] 보스 시스템 (Boss.cs 추상 클래스 + 스펠카드 시스템)
-- [x] Boss_Rumia.cs (스펠카드 2개, 시야 제한 기믹)
-- [x] Boss_Cirno.cs (스펠카드 2개, 퍼펙트 프리즈 개편)
+- [x] Boss_Rumia.cs / Boss_Cirno.cs
 - [x] BossHPBar.cs (노멀/스펠카드 슬라이더 분리)
-- [x] 상점/겜블 시스템 (미스티아, 산뇨)
-- [x] 대화 시스템 (비주얼노벨, 캐릭터별 대사 분기)
-- [x] 재화 시스템 (Shards 영구 이월, Gold 런 내 소비)
-- [x] DebugCheats.cs (F3 무적 모드)
+- [x] 상점/겜블 시스템, 대화 시스템, 재화 시스템
 - [x] 데모 시연 완료
 - [x] **Patch06 (2026-04-14)**
-  - 플레이어 런 상태 이월 (HP/무기/인벤토리) — GameData 저장 방식
-  - PlayerController DontDestroyOnLoad 제거, 씬 로컬 플레이어 + GameData 보관
-  - Boss.Update() → FixedUpdate() (진동/맵탈출 버그 수정)
-  - CinemachineTargetUpdater — Cinemachine 3.x Follow 런타임 주입
-  - UI 자동 참조 (HPDisplay, InventoryUI, AmmoDisplay, WeaponSlotUI) — 태그 탐색
-  - SaveSlotManager / SaveSlotUI / CharacterSelectUI 스크립트 완성
-  - PermanentData 슬롯별 키 prefix 분리 (s{n}_)
+  - 플레이어 런 상태 이월, DontDestroyOnLoad 정리
+  - CinemachineTargetUpdater, SaveSlotManager, CharacterSelectUI 완성
+- [x] **Patch07 (2026-05-12)**
+  - SampleScene → StageScene 전체 rename (파일/코드/Inspector 전부)
+  - CameraFollow.cs (레거시) 삭제
+  - MainMenuScene: SaveSlotManager 오브젝트 생성 완료 (MCP)
+  - EternalScene: SelectedNameText + Back_Button 생성 및 연결 완료 (MCP)
+  - EternalScene: CinemachineBrain + CinemachineCamera(Player Follow) 추가 완료 (MCP)
+  - StageScene: CinemachineTargetUpdater Main Camera 부착 확인 완료
+  - CharacterSelectUI.cs 버그 수정: 잠긴 캐릭터 색상 RefreshUI 덮어쓰기
+  - DebugCheats.cs 버그 수정: ScriptableObject 직접 변조 → Instantiate 복사본으로
+  - Boss_Daiyousei.cs 구현 (소환 기믹, 스펠카드 2개)
 
-### 다음 세션 시작 전 에디터 작업 (코드 완료, UI 조립만 남음)
-
-#### MainMenuScene
-1. 빈 오브젝트 `SaveSlotManager` 생성 → `SaveSlotManager` 컴포넌트 추가
-2. `SlotSelectPanel` UI 생성 (`SaveSlotUI` 컴포넌트 부착)
-   - 슬롯 버튼 3개: SlotNameText, ShardsText, CharacterText, DateText, DeleteButton
-   - BackButton
-3. `TitleManager.saveSlotUI` 필드 → SlotSelectPanel 연결
-
-#### EternalScene
-1. `CharacterSelectPanel` UI 생성 (`CharacterSelectUI` 컴포넌트 부착)
-   - 캐릭터 카드 (레이센만 `isUnlocked: true`, 나머지 false)
-   - SelectedNameText / StartButton / BackButton
-2. StartButton.OnClick → `HubManager.GoToStage()` 연결
-3. `HubManager.characterSelectUI` 필드 → CharacterSelectPanel 연결
-
-#### SampleScene
-- CinemachineCamera 오브젝트에 `CinemachineTargetUpdater` 컴포넌트 추가
-
-### 진행 예정 (코드 작업)
+### 다음 할 것 (우선순위 순)
+- [ ] **Boss_Daiyousei 프리팹 + BossRegistry 등록** (DebugScene에서 테스트)
+  - DOTween 설치 후 연출 개선 가능 (Asset Store에서 설치)
+- [ ] 메이링 (3면) — 근접 돌진 기믹
+- [ ] 파츄리 (4면) — 속성 전환 시스템
+- [ ] 사쿠야 (5면) — 시간 정지 기믹
+- [ ] 레밀리아 (6면) — 분신 소환
+- [ ] EX 플랑드르 / 유카리
 - [ ] 캐릭터별 플레이어 프리팹 분리
 - [ ] 리팩토링 (TankEnemy, FindObjectOfType 정리)
-- [ ] 대요정 (3면) — SummonEnemy() 활용 소환 기믹
-- [ ] 메이링 (4면) — 근접 돌진 기믹
-- [ ] 파츄리 (5면) — 속성 전환 시스템
-- [ ] 사쿠야 (6면) — 시간 정지 기믹
-- [ ] 레밀리아 (7면) — 분신 소환
-- [ ] EX 유카리 — 메타픽션 연출
-- [ ] GitHub 공개 + itch.io 배포
-- [ ] 스팀 출시 준비
+- [ ] GitHub 공개 + itch.io / 스팀 출시 준비
+
+### 알려진 미수정 항목 (낮은 우선순위)
+- `DamageVignette.cs` — PlayerStats null 체크 없음
+- `BossLaser.cs` — Shader.Find() null 미처리
+- `CharacterRegistry.cs` — entries null 체크 없음
+- `Enemy_Purple_Bullet_01 .prefab` — 파일명 공백 포함 (에디터에서 rename 필요)
 
 ---
 
@@ -329,3 +347,7 @@ BossRegistry에서 CharacterDialogueSet[]으로 캐릭터별 대사 주입
 - 스펠카드 패턴 코루틴은 `while (isSpellActive && !isDead)` 로 감쌀 것
 - `GlobalLight` 태그는 씬의 Global Light 2D 오브젝트에 달아야 루미아 기믹 동작
 - 플레이어 태그: `"Player"` (대소문자 구분)
+- 보스 스크립트 위치: `Assets/Scripts/Enemy/` (`Boss/` 폴더 아님)
+- 씬 이름: `StageScene` (`SampleScene` 없음)
+- DOTween: Asset Store 설치 예정 — 연출/이동/UI 애니메이션용, 탄막 루프는 코루틴 유지
+- CameraFollow.cs 삭제됨 — 카메라는 Cinemachine만 사용

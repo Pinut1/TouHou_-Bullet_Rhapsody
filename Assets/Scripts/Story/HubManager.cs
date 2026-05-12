@@ -9,7 +9,7 @@ using UnityEngine;
 public class HubManager : MonoBehaviour
 {
     [Header("씬 이름")]
-    [SerializeField] private string stageSceneName = "SampleScene";
+    [SerializeField] private string stageSceneName = "StageScene";
 
     [Header("캐릭터 선택 UI")]
     [SerializeField] private CharacterSelectUI characterSelectUI;

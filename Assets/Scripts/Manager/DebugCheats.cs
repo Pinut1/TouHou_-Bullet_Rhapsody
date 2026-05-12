@@ -71,7 +71,9 @@ public class DebugCheats : MonoBehaviour
         WeaponInventory inventory = FindFirstObjectByType<WeaponInventory>();
         if (inventory != null && inventory.currentWeapon != null)
         {
-            inventory.currentWeapon.weaponDamage = 100;
+            var copy = Object.Instantiate(inventory.currentWeapon);
+            copy.weaponDamage = 100;
+            inventory.currentWeapon = copy;
             Debug.Log("[DebugCheats] 무기 데미지가 100으로 증가했습니다.");
         }
         else
@@ -92,7 +94,7 @@ public class DebugCheats : MonoBehaviour
 
         if (StageManager.Instance == null)
         {
-            Debug.LogWarning("[DebugCheats] StageManager가 없습니다. SampleScene에서만 사용 가능.");
+            Debug.LogWarning("[DebugCheats] StageManager가 없습니다. StageScene에서만 사용 가능.");
             return;
         }
 

@@ -21,9 +21,8 @@ public class PlayerHitbox : MonoBehaviour
         EnemyBullet bullet = other.GetComponent<EnemyBullet>();
         if (bullet != null && playerStats != null)
         {
-            // PlayerStats가 가지고 있는 TakeDamage (IDamageable 구현체) 호출
             playerStats.TakeDamage(bullet.damage);
-            Destroy(other.gameObject);
+            bullet.ReturnToPool();
         }
     }
 }

@@ -172,6 +172,7 @@ public class CharacterSelectUI : MonoBehaviour
         foreach (var entry in characterEntries)
         {
             if (entry.portraitImage == null) continue;
+            if (!entry.isUnlocked) continue;
             bool isSelected = _hasSelected && entry.characterType == _currentSelected;
             entry.portraitImage.color = isSelected ? selectedColor : normalColor;
         }

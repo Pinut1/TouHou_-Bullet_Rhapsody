@@ -188,7 +188,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         if (prefab == null) return null;
 
         Quaternion rot    = Quaternion.Euler(0, 0, angle);
-        GameObject bullet = Instantiate(prefab, pos, rot);
+        GameObject bullet = BulletPool.Instance.Get(prefab, pos, rot);
 
         if (bullet.TryGetComponent<Rigidbody2D>(out var bulletRb))
         {
@@ -196,19 +196,11 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
             bulletRb.linearVelocity = rot * Vector2.right * speed;
         }
 
-        // EnemyBullet 옵션 주입 (Start 전에 적용되어야 함 — Instantiate 직후라 OK)
         if (bullet.TryGetComponent<EnemyBullet>(out var eb))
-        {
-            if (pierceWalls) eb.ignoreWalls = true;
-            eb.lifetime = lifetime; // EnemyBullet.Start에서 Destroy(, lifetime) 세팅
-        }
+            eb.Init(pierceWalls, lifetime);
         else
-        {
-            // EnemyBullet 없는 프리팹 대비 fallback
-            Destroy(bullet, lifetime);
-        }
+            Destroy(bullet, lifetime); // EnemyBullet 없는 프리팹 대비 fallback
 
-        // 탄막 추적 등록
         _activeBullets.Add(bullet);
         return bullet;
     }
@@ -219,16 +211,20 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     // ─────────────────────────────────────────────
     protected void ClearAllBullets()
     {
-        // FireBullet()으로 추적된 탄막 소거
         foreach (var b in _activeBullets)
-            if (b != null) Destroy(b);
+        {
+            if (b == null) continue;
+            if (b.TryGetComponent<EnemyBullet>(out var eb))
+                eb.ReturnToPool();
+            else
+                Destroy(b);
+        }
         _activeBullets.Clear();
 
-        // FireBullet()을 거치지 않고 직접 Instantiate된 탄막도 소거
-        // (EnemyBullet 컴포넌트 기준으로 씬 전체 검색)
+        // FireBullet()을 거치지 않고 발사된 탄 안전망 (활성 오브젝트만 검색됨)
         var allBullets = FindObjectsByType<EnemyBullet>(FindObjectsSortMode.None);
         foreach (var eb in allBullets)
-            if (eb != null) Destroy(eb.gameObject);
+            if (eb != null) eb.ReturnToPool();
 
         Debug.Log("[Boss] 탄막 전체 소거 완료");
     }

@@ -386,6 +386,7 @@ public class Boss_Rumia : Boss
     protected override void Die()
     {
         if (isDead) return;
+        isDead = true;
         bgm?.FadeOut();
         StartCoroutine(RestoreLightThenDie());
     }

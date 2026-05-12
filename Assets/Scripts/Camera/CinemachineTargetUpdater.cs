@@ -5,7 +5,7 @@ using Unity.Cinemachine;
 /// Cinemachine Camera의 Follow 타겟을 런타임에 업데이트합니다.
 ///
 /// [사용법]
-/// - SampleScene의 CinemachineCamera 오브젝트에 이 컴포넌트를 추가하세요.
+/// - StageScene의 CinemachineCamera 오브젝트에 이 컴포넌트를 추가하세요.
 /// - StageManager.SpawnPlayerAtStartRoom()에서 플레이어 스폰 후 자동 호출됩니다.
 /// </summary>
 public class CinemachineTargetUpdater : MonoBehaviour
