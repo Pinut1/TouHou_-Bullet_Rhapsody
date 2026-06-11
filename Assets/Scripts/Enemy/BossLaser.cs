@@ -62,16 +62,37 @@ public class BossLaser : MonoBehaviour
     // ─────────────────────────────────────────────
     //  Init
     // ─────────────────────────────────────────────
+    private Material _mat;
+
     void Awake()
     {
         wallMask = LayerMask.GetMask(wallLayerName);
 
         line               = gameObject.AddComponent<LineRenderer>();
-        line.material      = new Material(Shader.Find("Sprites/Default"));
+
+        // 빌드에서 셰이더가 스트리핑되면 Shader.Find가 null 반환 → 크래시 방지
+        Shader shader = Shader.Find("Sprites/Default");
+        if (shader != null)
+        {
+            _mat          = new Material(shader);
+            line.material = _mat;
+        }
+        else
+        {
+            Debug.LogError("[BossLaser] 'Sprites/Default' 셰이더 없음 — " +
+                           "Always Included Shaders에 등록 필요. 기본 머티리얼로 표시됩니다.");
+        }
+
         line.positionCount = 2;
         line.useWorldSpace = true;
         line.sortingOrder  = 10;
         ApplyWarningStyle();
+    }
+
+    void OnDestroy()
+    {
+        // 런타임 생성 머티리얼은 자동 해제되지 않음 — 누수 방지
+        if (_mat != null) Destroy(_mat);
     }
 
     private void ApplyWarningStyle()

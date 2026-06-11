@@ -338,6 +338,15 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
             );
         }
 
+        // 컷씬 중 timeScale=0이라 노멀 패턴이 멈춰 있지만, 컷씬이 끝나면
+        // 진행 중이던 패턴 코루틴이 이어서 탄을 쏠 수 있음 (중첩 탄막 버그)
+        // → 패턴이 끝날 때까지 대기 후 잔여 탄을 한 번 더 소거
+        // ⚠️ 자식 보스의 패턴 코루틴은 종료 시 반드시 isExecutingPattern = false로
+        //    되돌릴 것 — 안 하면 이 while이 영원히 빠져나오지 못함
+        while (isExecutingPattern && !isDead)
+            yield return null;
+        ClearAllBullets();
+
         // 자식 클래스 패턴 실행
         // 자식의 ExecuteSpellCard()에서 while (isSpellActive && !isDead)로 반복 관리
         yield return StartCoroutine(ExecuteSpellCard(index));
@@ -437,16 +446,21 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     public void SetDialogueLines(BossRegistry.CharacterDialogueSet[] byChar,
                                  DialogueLine[]                       defaultLines)
     {
-        var set = byChar?.FirstOrDefault(
-            d => d.character == GameData.Instance.selectedCharacter);
+        // GameData 없는 DebugScene에서도 동작하도록 null 가드
+        var selected = GameData.Instance != null
+            ? GameData.Instance.selectedCharacter
+            : default;
+        var set = byChar?.FirstOrDefault(d => d.character == selected);
         _entranceLines = set?.lines ?? defaultLines;
     }
 
     public void SetDefeatDialogueLines(BossRegistry.CharacterDialogueSet[] byChar,
                                        DialogueLine[]                       defaultLines)
     {
-        var set = byChar?.FirstOrDefault(
-            d => d.character == GameData.Instance.selectedCharacter);
+        var selected = GameData.Instance != null
+            ? GameData.Instance.selectedCharacter
+            : default;
+        var set = byChar?.FirstOrDefault(d => d.character == selected);
         _defeatLines = set?.lines ?? defaultLines;
     }
 

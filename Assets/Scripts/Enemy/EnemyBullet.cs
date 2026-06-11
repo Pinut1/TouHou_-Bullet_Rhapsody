@@ -24,9 +24,18 @@ public class EnemyBullet : MonoBehaviour
 
     private Rigidbody2D _rb;
 
+    // 풀 이중 반환 방지 — 이미 반환된 탄에 ReturnToPool()이 다시 호출되면
+    // 풀 Queue에 같은 오브젝트가 2번 들어가 탄 1개가 2발처럼 동작하는 문제 차단
+    private bool _isPooled;
+
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+    }
+
+    void OnEnable()
+    {
+        _isPooled = false;
     }
 
     /// <summary>
@@ -52,6 +61,9 @@ public class EnemyBullet : MonoBehaviour
     /// </summary>
     public void ReturnToPool()
     {
+        if (_isPooled) return;
+        _isPooled = true;
+
         StopAllCoroutines();
 
         // 상태 초기화 (재사용 전 반드시 리셋)
