@@ -126,13 +126,12 @@ public class GambleRoom : MonoBehaviour
             GambleUIManager.Instance?.ShowResult("테위: 이제 그만~");
             return;
         }
-        if (_inventory.gold < cost)
+        if (!_inventory.TrySpendGold(cost))
         {
             GambleUIManager.Instance?.ShowResult("테위: 골드가 없잖아~");
             return;
         }
 
-        _inventory.SpendGold(cost);
         _triesLeft--;
 
         ItemData item = lootTable.GetRandomItem();

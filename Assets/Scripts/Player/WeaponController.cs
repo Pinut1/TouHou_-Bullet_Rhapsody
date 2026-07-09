@@ -136,7 +136,7 @@ public class WeaponController : MonoBehaviour
             if (target != null)
             {
                 target.TakeDamage(weapon.weaponDamage);
-                Debug.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
+                DevLog.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
             }
         }
         else

@@ -45,6 +45,11 @@ public class BossLaser : MonoBehaviour
     private float        damageCooldown;
     private int          wallMask;
 
+    // 데미지 틱마다 CircleCastAll이 배열을 새로 할당하면 GC 스파이크 → 프레임 드랍.
+    // 공유 버퍼 + ContactFilter2D 논알록 캐스트로 대체 (동시 히트 16개면 충분)
+    private static readonly RaycastHit2D[] _hitBuffer = new RaycastHit2D[16];
+    private ContactFilter2D _hitFilter;
+
     // ─────────────────────────────────────────────
     //  Factory
     // ─────────────────────────────────────────────
@@ -67,6 +72,10 @@ public class BossLaser : MonoBehaviour
     void Awake()
     {
         wallMask = LayerMask.GetMask(wallLayerName);
+
+        // 기존 CircleCastAll(필터 없음)과 동일한 대상 범위 유지
+        _hitFilter = new ContactFilter2D { useTriggers = Physics2D.queriesHitTriggers };
+        _hitFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
 
         line               = gameObject.AddComponent<LineRenderer>();
 
@@ -177,11 +186,12 @@ public class BossLaser : MonoBehaviour
         float   length = GetRayLength(origin, dir);
 
         // 플레이어 충돌 판정 — CircleCast로 시각 폭의 40% 판정 폭 적용
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(
-            origin, activeWidth * hitForgiveness, dir, length);
+        int hitCount = Physics2D.CircleCast(
+            origin, activeWidth * hitForgiveness, dir, _hitFilter, _hitBuffer, length);
 
-        foreach (var h in hits)
+        for (int i = 0; i < hitCount; i++)
         {
+            RaycastHit2D h = _hitBuffer[i];
             if (h.collider == null) continue;
             if (!h.collider.CompareTag("Player")) continue;
             if (h.collider.TryGetComponent<IDamageable>(out var dmg))

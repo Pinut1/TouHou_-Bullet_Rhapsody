@@ -64,14 +64,13 @@ public class ShopItem : MonoBehaviour
         }
         if (_inventory == null || _itemData == null) return;
 
-        if (_inventory.gold < _price)
+        if (!_inventory.TrySpendGold(_price))
         {
             ShopUIManager.Instance?.ShowDialogue(ShopDialogueType.NoGold);
             Debug.Log("[ShopItem] 골드 부족!");
             return;
         }
 
-        _inventory.SpendGold(_price);
         ItemApplier.Apply(_itemData, _playerGO);
 
         _sold = true;

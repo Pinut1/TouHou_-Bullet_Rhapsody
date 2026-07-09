@@ -226,7 +226,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         foreach (var eb in allBullets)
             if (eb != null) eb.ReturnToPool();
 
-        Debug.Log("[Boss] 탄막 전체 소거 완료");
+        DevLog.Log("[Boss] 탄막 전체 소거 완료");
     }
 
     // ─────────────────────────────────────────────
@@ -259,8 +259,8 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
             currentSpellHP -= damage;
             currentSpellHP  = Mathf.Max(0, currentSpellHP);
 
-            Debug.Log($"[스펠카드 {currentSpellIndex + 1}] HP: " +
-                      $"{currentSpellHP} / {spellCards[currentSpellIndex].spellCardHP}");
+            DevLog.Log($"[스펠카드 {currentSpellIndex + 1}] HP: " +
+                       $"{currentSpellHP} / {spellCards[currentSpellIndex].spellCardHP}");
 
             if (currentSpellHP <= 0)
                 BreakSpellCard(currentSpellIndex); // void — 즉시 실행, 이중 호출 방지
@@ -272,7 +272,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         currentHP -= damage;
         currentHP  = Mathf.Max(0, currentHP);
 
-        Debug.Log($"[노멀] HP: {currentHP} / {maxHP}");
+        DevLog.Log($"[노멀] HP: {currentHP} / {maxHP}");
 
         if (currentHP <= 0)
             TryTriggerNextSpellCard();
