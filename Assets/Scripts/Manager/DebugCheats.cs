@@ -6,10 +6,13 @@ using TMPro;
 /// 별도 오브젝트에 붙여서 사용 (GameManager 오브젝트 권장)
 ///
 /// [치트키 목록]
+/// F1 — 치트 패널(OnGUI) 토글
 /// F3 — 무적 모드 토글
 /// F4 — 무기 데미지 100
 /// F5 — 보스방으로 순간이동
 /// F6 — 게이지 무한 토글
+///
+/// 키보드 없이도 F1 패널에서 전부 조작 가능 (공격력은 슬라이더로 미세 조절)
 /// </summary>
 public class DebugCheats : MonoBehaviour
 {
@@ -22,19 +25,123 @@ public class DebugCheats : MonoBehaviour
     private PlayerController _pc;
     private PlayerStats      _ps;
 
+    // ─────────────────────────────────────────────
+    //  OnGUI 패널 상태
+    // ─────────────────────────────────────────────
+    private bool  _showPanel = false;
+    private Rect  _panelRect = new Rect(10, 10, 260, 0);  // 높이는 GUILayout이 자동 계산
+    private float _damageSlider = -1f;                     // -1 = 아직 무기에서 안 읽음
+
+    // 슬라이더로 데미지를 바꿀 때마다 Instantiate하면 ScriptableObject가 쌓이므로
+    // 치트용 사본은 한 번만 만들어 재사용
+    private WeaponData _weaponCopy;
+
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.F1))
+            _showPanel = !_showPanel;
+
         if (Input.GetKeyDown(KeyCode.F3))
             ToggleInvincible();
 
         if (Input.GetKeyDown(KeyCode.F4))
-            MaxWeaponDamage();
+            SetWeaponDamage(100);
 
         if (Input.GetKeyDown(KeyCode.F5))
             TeleportToBossRoom();
 
         if (Input.GetKeyDown(KeyCode.F6))
             ToggleInfiniteGauge();
+    }
+
+    // ─────────────────────────────────────────────
+    //  OnGUI 치트 패널
+    // ─────────────────────────────────────────────
+    void OnGUI()
+    {
+        if (!_showPanel)
+        {
+            // 패널 닫힘 상태에서도 열 수 있는 작은 버튼 (키보드 없이 접근용)
+            if (GUI.Button(new Rect(10, 10, 90, 24), "Cheats (F1)"))
+                _showPanel = true;
+            return;
+        }
+
+        _panelRect = GUILayout.Window(987654, _panelRect, DrawPanel, "DEBUG CHEATS (F1 닫기)");
+    }
+
+    private void DrawPanel(int id)
+    {
+        var inventory = FindFirstObjectByType<WeaponInventory>();
+
+        // ── 토글류 ──
+        bool inv = GUILayout.Toggle(_invincibleMode, $" 무적 모드 (F3) — {(_invincibleMode ? "ON" : "OFF")}");
+        if (inv != _invincibleMode) ToggleInvincible();
+
+        bool gauge = GUILayout.Toggle(_infiniteGauge, $" 게이지 무한 (F6) — {(_infiniteGauge ? "ON" : "OFF")}");
+        if (gauge != _infiniteGauge) ToggleInfiniteGauge();
+
+        GUILayout.Space(8);
+
+        // ── 공격력 ──
+        if (inventory != null && inventory.currentWeapon != null)
+        {
+            if (_damageSlider < 0f)
+                _damageSlider = inventory.currentWeapon.weaponDamage;
+
+            GUILayout.Label($"무기 데미지: {(int)_damageSlider}  (현재: {inventory.currentWeapon.weaponDamage})");
+            _damageSlider = GUILayout.HorizontalSlider(_damageSlider, 1f, 500f);
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("적용"))      SetWeaponDamage((int)_damageSlider);
+            if (GUILayout.Button("100 (F4)")) { _damageSlider = 100f; SetWeaponDamage(100); }
+            if (GUILayout.Button("500"))      { _damageSlider = 500f; SetWeaponDamage(500); }
+            GUILayout.EndHorizontal();
+        }
+        else
+        {
+            GUILayout.Label("무기 데미지: (무기 없음)");
+        }
+
+        GUILayout.Space(8);
+
+        // ── 플레이어 ──
+        GUILayout.BeginHorizontal();
+        if (GUILayout.Button("HP 풀회복")) HealFull();
+        if (GUILayout.Button("골드 +100")) AddGold(100);
+        GUILayout.EndHorizontal();
+
+        GUILayout.Space(8);
+
+        // ── 이동 ──
+        if (GUILayout.Button("보스방 앞으로 순간이동 (F5)"))
+            TeleportToBossRoom();
+
+        GUI.DragWindow();  // 타이틀바 드래그로 패널 이동
+    }
+
+    private void HealFull()
+    {
+        if (_ps == null) _ps = FindFirstObjectByType<PlayerStats>();
+        if (_ps == null)
+        {
+            Debug.LogWarning("[DebugCheats] PlayerStats를 찾을 수 없습니다.");
+            return;
+        }
+        _ps.Heal(_ps.maxHP);
+        Debug.Log("[DebugCheats] HP 풀회복");
+    }
+
+    private void AddGold(int amount)
+    {
+        var inv = FindFirstObjectByType<PlayerInventory>();
+        if (inv == null)
+        {
+            Debug.LogWarning("[DebugCheats] PlayerInventory를 찾을 수 없습니다.");
+            return;
+        }
+        inv.AddGold(amount);
+        Debug.Log($"[DebugCheats] 골드 +{amount} (현재: {inv.gold})");
     }
 
     private void ToggleInvincible()
@@ -66,20 +173,25 @@ public class DebugCheats : MonoBehaviour
         }
     }
 
-    private void MaxWeaponDamage()
+    private void SetWeaponDamage(int damage)
     {
         WeaponInventory inventory = FindFirstObjectByType<WeaponInventory>();
-        if (inventory != null && inventory.currentWeapon != null)
-        {
-            var copy = Object.Instantiate(inventory.currentWeapon);
-            copy.weaponDamage = 100;
-            inventory.currentWeapon = copy;
-            Debug.Log("[DebugCheats] 무기 데미지가 100으로 증가했습니다.");
-        }
-        else
+        if (inventory == null || inventory.currentWeapon == null)
         {
             Debug.LogWarning("[DebugCheats] WeaponInventory 또는 현재 무기를 찾을 수 없습니다.");
+            return;
         }
+
+        // 원본 에셋 오염 방지: 치트용 사본에만 데미지 적용
+        // 무기를 교체했으면(사본이 더 이상 장착 무기가 아니면) 새 사본 생성
+        if (_weaponCopy == null || inventory.currentWeapon != _weaponCopy)
+        {
+            _weaponCopy = Object.Instantiate(inventory.currentWeapon);
+            inventory.currentWeapon = _weaponCopy;
+        }
+
+        _weaponCopy.weaponDamage = damage;
+        Debug.Log($"[DebugCheats] 무기 데미지 → {damage}");
     }
 
     private void TeleportToBossRoom()
