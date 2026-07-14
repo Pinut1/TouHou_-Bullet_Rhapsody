@@ -34,13 +34,13 @@ M0 ── M1 ────── M2 ────── M3 ───── M4 ─�
 가장 작고, 가장 밀려온 것부터. 6/10부터 밀린 플레이테스트를 끝내야 모든 게 시작된다.
 **상세 절차: `Docs/TEST_PLAN_M0.md`** (E1~E4 + T1~T8, 2세션 분량)
 
-- [ ] 에디터 E4 (최우선): EternalScene StagePortal `Stage1 Scene Name` → `StageScene`
+- [x] 에디터 E4 (최우선): EternalScene StagePortal `Stage1 Scene Name` → `StageScene`
       (직렬화 구값 잔재로 현재 스테이지 진입 불가 — 7/14 발견)
-- [ ] 에디터 E1: Always Included Shaders에 Sprites/Default 등록
-- [ ] 에디터 E2: `Enemy_Purple_Bullet_01 .prefab` 공백 rename
-- [ ] 에디터 E3: Boss_Daiyousei 프리팹 + BossRegistry 등록 — 스프라이트 없음, 플레이스홀더로 진행
+- [x] 에디터 E1: Always Included Shaders에 Sprites/Default 등록
+- [x] 에디터 E2: `Enemy_Purple_Bullet_01 .prefab` 공백 rename
+- [x] 에디터 E3: Boss_Daiyousei 프리팹 + BossRegistry 등록 — 치르노 연녹색 틴트 플레이스홀더
 - [ ] 플레이테스트 T1~T8 (핵심 4종 + 7/9 회귀 + 대요정 신규)
-- [ ] Utils.meta / DevLog.cs.meta 커밋 (기계 간 GUID 불일치 방지)
+- [x] Utils.meta / DevLog.cs.meta 커밋 (기계 간 GUID 불일치 방지)
 - [ ] Patch07_HubFlow → main 머지
 
 > ⚙️ **세션 시작 절차**: Unity로 프로젝트 열기 → 터미널에서 `cd <프로젝트 폴더>` 후 `claude` 실행
@@ -83,7 +83,7 @@ M0 ── M1 ────── M2 ────── M3 ───── M4 ─�
 v2 덕에 보스당 2~3주. 순서 = 원작 면 순서.
 
 - [ ] 메이링 (근접 돌진) → 파츄리 (속성 전환) → 사쿠야 (시간 정지) → 레밀리아 (분신)
-- [ ] ⚠️ 기획서에 패턴 미기재 — 각 보스 착수 전 패턴 기획 먼저 (창작 필요, 스스로 확정하고 시작)
+- [ ] 기존 `Assets/Docs/홍마관_보스패턴_기획서.md`를 보스 v2 독립 스펠 데이터와 3파라미터 구조로 재구성
 - [ ] 보스마다: 노션 대사집 → 대사 주입, 스펠카드 2~3장, DebugScene 테스트
 - [ ] EX 플랑드르는 스트레치 골 — M5가 위험하면 데모 이후로
 
