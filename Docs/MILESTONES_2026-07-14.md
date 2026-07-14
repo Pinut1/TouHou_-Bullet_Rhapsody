@@ -1,9 +1,5 @@
 # 마일스톤 & 일정 — 2026-07-14 기준
-
-> **🔥 동기 0번, 모든 것 위에: I LOVE GENSOKYO!!**
-> 이 게임은 의무가 아니라 환상향에 보내는 러브레터다. 일정이 밀린 날에도, 버그가 안 잡히는 날에도,
-> 이 프로젝트를 하는 이유는 변하지 않는다 — 내가 사랑하는 세계를 내 손으로 제대로 만들어보는 것.
->
+ **🔥 동기 0번, 모든 것 위에: I LOVE GENSOKYO!!**
 > 전제: 하루 2시간 (월 ~60h), 1인 개발, 부트캠프 병행.
 > 방향성 근거: `Docs/DESIGN_DIRECTION_2026-07-14.md` / 기술 부채: `Docs/TECH_DEBT.md`
 > **북극성: 2027년 3월, itch.io에 "재밌는 게임" 데모를 올린다. (완성 ①)**
@@ -36,13 +32,19 @@ M0 ── M1 ────── M2 ────── M3 ───── M4 ─�
 ## M0 — Patch07 마무리 (지금 ~ 7/31)
 
 가장 작고, 가장 밀려온 것부터. 6/10부터 밀린 플레이테스트를 끝내야 모든 게 시작된다.
+**상세 절차: `Docs/TEST_PLAN_M0.md`** (E1~E4 + T1~T8, 2세션 분량)
 
-- [ ] 에디터: Always Included Shaders에 Sprites/Default 등록
-- [ ] 에디터: `Enemy_Purple_Bullet_01 .prefab` 공백 rename
-- [ ] 에디터: Boss_Daiyousei 프리팹 + BossRegistry 등록
-- [ ] HANDOFF 플레이테스트 4종 (치르노 스펠 전환 / 풀 오염 / DebugScene NRE / 레이저)
+- [ ] 에디터 E4 (최우선): EternalScene StagePortal `Stage1 Scene Name` → `StageScene`
+      (직렬화 구값 잔재로 현재 스테이지 진입 불가 — 7/14 발견)
+- [ ] 에디터 E1: Always Included Shaders에 Sprites/Default 등록
+- [ ] 에디터 E2: `Enemy_Purple_Bullet_01 .prefab` 공백 rename
+- [ ] 에디터 E3: Boss_Daiyousei 프리팹 + BossRegistry 등록 — 스프라이트 없음, 플레이스홀더로 진행
+- [ ] 플레이테스트 T1~T8 (핵심 4종 + 7/9 회귀 + 대요정 신규)
 - [ ] Utils.meta / DevLog.cs.meta 커밋 (기계 간 GUID 불일치 방지)
 - [ ] Patch07_HubFlow → main 머지
+
+> ⚙️ **세션 시작 절차**: Unity로 프로젝트 열기 → 터미널에서 `cd <프로젝트 폴더>` 후 `claude` 실행
+> (홈 폴더에서 실행하면 UnityMCP·프로젝트 CLAUDE.md가 안 실림. 집·학원 공통)
 
 **🔥 동기**: 이 머지가 보스 v2의 기준점이다. 한 달 넘게 "테스트만 하면 되는" 상태로 묵혀둔 걸 끝내는 순간, 리스트에서 제일 오래된 짐이 사라진다. 2주짜리 일로 끝낼 수 있는 건 지금뿐이다.
 
