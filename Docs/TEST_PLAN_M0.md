@@ -14,6 +14,11 @@
 - [ ] **E3.** Boss_Daiyousei 프리팹 생성 + BossRegistry 등록 + Inspector 연결
       (bulletPrefab = Enemy_Purple_Bullet_01, fairyPrefab = Nomal_Enemy_01 / maxHP 250, SC0 300, SC1 350)
       → T8의 선행 조건
+      ⚠️ 대요정 스프라이트/애니메이션 없음 (Image/Character·Animation에 부재 확인, 2026-07-14)
+      → **플레이스홀더로 진행** (Nomal_Enemy_01 스케일업 or 치르노 임시). T8은 기믹 검증이지 외형 검증이 아님.
+      정식 스프라이트는 빌려온 에셋 수급 목록에 추가.
+- [ ] **E4.** EternalScene의 StagePortal → Inspector `Stage1 Scene Name`: `SampleScene` → `StageScene` 수정 + 씬 저장
+      (씬에 직렬화된 구값이 코드 기본값을 덮어씀 — 현재 스테이지 진입 시 씬 로드 실패. **T6의 선행 조건**)
 
 ---
 
