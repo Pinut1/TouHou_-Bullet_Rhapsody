@@ -238,6 +238,10 @@ MonoBehaviour:
     spellCardIllustration: {fileID: 0}
     displayTime: 2
     spellCardHP: 350
+  - spellCardName: "\uC694\uC815\uBD80\u300C\uB8E8\uBBF8\uB108\uC2A4 \uC2A4\uD1B0\u300D"
+    spellCardIllustration: {fileID: 0}
+    displayTime: 2
+    spellCardHP: 350
   bossData: {fileID: 11400000, guid: 84652250d907aec45a6e527ec41ebdb4, type: 2}
   preferredDist: 4.5
   distDeadzone: 1.5
@@ -250,11 +254,16 @@ MonoBehaviour:
   summonShotSpread: 45
   summonShotSpeed: 4
   summonShotInterval: 0.3
-  lightShotWaves: 3
-  lightShotPerWave: 3
-  lightShotSpread: 40
-  lightShotSpeed: 5
-  lightShotInterval: 0.45
+  natureSparkCount: 7
+  natureSparkSpread: 60
+  natureSparkSpeed: 5
+  natureSparkInterval: 2
+  chaseBulletCount: 2
+  chaseLaunchSpread: 35
+  chaseLaunchSpeed: 3
+  chaseHomingSpeed: 4.5
+  chaseHomingDelay: 0.6
+  chaseLifetime: 3
   starDirections: 8
   starBulletSpeed: 4.5
   starFireInterval: 0.7
@@ -269,5 +278,10 @@ MonoBehaviour:
   prismCenterRadial: 8
   prismCenterSpeed: 3.5
   prismCenterFireInterval: 1.2
+  stormBulletCount: 16
+  stormSpawnRadius: 6
+  stormConvergeTime: 2
+  stormExplosionSpeed: 6
+  stormAttackWindow: 1.5
   bulletPrefab: {fileID: 1622827531238448739, guid: 0f2c9282c62f15848ae3a322d7cd1b00, type: 3}
   fairyPrefab: {fileID: 7187655667436054278, guid: 612ffbd67c1f3824aa368c817d6ae96a, type: 3}

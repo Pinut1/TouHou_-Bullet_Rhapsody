@@ -15,13 +15,14 @@
 - [x] E1 — Always Included Shaders에 `Sprites/Default` 포함 확인
 - [x] E2 — `Enemy_Purple_Bullet_01.prefab` 공백 제거
 - [x] E3 — `Daiyousei_0` 프리팹, `Daiyousei_Data`, BossRegistry stage 3 등록
+- [x] 대요정 비교 프로토타입 — 네이처 스파크·루미너스 체이스·루미너스 스톰 추가
 - [x] E4 — EternalScene StagePortal 씬 이름을 `StageScene`으로 수정
 - [x] `Utils.meta` / `DevLog.cs.meta` 커밋
 - [x] Unity 컴파일 오류 0건 및 대요정 프리팹 구성 정적 확인
 
 ## 남은 검증
 
-- [ ] T5 → T3 → T1 → T2 → T4 → T8 → T6 → T7 순서로 플레이테스트
+- [ ] T5 → T3 → T1 → T2 → T4 → T8(스펠 3종 재미 비교) → T6 → T7 순서로 플레이테스트
 - [ ] 실패 항목 수정 후 해당 테스트 재실행
 - [ ] T1~T8 전체 PASS 후 PR #11 병합 및 main 스모크 테스트
 
