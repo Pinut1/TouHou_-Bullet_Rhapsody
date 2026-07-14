@@ -7283,7 +7283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StagePortal
   characterSelectUI: {fileID: 922105572}
   stageSelectPanel: {fileID: 199131850}
-  stage1SceneName: SampleScene
+  stage1SceneName: StageScene
 --- !u!61 &1531715955
 BoxCollider2D:
   m_ObjectHideFlags: 0
