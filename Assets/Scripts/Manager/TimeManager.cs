@@ -65,4 +65,35 @@ public class TimeManager : MonoBehaviour
     {
         currentGauge = Mathf.Min(currentGauge + amount , maxGauge);
     }
+
+    // ── 컷씬/대화용 일시정지 ─────────────────────────────
+    // 현재 시간 설정을 저장한 뒤 0으로 멈추고, 복원 시 저장값으로 되돌림.
+    // Time.timeScale을 직접 건드리는 다른 시스템(DialogueSystem, GameDirector)은
+    // 이 메서드를 통해서만 timeScale을 변경해야 BulletTime 상태가 보존됨.
+    private float _savedTimeScale = 1f;
+    private float _savedFixedDeltaTime = 0.02f;
+    private int _cutscenePauseDepth;
+
+    public void PauseForCutscene()
+    {
+        if (_cutscenePauseDepth == 0)
+        {
+            _savedTimeScale = Time.timeScale;
+            _savedFixedDeltaTime = Time.fixedDeltaTime;
+        }
+
+        _cutscenePauseDepth++;
+        Time.timeScale = 0f;
+    }
+
+    public void ResumeFromCutscene()
+    {
+        if (_cutscenePauseDepth <= 0) return;
+
+        _cutscenePauseDepth--;
+        if (_cutscenePauseDepth > 0) return;
+
+        Time.timeScale = _savedTimeScale;
+        Time.fixedDeltaTime = _savedFixedDeltaTime;
+    }
 }

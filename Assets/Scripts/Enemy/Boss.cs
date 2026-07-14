@@ -75,6 +75,9 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     [Header("보스 데이터 (BossRegistry에서 주입됨)")]
     public BossData bossData;
 
+    // BossRegistry.BossEntry에서 주입받을 JSON 파일명 (확장자 제외)
+    private string _dialogueKey;
+
     // ─────────────────────────────────────────────
     //  이벤트
     // ─────────────────────────────────────────────
@@ -464,6 +467,12 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         _defeatLines = set?.lines ?? defaultLines;
     }
 
+    /// <summary>입장 대화 JSON 파일 키를 주입합니다 (파일명, 확장자 제외).</summary>
+    public void SetDialogueKey(string key)
+    {
+        _dialogueKey = key;
+    }
+
     // ─────────────────────────────────────────────
     //  등장 연출 + 대화
     // ─────────────────────────────────────────────
@@ -471,8 +480,21 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     {
         yield return StartCoroutine(EntranceSequence());
 
-        if (_entranceLines != null && _entranceLines.Length > 0 && DialogueSystem.Instance != null)
+        if (DialogueSystem.Instance == null)
+            yield break;
+
+        if (!string.IsNullOrEmpty(_dialogueKey))
+        {
+            string characterKey = GameData.Instance != null
+                ? GameData.Instance.selectedCharacter.ToString().ToLowerInvariant()
+                : "default";
+            yield return StartCoroutine(
+                DialogueSystem.Instance.PlayDialogueFromJson(_dialogueKey, characterKey));
+        }
+        else if (_entranceLines != null && _entranceLines.Length > 0)
+        {
             yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_entranceLines));
+        }
     }
 
     protected virtual IEnumerator EntranceSequence()

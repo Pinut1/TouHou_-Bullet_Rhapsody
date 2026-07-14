@@ -134,10 +134,11 @@ public class RoomController : MonoBehaviour
         boss = bossObj.GetComponent<Boss>();
         if (boss == null) return;
 
-        // BossData 및 대화 데이터 주입
+        // BossData 및 대화 키 주입
         boss.bossData = entry.bossData;
         boss.SetDialogueLines(entry.dialogueByCharacter, entry.defaultDialogue);
         boss.SetDefeatDialogueLines(entry.defeatDialogueByCharacter, entry.defaultDefeatDialogue);
+        boss.SetDialogueKey(entry.dialogueKey);
 
         // 이벤트 구독
         boss.OnPhaseChanged += OnBossPhaseChanged;

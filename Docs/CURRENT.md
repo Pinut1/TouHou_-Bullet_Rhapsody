@@ -1,4 +1,4 @@
-# 현재 작업 상태 — 2026-07-14
+# 현재 작업 상태 — 2026-07-15
 
 > Codex와 개발자가 작업을 시작할 때 가장 먼저 확인하는 현재 상태 문서.
 > 일정은 `MILESTONES_2026-07-14.md`, 설계는 `DESIGN_DIRECTION_2026-07-14.md`와 `TECH_DEBT.md`를 따른다.
@@ -22,15 +22,26 @@
 
 ## 남은 검증
 
+- [ ] Unity에서 JSON 보스 대화 시스템 컴파일 및 치르노 입장 대사 재생 확인
+- [ ] 대화·스펠카드 컷씬 종료 후 기존 BulletTime의 `timeScale`/`fixedDeltaTime` 복원 확인
 - [ ] T5 → T3 → T1 → T2 → T4 → T8(스펠 3종 재미 비교) → T6 → T7 순서로 플레이테스트
 - [ ] 실패 항목 수정 후 해당 테스트 재실행
 - [ ] T1~T8 전체 PASS 후 PR #11 병합 및 main 스모크 테스트
 
+## 2026-07-15 인수인계
+
+- `main`에 잘못 적용됐던 로컬 작업을 `Patch07_HubFlow`로 옮기고 충돌 3건을 해결했다.
+- 기존 Inspector 기반 입장·격파 대사는 유지하고, `dialogueKey`가 있을 때만 JSON 입장 대사를 우선 재생한다.
+- `Assets/Resources/Dialogues/boss_cirno.json`, `DialogueParser`, `CharacterSpriteRegistry`를 추가했다.
+- `DialogueSystem`과 `GameDirector`의 일시정지를 `TimeManager`로 통합해 BulletTime 상태를 보존한다.
+- 이 PC에는 .NET SDK가 없고 실행 중인 Unity는 다른 프로젝트였으므로 Unity 컴파일·플레이 검증은 아직 하지 않았다.
+- 안전 백업 `stash@{0}`은 집 PC에만 남아 있으며 원격에는 포함되지 않는다.
+
 ## 다음 3개 작업
 
-1. DebugScene에서 T5(F1 패널·치트·BossCanvas)를 실행한다.
-2. 나머지 M0 플레이테스트를 순서대로 돌리고 결과를 `TEST_PLAN_M0.md`에 기록한다.
-3. 전부 PASS면 PR #11을 일반 Merge commit으로 병합한다.
+1. Unity에서 프로젝트를 열어 컴파일 오류가 없는지 확인하고 JSON 치르노 입장 대사를 재생한다.
+2. DebugScene에서 T5(F1 패널·치트·BossCanvas)를 실행한다.
+3. 나머지 M0 플레이테스트를 순서대로 돌리고 결과를 `TEST_PLAN_M0.md`에 기록한다.
 
 ## 이번 마일스톤에서 하지 않을 것
 

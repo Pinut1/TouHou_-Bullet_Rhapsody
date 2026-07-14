@@ -33,6 +33,9 @@ public class DialogueSystem : MonoBehaviour
     [Header("타자기 설정")]
     [SerializeField] private float charsPerSecond = 30f;
 
+    [Header("스프라이트 레지스트리")]
+    [SerializeField] private CharacterSpriteRegistry spriteRegistry;
+
     [Header("비활성 캐릭터 어둡기")]
     [SerializeField] private Color activeColor   = Color.white;
     [SerializeField] private Color inactiveColor = new Color(0.45f, 0.45f, 0.45f, 1f);
@@ -83,19 +86,37 @@ public class DialogueSystem : MonoBehaviour
         if (lines == null || lines.Length == 0) yield break;
 
         dialoguePanel?.SetActive(true);
-        Time.timeScale = 0f; // 대화 중 전투 일시정지
+        // TimeManager를 통해 일시정지 — BulletTime 상태 보존
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.PauseForCutscene();
+        else
+            Time.timeScale = 0f;
 
         foreach (var line in lines)
         {
             yield return StartCoroutine(ShowLine(line));
         }
 
-        Time.timeScale = 1f;
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.ResumeFromCutscene();
+        else
+            Time.timeScale = 1f;
         dialoguePanel?.SetActive(false);
 
         // 스탠딩 초기화
         SetSprite(characterLeft,  null);
         SetSprite(characterRight, null);
+    }
+
+    /// <summary>
+    /// JSON 파일 키와 선택 캐릭터를 받아 대화를 재생합니다.
+    /// Boss.EntranceAndDialogue() 에서 호출됩니다.
+    /// </summary>
+    public IEnumerator PlayDialogueFromJson(string dialogueKey, string characterKey)
+    {
+        DialogueLine[] lines = DialogueParser.Load(dialogueKey, characterKey, spriteRegistry);
+        if (lines == null || lines.Length == 0) yield break;
+        yield return StartCoroutine(PlayDialogue(lines));
     }
 
     // ── 스킵 버튼 OnClick ─────────────────────────────────

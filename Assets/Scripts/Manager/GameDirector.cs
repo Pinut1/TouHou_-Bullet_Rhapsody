@@ -40,8 +40,12 @@ public class GameDirector : MonoBehaviour
     public IEnumerator PlaySpellCardCutscene(Sprite illustration, string spellName, float duration)
     {
         IsCutscenePlaying = true;
-        Time.timeScale = 0f;
-        
+        // TimeManager를 통해 일시정지 — BulletTime 상태 보존
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.PauseForCutscene();
+        else
+            Time.timeScale = 0f;
+
         if (spellCardDisplay != null)
         {
             spellCardDisplay.gameObject.SetActive(true);
@@ -63,7 +67,10 @@ public class GameDirector : MonoBehaviour
             spellCardDisplay.gameObject.SetActive(false);
         }
 
-        Time.timeScale = 1f;
+        if (TimeManager.Instance != null)
+            TimeManager.Instance.ResumeFromCutscene();
+        else
+            Time.timeScale = 1f;
         IsCutscenePlaying = false;
     }
 }
