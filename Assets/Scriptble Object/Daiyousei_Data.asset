@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275bba2db6c3a67489c7baa177911742, type: 3}
+  m_Name: Daiyousei_Data
+  m_EditorClassIdentifier: Assembly-CSharp::BossData
+  bossName: "\uB300\uC694\uC815"
+  bossSprite: {fileID: 0}
+  scoreValue: 50
+  bossBGM: {fileID: 0}
