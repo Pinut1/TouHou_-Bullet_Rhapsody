@@ -1,161 +1,167 @@
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-
-    private static readonly int IsRolling_Anim = Animator.StringToHash("IsRolling");
-
-    public float moveSpeed = 5f;
-    
-    [Header("Rolling")]
-    public float rollSpeed = 4f;       // 구르기 속도
-    public float rollDuration = 0.76f;   // (초) 구르는 시간
-    public float rollCooldown = 1f;     // (초) 쿨타임
-    private float rollTimer = 0f;       // 구르기 남은 시간
-    private float rollCoolTimer = 0f;   // 쿨타임 남은 시간
-    public bool isRolling = false;     // 구르는 중?
-    public bool isInvincible = false;  // 무적 중?
-    private Vector2 rollDirection;     // 구르기 방향 (고정)
-
-
-    private Rigidbody2D rb;
-    private Animator animator;
-    private Vector2 moveInput;
-    private PlayerInventory inventory;
-
-    [Header("Bomb System")]
-    public GameObject bombPrefab;
-    public Transform bombSpawnPoint; // 캐릭터 손이나 몸통 위치
-
-    // Animator Parameter Hashes
+    private static readonly int IsRollingAnim = Animator.StringToHash("IsRolling");
     private static readonly int InputX = Animator.StringToHash("InputX");
     private static readonly int InputY = Animator.StringToHash("InputY");
     private static readonly int IsMoving = Animator.StringToHash("IsMoving");
 
-    void Awake()
+    public float moveSpeed = 5f;
+    [Header("Rolling")]
+    public float rollSpeed = 4f;
+    public float rollDuration = 0.76f;
+    public float rollCooldown = 1f;
+    public bool isRolling;
+    public bool isInvincible => _stats != null && _stats.IsImmune;
+    public float RollCooldownRemaining => _rollCooldownRemaining;
+    [Header("Legacy Bomb System")]
+    public GameObject bombPrefab;
+    public Transform bombSpawnPoint;
+
+    public event Action<float, float> RollCooldownChanged;
+
+    private Rigidbody2D _body;
+    private Animator _animator;
+    private PlayerInventory _inventory;
+    private PlayerStats _stats;
+    private PlayerBombController _bombController;
+    private Vector2 _moveInput;
+    private Vector2 _rollDirection;
+    private float _rollRemaining;
+    private float _rollCooldownRemaining;
+    private bool _isReisen;
+
+    private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
-        inventory = GetComponent<PlayerInventory>();
-        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
-        // DontDestroyOnLoad 제거 — 런 상태는 GameData가 보관, 플레이어는 씬 로컬
+        _body = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
+        _inventory = GetComponent<PlayerInventory>();
+        _stats = GetComponent<PlayerStats>();
+        _bombController = GetComponent<PlayerBombController>();
     }
 
-    void FixedUpdate()
+    public void InitializeRuntime(bool isReisen)
     {
-        if (isRolling)
+        _body = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
+        _inventory = GetComponent<PlayerInventory>();
+        _stats = GetComponent<PlayerStats>();
+        _bombController = GetComponent<PlayerBombController>();
+        _isReisen = isReisen;
+        if (_animator != null)
         {
-            rb.linearVelocity = rollDirection * rollSpeed;  // 구르기는 보정 없이 고정!
+            _animator.updateMode = isReisen ? AnimatorUpdateMode.UnscaledTime : AnimatorUpdateMode.Normal;
+            _animator.speed = 1f;
         }
-        else
-        {
-            float speedMultiplier = 1f;
-            if (Time.timeScale > 0f && Time.timeScale < 1f)
-            {
-                speedMultiplier = 1f / Time.timeScale;
-            }
-            else if (Time.timeScale == 0f)
-            {
-                speedMultiplier = 0f;
-            }
-            rb.linearVelocity = moveInput * moveSpeed * speedMultiplier;
-        }
+        isRolling = false;
+        _rollRemaining = 0f;
+        _rollCooldownRemaining = 0f;
+        _stats?.SetPersistentImmunity(PlayerStats.ImmunitySource.Roll, false);
+        PublishRoll();
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        // 사망 시 입력 차단
-        PlayerStats ps = GetComponent<PlayerStats>();
-        if (ps != null && ps.isDead)
+        if (_body == null) return;
+        float multiplier = Time.timeScale > 0f && Time.timeScale < 1f ? 1f / Time.timeScale : (Time.timeScale > 0f ? 1f : 0f);
+        Vector2 direction = isRolling ? _rollDirection * rollSpeed : _moveInput * moveSpeed;
+        _body.linearVelocity = direction * multiplier;
+    }
+
+    private void Update()
+    {
+        if (_stats != null && _stats.isDead)
         {
-            moveInput = Vector2.zero;
-            rb.linearVelocity = Vector2.zero;
-            UpdateAnimation();
+            SetAnimationPaused(false);
+            StopMoving();
+            return;
+        }
+        if ((TimeManager.Instance != null && TimeManager.Instance.IsGameplayPaused) ||
+            (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying))
+        {
+            SetAnimationPaused(true);
+            StopMoving();
             return;
         }
 
-        // 컷씬 연출 중에는 입력 무시
-        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
+        bool hitstop = TimeManager.Instance != null && TimeManager.Instance.IsHitstopActive;
+        SetAnimationPaused(hitstop);
+        if (hitstop)
         {
-            moveInput = Vector2.zero;
-            UpdateAnimation();
+            StopMoving();
+            if (Input.GetKeyDown(KeyCode.Q)) HandleBomb();
             return;
         }
 
-        // Legacy Input
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
-        
-        moveInput = new Vector2(x, y).normalized;
-        Rolling();
+        _moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+        float delta = TimeManager.Instance != null ? TimeManager.Instance.PlayerActionRealDeltaTime : Time.unscaledDeltaTime;
+        UpdateRoll(delta);
         UpdateAnimation();
-        HandleBombThrow();
+        if (Input.GetKeyDown(KeyCode.Q)) HandleBomb();
     }
 
-    void HandleBombThrow()
+    private void HandleBomb()
     {
-        if (Input.GetKeyDown(KeyCode.Q) && inventory != null && inventory.bombs > 0 && bombPrefab != null)
+        if (_isReisen)
         {
-            inventory.UseBomb(1);
-
-            // 마우스 위치로 목표 지점 잡기
-            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            mousePos.z = 0f;
-
-            // 폭탄 생성 및 투척 시작
-            Vector3 spawnPos = bombSpawnPoint != null ? bombSpawnPoint.position : transform.position;
-            GameObject bomb = Instantiate(bombPrefab, spawnPos, Quaternion.identity);
-            BombProjectile proj = bomb.GetComponent<BombProjectile>();
-            
-            if (proj != null)
-            {
-                proj.ThrowTo(mousePos);
-            }
+            _bombController?.TryActivate();
+            return;
         }
+        if (_inventory == null || _inventory.Bombs <= 0 || bombPrefab == null || !_inventory.TryUseBomb()) return;
+        Vector3 mouse = Camera.main != null ? Camera.main.ScreenToWorldPoint(Input.mousePosition) : transform.position;
+        mouse.z = 0f;
+        GameObject bomb = Instantiate(bombPrefab, bombSpawnPoint != null ? bombSpawnPoint.position : transform.position, Quaternion.identity);
+        bomb.GetComponent<BombProjectile>()?.ThrowTo(mouse);
     }
 
-    void Rolling()
+    private void UpdateRoll(float delta)
     {
-        if(Input.GetKeyDown(KeyCode.Space) && !isRolling && rollCoolTimer <= 0)
+        if (_rollCooldownRemaining > 0f)
         {
-            // 구르기 시작할 때
+            _rollCooldownRemaining = Mathf.Max(0f, _rollCooldownRemaining - delta);
+            PublishRoll();
+        }
+        if (Input.GetKeyDown(KeyCode.Space) && !isRolling && _rollCooldownRemaining <= 0f)
+        {
             isRolling = true;
-            animator.SetBool(IsRolling_Anim, true);
-            isInvincible = true;
-            rollDirection = moveInput;  // 구르기 방향 고정!
-            rollTimer = rollDuration;
-            rollCoolTimer = rollCooldown;
+            _rollDirection = _moveInput.sqrMagnitude > 0f ? _moveInput : Vector2.down;
+            _rollRemaining = rollDuration;
+            _rollCooldownRemaining = rollCooldown;
+            _stats?.SetPersistentImmunity(PlayerStats.ImmunitySource.Roll, true);
+            if (_animator != null) _animator.SetBool(IsRollingAnim, true);
+            PublishRoll();
         }
-
-        
-        if(rollCoolTimer > 0)
-        {
-            rollCoolTimer -= Time.deltaTime;
-        }
-
-        if(isRolling)
-        {
-            rollTimer -= Time.deltaTime;
-            if(rollTimer <= 0)
-            {
-                isRolling = false;
-                animator.SetBool(IsRolling_Anim, false); // ← 추가
-                isInvincible = false;
-            }
-        }   
+        if (!isRolling) return;
+        _rollRemaining -= delta;
+        if (_rollRemaining > 0f) return;
+        isRolling = false;
+        _stats?.SetPersistentImmunity(PlayerStats.ImmunitySource.Roll, false);
+        if (_animator != null) _animator.SetBool(IsRollingAnim, false);
     }
 
-
-    void UpdateAnimation()
+    private void StopMoving()
     {
+        _moveInput = Vector2.zero;
+        if (_body != null) _body.linearVelocity = Vector2.zero;
+        UpdateAnimation();
+    }
 
-        bool isMoving = moveInput.sqrMagnitude > 0.01f;
-        animator.SetBool(IsMoving, isMoving);
+    private void UpdateAnimation()
+    {
+        if (_animator == null) return;
+        bool moving = _moveInput.sqrMagnitude > 0.01f;
+        _animator.SetBool(IsMoving, moving);
+        if (!moving) return;
+        _animator.SetFloat(InputX, _moveInput.x);
+        _animator.SetFloat(InputY, _moveInput.y);
+    }
 
-        if (isMoving)
-        {
-            animator.SetFloat(InputX, moveInput.x);
-            animator.SetFloat(InputY, moveInput.y);
-        }
+    private void PublishRoll() => RollCooldownChanged?.Invoke(_rollCooldownRemaining, rollCooldown);
+
+    private void SetAnimationPaused(bool paused)
+    {
+        if (_animator != null) _animator.speed = paused ? 0f : 1f;
     }
 }

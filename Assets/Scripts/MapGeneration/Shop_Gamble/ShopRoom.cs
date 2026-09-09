@@ -129,7 +129,8 @@ public class ShopRoom : MonoBehaviour
         while (_items.Count < itemCount && attempts < 30)
         {
             attempts++;
-            ItemData item = lootTable.GetRandomItem();
+            ItemData item = lootTable.GetRandomItem(0,
+                LootTableData.IsReisenPlayer(_inventory != null ? _inventory.gameObject : null));
             if (item != null && !_items.Contains(item))
                 _items.Add(item);
         }

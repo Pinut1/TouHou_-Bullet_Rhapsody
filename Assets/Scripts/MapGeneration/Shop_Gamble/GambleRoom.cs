@@ -121,6 +121,13 @@ public class GambleRoom : MonoBehaviour
     {
         if (_inventory == null || lootTable == null) return;
 
+        ItemData item = lootTable.GetRandomItem(0, LootTableData.IsReisenPlayer(_playerGO));
+        if (item == null)
+        {
+            GambleUIManager.Instance?.SetGambleButtonInteractable(false);
+            return;
+        }
+
         if (_triesLeft <= 0)
         {
             GambleUIManager.Instance?.ShowResult("테위: 이제 그만~");
@@ -134,7 +141,6 @@ public class GambleRoom : MonoBehaviour
 
         _triesLeft--;
 
-        ItemData item = lootTable.GetRandomItem();
         if (item == null)
         {
             GambleUIManager.Instance?.ShowResult("테위: 꽝이야~ 운이 없네!");

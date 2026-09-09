@@ -8,6 +8,7 @@ public class EnemyBullet : MonoBehaviour
 
     // 풀 반환용 — BulletPool.Get()에서 주입
     public GameObject OriginalPrefab { get; set; }
+    public uint ActivationId { get; private set; }
 
     // ── 지연 호밍 설정 (기본 비활성 — ActivateHoming()으로 발동) ──
     [Header("지연 호밍")]
@@ -36,6 +37,7 @@ public class EnemyBullet : MonoBehaviour
     void OnEnable()
     {
         _isPooled = false;
+        unchecked { ActivationId++; }
     }
 
     /// <summary>
@@ -96,6 +98,14 @@ public class EnemyBullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        // Cover is intentionally stronger than the outer-wall modifiers: piercing
+        // and ricochet bullets always terminate on tactical room cover.
+        if (other.GetComponentInParent<CoverObstacle>() != null)
+        {
+            ReturnToPool();
+            return;
+        }
+
         if (other.CompareTag("Wall"))
         {
             if (ignoreWalls) return;

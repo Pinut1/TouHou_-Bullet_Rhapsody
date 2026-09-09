@@ -1,89 +1,60 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HPDisplay : MonoBehaviour
 {
-    [Header("References")]
     public PlayerStats playerStats;
+    public Sprite fullHeart, emptyHeart, armorHeart;
+    public GameObject heartPrefab;
+    public Transform heartParent;
+    private readonly List<Image> _hearts = new();
 
-    [Header("Heart Sprites")]
-    public Sprite fullHeart;   // ❤️ 채워진 하트
-    public Sprite emptyHeart;  // 🖤 빈 하트
-    public Sprite armorHeart;  // 💙 방어막 하트 (추가 필요)
-
-    [Header("UI Preferences")]
-    public GameObject heartPrefab; // 하트 하나를 나타내는 Image 프리팹 (빈 하트 스프라이트 기본장착)
-    public Transform heartParent;  // 하트들이 들어갈 부모 (HorizontalLayoutGroup)
-
-    private int lastMaxHP = -1;
-    private int lastHP = -1;
-    private int lastArmor = -1;
-
-    void Start()
+    private void OnEnable()
     {
-        // 씬 재로드마다 항상 태그로 재탐색 (DontDestroyOnLoad 플레이어 대응)
-        // Inspector 연결은 에디터 테스트용으로만 사용하고 런타임에서는 무시
-        GameObject player = GameObject.FindWithTag("Player");
-        if (player != null)
-            playerStats = player.GetComponent<PlayerStats>();
-
-        if (playerStats == null)
-            Debug.LogWarning("[HPDisplay] PlayerStats를 찾을 수 없습니다.");
-
-        UpdateHearts();
+        PlayerRuntimeBootstrap.PlayerReady += OnPlayerReady;
+        PlayerRuntimeBootstrap.PlayerUnavailable += OnPlayerUnavailable;
+        PlayerRuntimeBootstrap existing = FindFirstObjectByType<PlayerRuntimeBootstrap>();
+        if (existing != null && existing.IsInitialized) Bind(existing.GetComponent<PlayerStats>());
     }
-
-    void Update()
+    private void OnDisable()
     {
-        // 플레이어 스폰 타이밍 차이로 Start에서 못 찾은 경우 재시도
-        if (playerStats == null)
-        {
-            GameObject player = GameObject.FindWithTag("Player");
-            if (player != null)
-                playerStats = player.GetComponent<PlayerStats>();
-            return;
-        }
-
-        // 상태가 변했을 때만 UI 갱신
-        if (playerStats.currentHP != lastHP ||
-            playerStats.currentArmor != lastArmor ||
-            playerStats.maxHP != lastMaxHP)
-        {
-            UpdateHearts();
-        }
+        PlayerRuntimeBootstrap.PlayerReady -= OnPlayerReady;
+        PlayerRuntimeBootstrap.PlayerUnavailable -= OnPlayerUnavailable;
+        Bind(null);
     }
-
-    public void UpdateHearts()
+    private void OnPlayerReady(PlayerRuntimeBootstrap player) => Bind(player.GetComponent<PlayerStats>());
+    private void OnPlayerUnavailable(PlayerRuntimeBootstrap player) { if (playerStats == player.GetComponent<PlayerStats>()) Bind(null); }
+    private void Bind(PlayerStats stats)
     {
-        if (playerStats == null) return;
-        lastHP = playerStats.currentHP;
-        lastArmor = playerStats.currentArmor;
-        lastMaxHP = playerStats.maxHP;
-
-        // 1. 기존의 모든 하트 아이콘을 삭제
-        foreach (Transform child in heartParent)
+        if (playerStats != null) { playerStats.HealthChanged -= OnHealthChanged; playerStats.ArmorChanged -= OnArmorChanged; }
+        playerStats = stats;
+        if (stats == null) return;
+        stats.HealthChanged += OnHealthChanged;
+        stats.ArmorChanged += OnArmorChanged;
+        Refresh(stats.currentHP, stats.maxHP, stats.currentArmor);
+    }
+    private void OnHealthChanged(int hp, int max) => Refresh(hp, max, playerStats != null ? playerStats.currentArmor : 0);
+    private void OnArmorChanged(int armor, int max) => Refresh(playerStats != null ? playerStats.currentHP : 0, playerStats != null ? playerStats.maxHP : 0, armor);
+    public void UpdateHearts() { if (playerStats != null) Refresh(playerStats.currentHP, playerStats.maxHP, playerStats.currentArmor); }
+    private void Refresh(int hp, int maxHP, int armor)
+    {
+        if (heartParent == null || heartPrefab == null) return;
+        int required = Mathf.Max(0, maxHP + armor);
+        while (_hearts.Count < required)
         {
-            Destroy(child.gameObject);
+            GameObject heart = Instantiate(heartPrefab, heartParent);
+            Image image = heart.GetComponent<Image>();
+            if (image == null) image = heart.AddComponent<Image>();
+            _hearts.Add(image);
         }
-
-        // 2. 최대 체력(maxHP)만큼 생성
-        for (int i = 0; i < playerStats.maxHP; i++)
+        while (_hearts.Count > required)
         {
-            GameObject newHeart = Instantiate(heartPrefab, heartParent);
-            Image heartImage = newHeart.GetComponent<Image>();
-
-            if (i < playerStats.currentHP)
-                heartImage.sprite = fullHeart;    // 채워진 빨간 하트
-            else
-                heartImage.sprite = emptyHeart;   // 빈 하트
+            int last = _hearts.Count - 1;
+            Destroy(_hearts[last].gameObject);
+            _hearts.RemoveAt(last);
         }
-
-        // 3. 현재 존재하는 아머(파란 하트)만큼 뒤에 이어서 생성
-        for (int i = 0; i < playerStats.currentArmor; i++)
-        {
-            GameObject newArmor = Instantiate(heartPrefab, heartParent);
-            Image armorImage = newArmor.GetComponent<Image>();
-            armorImage.sprite = armorHeart;       // 아머 전용 파란 하트
-        }
+        for (int i = 0; i < maxHP; i++) _hearts[i].sprite = i < hp ? fullHeart : emptyHeart;
+        for (int i = 0; i < armor; i++) _hearts[maxHP + i].sprite = armorHeart;
     }
 }

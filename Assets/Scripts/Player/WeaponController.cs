@@ -1,265 +1,247 @@
-using UnityEngine;
+using System;
 using System.Collections;
+using UnityEngine;
 
 public class WeaponController : MonoBehaviour
 {
     [Header("References")]
-    public Transform weaponSprite;        // Weapon (Pistol) Transform
-    public SpriteRenderer weaponRenderer; // Weapon SpriteRenderer
-    public SpriteRenderer playerRenderer; // Player SpriteRenderer
-    
+    public Transform weaponSprite;
+    public SpriteRenderer weaponRenderer;
+    public SpriteRenderer playerRenderer;
     [Header("Sorting")]
-    public int sortOrderFront = 10;  // 캐릭터 앞
-    public int sortOrderBack = -10;  // 캐릭터 뒤
-    
-
+    public int sortOrderFront = 10;
+    public int sortOrderBack = -10;
     [Header("Shooting")]
     public Transform firePoint;
-    private float nextFireTime;
-
     [Header("Ammo")]
     public int currentAmmo;
-    public bool isReloading = false;
-    [HideInInspector] public float reloadProgress = 0f; // 0.0 ~ 1.0 (UI용)
-    public int[] savedAmmo = new int[3];   // 슬롯별 잔탄 저장 (StageManager.SavePlayerState에서 접근)
+    public bool isReloading;
+    [HideInInspector] public float reloadProgress;
+    public int[] savedAmmo = new int[3];
 
-    private Camera mainCamera;
-    
-    WeaponInventory inventory;
+    public event Action<int, int> AmmoChanged;
+    public event Action<bool, float> ReloadChanged;
+    public event Action ShotFired;
+    public bool IsFixedMode { get; private set; }
 
-    void Start()
+    private Camera _mainCamera;
+    private WeaponInventory _inventory;
+    private PlayerStats _stats;
+    private float _fireCooldown;
+    private Coroutine _reloadRoutine;
+
+    private void Awake()
     {
-        mainCamera = Camera.main;
-        inventory  = GetComponentInParent<WeaponInventory>();
+        _inventory = GetComponentInParent<WeaponInventory>();
+        _stats = GetComponentInParent<PlayerStats>();
+    }
 
-        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData)
+    public void InitializeFromSnapshot(GameData data, bool hasSnapshot, bool isReisen)
+    {
+        CancelReload();
+        _mainCamera = Camera.main;
+        _inventory = GetComponentInParent<WeaponInventory>();
+        _stats = GetComponentInParent<PlayerStats>();
+        IsFixedMode = isReisen;
+        if (savedAmmo == null || savedAmmo.Length != 3) savedAmmo = new int[3];
+
+        WeaponData weapon = ActiveWeapon;
+        if (isReisen)
         {
-            // 이전 스테이지에서 이월된 탄약 복원
-            for (int i = 0; i < 3; i++)
-                savedAmmo[i] = GameData.Instance.savedAmmoSlots[i];
-            currentAmmo = savedAmmo[inventory.currentWeaponIndex];
+            int ammo = weapon != null ? weapon.maxAmmo : 0;
+            if (hasSnapshot && data != null)
+            {
+                if (data.hasReisenCombatSnapshot && data.savedFixedAmmo >= 0)
+                    ammo = data.savedFixedAmmo;
+                else if (data.savedWeaponSlots != null && data.savedWeaponSlots.Length > 0 &&
+                         data.savedAmmoSlots != null && data.savedAmmoSlots.Length > 0 &&
+                         data.savedWeaponSlots[0] == weapon)
+                    ammo = data.savedAmmoSlots[0];
+            }
+            currentAmmo = weapon != null ? Mathf.Clamp(ammo, 0, weapon.maxAmmo) : 0;
+            savedAmmo[0] = currentAmmo;
+        }
+        else if (hasSnapshot && data != null && data.savedAmmoSlots != null && data.savedAmmoSlots.Length >= 3)
+        {
+            for (int i = 0; i < 3; i++) savedAmmo[i] = data.savedAmmoSlots[i];
+            currentAmmo = weapon != null ? Mathf.Clamp(savedAmmo[_inventory.currentWeaponIndex], 0, weapon.maxAmmo) : 0;
         }
         else
         {
-            // 런 첫 시작 — 모든 슬롯 최대 탄약으로 초기화
             for (int i = 0; i < 3; i++)
-            {
-                if (inventory.weaponInventory[i] != null)
-                    savedAmmo[i] = inventory.weaponInventory[i].maxAmmo;
-            }
+                savedAmmo[i] = _inventory.weaponInventory[i] != null ? _inventory.weaponInventory[i].maxAmmo : 0;
             currentAmmo = savedAmmo[0];
         }
+
+        PublishAmmo();
+        if (currentAmmo == 0 && weapon != null) BeginReload();
     }
-    
-    void Update()
+
+    public void SaveTo(GameData data)
     {
-        // 씬 재로드 후 카메라 재캐싱 (DontDestroyOnLoad 플레이어 대응)
-        if (mainCamera == null) mainCamera = Camera.main;
+        if (_inventory == null) return;
+        savedAmmo[_inventory.currentWeaponIndex] = currentAmmo;
+        if (data.savedAmmoSlots == null || data.savedAmmoSlots.Length != 3) data.savedAmmoSlots = new int[3];
+        for (int i = 0; i < 3; i++) data.savedAmmoSlots[i] = savedAmmo[i];
+        if (IsFixedMode) data.savedFixedAmmo = currentAmmo;
+    }
 
-        // 컷씬 연출 중에는 조준 및 사격 무시
-        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
-            return;
+    private WeaponData ActiveWeapon => _inventory != null
+        ? (IsFixedMode ? _inventory.DefaultPistol : _inventory.currentWeapon)
+        : null;
 
+    private void Update()
+    {
+        if (_mainCamera == null) _mainCamera = Camera.main;
+        if (IsInputBlocked()) return;
+
+        float delta = TimeManager.Instance != null ? TimeManager.Instance.PlayerActionRealDeltaTime :
+            (Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f);
+        _fireCooldown = Mathf.Max(0f, _fireCooldown - delta);
         RotateTowardsMouse();
         UpdateSorting();
-        Shoot();
+        if (Input.GetMouseButton(0) && !CombatValidationFlow.BlocksPointerInput) TryFire();
+        if (Input.GetKeyDown(KeyCode.R)) BeginReload();
+    }
 
-        // R키 재장전
-        if (Input.GetKeyDown(KeyCode.R) && !isReloading)
+    public bool TryFire()
+    {
+        WeaponData weapon = ActiveWeapon;
+        if (IsInputBlocked() || weapon == null || isReloading || currentAmmo <= 0 || _fireCooldown > 0f) return false;
+        _fireCooldown = Mathf.Max(0f, weapon.fireRate);
+        FireWeapon(weapon);
+        currentAmmo--;
+        PublishAmmo();
+        ShotFired?.Invoke();
+        if (currentAmmo <= 0) BeginReload();
+        return true;
+    }
+
+    private void FireWeapon(WeaponData weapon)
+    {
+        if (firePoint == null) return;
+        if (weapon.isHitscan) { HitscanShot(weapon); return; }
+        int count = Mathf.Max(1, weapon.bulletsPerShot);
+        float baseAngle = firePoint.rotation.eulerAngles.z;
+        float startAngle = baseAngle - weapon.spreadAngle * (count - 1) * 0.5f;
+        for (int i = 0; i < count; i++)
         {
-            StartCoroutine(Reload());
+            Quaternion rotation = Quaternion.Euler(0f, 0f, startAngle + weapon.spreadAngle * i);
+            GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, rotation);
+            bullet.GetComponent<BulletController>()?.Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
         }
     }
 
-    void Shoot()
+    private void HitscanShot(WeaponData weapon)
     {
-        WeaponData weapon = inventory.currentWeapon;
-        if (weapon == null) return;
-        if (isReloading) return;
-        if (currentAmmo <= 0) return;
-
-        if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
-        {
-            nextFireTime = Time.time + weapon.fireRate;
-
-            if (weapon.isHitscan)
-            {
-                // 히트스캔 (저격총)
-                HitscanShot(weapon);
-            }
-            else if (weapon.bulletsPerShot <= 1)
-            {
-                // 단발
-                GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, firePoint.rotation);
-                bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
-            }
-            else
-            {
-                // 산탄 (spread shot)
-                float baseAngle = firePoint.rotation.eulerAngles.z;
-                float startAngle = baseAngle - (weapon.spreadAngle * (weapon.bulletsPerShot - 1) / 2f);
-
-                for (int i = 0; i < weapon.bulletsPerShot; i++)
-                {
-                    float angle = startAngle + (weapon.spreadAngle * i);
-                    Quaternion rot = Quaternion.Euler(0, 0, angle);
-                    GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, rot);
-                    bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
-                }
-            }
-
-            currentAmmo--;
-
-            if (currentAmmo <= 0)
-                StartCoroutine(Reload());
-        }   
-    }
-
-    void HitscanShot(WeaponData weapon)
-    {
-        Vector2 direction = firePoint.right;
         Vector2 origin = firePoint.position;
-
-        // Enemy, Wall 레이어만 감지 (BattleTrigger 등 무시)
-        int layerMask = LayerMask.GetMask("Enemy", "Wall");
-        RaycastHit2D hit = Physics2D.Raycast(origin, direction, weapon.hitscanRange, layerMask);
-
-        Vector2 endPoint;
-
-        if (hit.collider != null)
-        {
-            endPoint = hit.point;
-
-            // IDamageable 인터페이스로 처리 — Enemy, Boss, 기타 피격 가능 오브젝트 모두 대응
-            // GetComponentInParent: Collider가 자식 오브젝트에 있는 경우도 탐색
-            IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
-            if (target != null)
-            {
-                target.TakeDamage(weapon.weaponDamage);
-                DevLog.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
-            }
-        }
-        else
-        {
-            endPoint = origin + direction * weapon.hitscanRange;
-        }
-
-        // 레이저 시각 효과
-        StartCoroutine(LaserVisual(origin, endPoint, weapon.laserDuration));
+        Vector2 direction = firePoint.right;
+        RaycastHit2D hit = Physics2D.Raycast(origin, direction, weapon.hitscanRange, LayerMask.GetMask("Enemy", "Wall"));
+        Vector2 end = hit.collider != null ? hit.point : origin + direction * weapon.hitscanRange;
+        if (hit.collider != null) hit.collider.GetComponentInParent<IDamageable>()?.TakeDamage(weapon.weaponDamage);
+        StartCoroutine(LaserVisual(origin, end, weapon.laserDuration));
     }
 
-    IEnumerator LaserVisual(Vector2 start, Vector2 end, float duration)
+    private IEnumerator LaserVisual(Vector2 start, Vector2 end, float duration)
     {
-        // LineRenderer 생성
-        GameObject laserObj = new GameObject("Laser");
-        LineRenderer lr = laserObj.AddComponent<LineRenderer>();
-
-        lr.startWidth = 0.05f;
-        lr.endWidth = 0.05f;
-        lr.positionCount = 2;
-        lr.SetPosition(0, start);
-        lr.SetPosition(1, end);
-
-        // 빨간 레이저
-        lr.material = new Material(Shader.Find("Sprites/Default"));
-        lr.startColor = Color.red;
-        lr.endColor = Color.red;
-
-        // 타일맵 위에 렌더링 — 무기 SpriteRenderer와 동일한 Sorting Layer 사용
-        lr.sortingLayerName = weaponRenderer != null
-            ? weaponRenderer.sortingLayerName
-            : "Default";
-        lr.sortingOrder = 999;  // 같은 레이어 내에서 최상단
-
-        yield return new WaitForSeconds(duration);
-
-        Destroy(laserObj);
+        GameObject laser = new("Laser");
+        LineRenderer line = laser.AddComponent<LineRenderer>();
+        line.startWidth = line.endWidth = 0.05f;
+        line.positionCount = 2;
+        line.SetPosition(0, start);
+        line.SetPosition(1, end);
+        Shader shader = Shader.Find("Sprites/Default");
+        if (shader != null) line.material = new Material(shader);
+        line.startColor = line.endColor = Color.red;
+        line.sortingLayerName = weaponRenderer != null ? weaponRenderer.sortingLayerName : "Default";
+        line.sortingOrder = 999;
+        float remaining = duration;
+        while (remaining > 0f)
+        {
+            remaining -= TimeManager.Instance != null ? TimeManager.Instance.GameplayRealDeltaTime : Time.unscaledDeltaTime;
+            yield return null;
+        }
+        Destroy(laser);
     }
 
-    IEnumerator Reload()
+    public void BeginReload()
     {
-        WeaponData weapon = inventory.currentWeapon;
-        if (weapon == null) yield break;
-        if (currentAmmo == weapon.maxAmmo) yield break;  // 이미 풀탄
+        WeaponData weapon = ActiveWeapon;
+        if (IsInputBlocked() || weapon == null || isReloading || currentAmmo >= weapon.maxAmmo) return;
+        _reloadRoutine = StartCoroutine(Reload(weapon));
+    }
 
+    private IEnumerator Reload(WeaponData weapon)
+    {
         isReloading = true;
         reloadProgress = 0f;
-        float reloadTimer = 0f;
-
-        Debug.Log("재장전 중...");
-        
-        while (reloadTimer < weapon.reloadTime)
+        ReloadChanged?.Invoke(true, 0f);
+        float elapsed = 0f;
+        while (elapsed < weapon.reloadTime)
         {
-            reloadTimer += Time.deltaTime;
-            reloadProgress = Mathf.Clamp01(reloadTimer / weapon.reloadTime);
-            yield return null; // 한 프레임 대기
+            if (_stats != null && _stats.isDead) { CancelReload(); yield break; }
+            elapsed += TimeManager.Instance != null ? TimeManager.Instance.PlayerActionRealDeltaTime :
+                (Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f);
+            reloadProgress = weapon.reloadTime <= 0f ? 1f : Mathf.Clamp01(elapsed / weapon.reloadTime);
+            ReloadChanged?.Invoke(true, reloadProgress);
+            yield return null;
         }
-
         currentAmmo = weapon.maxAmmo;
         isReloading = false;
         reloadProgress = 0f;
-        Debug.Log("재장전 완료!");
+        _reloadRoutine = null;
+        PublishAmmo();
+        ReloadChanged?.Invoke(false, 0f);
     }
 
-    // 무기 교체 시 호출 (WeaponInventory에서 호출)
+    public void CancelReload()
+    {
+        if (_reloadRoutine != null) StopCoroutine(_reloadRoutine);
+        _reloadRoutine = null;
+        isReloading = false;
+        reloadProgress = 0f;
+        ReloadChanged?.Invoke(false, 0f);
+    }
+
     public void OnWeaponChanged(int oldIndex, int newIndex)
     {
-        savedAmmo[oldIndex] = currentAmmo;  // 이전 무기 잔탄 저장
-        StopAllCoroutines();
-        isReloading = false;
-        currentAmmo = savedAmmo[newIndex];  // 새 무기 잔탄 로드
+        if (IsFixedMode) return;
+        savedAmmo[oldIndex] = currentAmmo;
+        CancelReload();
+        WeaponData next = _inventory.weaponInventory[newIndex];
+        currentAmmo = next != null ? Mathf.Clamp(savedAmmo[newIndex], 0, next.maxAmmo) : 0;
+        PublishAmmo();
     }
 
-    // 무기 획득 시 해당 슬롯 탄약 초기화
     public void InitSlotAmmo(int slotIndex, int ammo)
     {
-        savedAmmo[slotIndex] = ammo;
+        if (slotIndex >= 0 && slotIndex < savedAmmo.Length) savedAmmo[slotIndex] = Mathf.Max(0, ammo);
     }
 
-    void RotateTowardsMouse()
+    private void PublishAmmo() => AmmoChanged?.Invoke(currentAmmo, ActiveWeapon != null ? ActiveWeapon.maxAmmo : 0);
+
+    private bool IsInputBlocked()
     {
-        if (mainCamera == null) return;
-        // 마우스 월드 좌표 구하기
-        Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        mousePos.z = 0;
-        
-        // 마우스 방향 벡터
-        Vector2 direction = (mousePos - transform.position).normalized;
-        
-        // 각도 계산 (라디안 → 도)
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        
-        // WeaponHolder 회전
-        transform.rotation = Quaternion.Euler(0, 0, angle);
-        
-        // 좌우 반전 (마우스가 왼쪽에 있을 때)
-        if (mousePos.x < transform.position.x)
-        {
-            // 총을 위아래로 뒤집기
-            weaponSprite.localScale = new Vector3(1, -1, 1);
-        }
-        else
-        {
-            weaponSprite.localScale = new Vector3(1, 1, 1);
-        }
+        if (_stats != null && _stats.isDead) return true;
+        if (TimeManager.Instance != null && (TimeManager.Instance.IsGameplayPaused || TimeManager.Instance.IsHitstopActive)) return true;
+        return GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying;
     }
-    
-    void UpdateSorting()
+
+    private void RotateTowardsMouse()
     {
-        if (mainCamera == null) return;
-        // 마우스 위치에 따라 소팅 오더 변경
-        Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        
-        if (mousePos.x < transform.position.x)
-        {
-            // 마우스가 왼쪽 → 총이 캐릭터 뒤
-            weaponRenderer.sortingOrder = sortOrderBack;
-        }
-        else
-        {
-            // 마우스가 오른쪽 → 총이 캐릭터 앞
-            weaponRenderer.sortingOrder = sortOrderFront;
-        }
+        if (_mainCamera == null || weaponSprite == null) return;
+        Vector3 mouse = _mainCamera.ScreenToWorldPoint(Input.mousePosition); mouse.z = 0f;
+        Vector2 direction = (mouse - transform.position).normalized;
+        transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        weaponSprite.localScale = mouse.x < transform.position.x ? new Vector3(1f, -1f, 1f) : Vector3.one;
     }
+
+    private void UpdateSorting()
+    {
+        if (_mainCamera == null || weaponRenderer == null) return;
+        Vector3 mouse = _mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        weaponRenderer.sortingOrder = mouse.x < transform.position.x ? sortOrderBack : sortOrderFront;
+    }
+
+    private void OnDisable() => CancelReload();
 }
-

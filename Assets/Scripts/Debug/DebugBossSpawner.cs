@@ -128,6 +128,12 @@ public class DebugBossSpawner : MonoBehaviour
     {
         DeletePlayer();
 
+        if (GameData.Instance != null)
+        {
+            GameData.Instance.hasRunPlayerData = false;
+            GameData.Instance.hasReisenCombatSnapshot = false;
+        }
+
         GameObject prefab = GetCharPrefab(_charIndex);
         if (prefab == null) { Debug.LogWarning("[Debug] 캐릭터 프리팹 없음"); return; }
 
@@ -138,6 +144,9 @@ public class DebugBossSpawner : MonoBehaviour
         if (GameData.Instance != null && characterRegistry != null
             && _charIndex < characterRegistry.entries.Length)
             GameData.Instance.selectedCharacter = characterRegistry.entries[_charIndex].characterType;
+
+        PlayerRuntimeBootstrap.EnsureAndInitialize(_spawnedPlayer,
+            GameData.Instance != null ? GameData.Instance.currentStage : 1);
 
         Debug.Log($"[Debug] 플레이어 스폰: {GetCharName(_charIndex)}");
     }

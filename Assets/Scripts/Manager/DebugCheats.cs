@@ -157,7 +157,7 @@ public class DebugCheats : MonoBehaviour
         }
 
         _invincibleMode = !_invincibleMode;
-        _pc.isInvincible = _invincibleMode;
+        _ps.SetPersistentImmunity(PlayerStats.ImmunitySource.Debug, _invincibleMode);
 
         // 무적 모드 ON이면 피격 무적 코루틴이 꺼도 계속 유지되도록
         // PlayerStats의 iFrameDuration을 극단적으로 늘리는 방식 대신
@@ -246,8 +246,8 @@ public class DebugCheats : MonoBehaviour
 
     void LateUpdate()
     {
-        if (_invincibleMode && _pc != null)
-            _pc.isInvincible = true;
+        if (_ps != null)
+            _ps.SetPersistentImmunity(PlayerStats.ImmunitySource.Debug, _invincibleMode);
 
         if (_infiniteGauge && TimeManager.Instance != null)
             TimeManager.Instance.currentGauge = TimeManager.Instance.maxGauge;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 /// <summary>
 /// 보스 처치 후 보스방 중앙에 스폰되는 포탈.
@@ -26,6 +27,16 @@ public class BossPortal : MonoBehaviour
 
     private SpriteRenderer _sr;
     private Vector3        _basePos;
+    private Action _transitionCallback;
+    private bool _transitionStarted;
+
+    public bool TransitionStarted => _transitionStarted;
+
+    public void ConfigureTransition(Action transitionCallback)
+    {
+        _transitionCallback = transitionCallback;
+        _transitionStarted = false;
+    }
 
     void Awake()
     {
@@ -70,9 +81,16 @@ public class BossPortal : MonoBehaviour
     // ── 플레이어 접촉 → 다음 스테이지 ───────────────────
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
+        if (_transitionStarted || other == null) return;
+        Transform playerRoot = other.GetComponentInParent<PlayerController>()?.transform ?? other.transform.root;
+        if (!other.CompareTag("Player") && (playerRoot == null || !playerRoot.CompareTag("Player"))) return;
+
+        _transitionStarted = true;
 
         Debug.Log("[BossPortal] 플레이어가 포탈에 진입 — 다음 스테이지로 이동");
-        StageManager.Instance?.LoadNextStage();
+        if (_transitionCallback != null)
+            _transitionCallback.Invoke();
+        else
+            StageManager.Instance?.LoadNextStage();
     }
 }

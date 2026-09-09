@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Rendering.Universal;
+using System.Collections.Generic;
 
 /// <summary>
 /// 루미아 「어둠의 요괴」
@@ -104,6 +105,7 @@ public class Boss_Rumia : Boss
 
     private bool isPhase2Normal = false;
     private BossBGMController bgm;
+    private readonly List<GameObject> _ownedRainObjects = new();
 
     protected override void Start()
     {
@@ -341,16 +343,20 @@ public class Boss_Rumia : Boss
     {
         GameObject warning = null;
         if (warningCirclePrefab != null)
+        {
             warning = Instantiate(warningCirclePrefab, pos, Quaternion.identity);
+            _ownedRainObjects.Add(warning);
+        }
 
         yield return new WaitForSeconds(rainWarningTime);
-        if (warning != null) Destroy(warning);
+        ReleaseOwnedRainObject(warning);
         if (isDead) yield break;
 
         if (darkBulletPrefab != null)
         {
             Vector2    spawnPos = pos + Vector2.up * rainFallHeight;
             GameObject bullet   = Instantiate(darkBulletPrefab, spawnPos, Quaternion.identity);
+            _ownedRainObjects.Add(bullet);
             bullet.transform.localScale = Vector3.one * rainBulletScale;
 
             if (bullet.TryGetComponent<Rigidbody2D>(out var rbb))
@@ -359,8 +365,22 @@ public class Boss_Rumia : Boss
                 eb.ignoreWalls = true;
 
             yield return new WaitForSeconds(rainFallHeight / rainBulletSpeed);
-            if (bullet != null) Destroy(bullet);
+            ReleaseOwnedRainObject(bullet);
         }
+    }
+
+    private void ReleaseOwnedRainObject(GameObject ownedObject)
+    {
+        if (ownedObject == null) return;
+        _ownedRainObjects.Remove(ownedObject);
+        Destroy(ownedObject);
+    }
+
+    private void DestroyOwnedRainObjects()
+    {
+        foreach (GameObject ownedObject in _ownedRainObjects)
+            if (ownedObject != null) Destroy(ownedObject);
+        _ownedRainObjects.Clear();
     }
 
     // ── 이동 ────────────────────────────────────────────────
@@ -382,16 +402,13 @@ public class Boss_Rumia : Boss
         rb.AddForce((desired - rb.linearVelocity) * 10f);
     }
 
-    // ── Die — 시야 복원 후 base.Die() ──────────────────────
-    protected override void Die()
+    protected override void StopOwnedCombatOnDeath()
     {
-        if (isDead) return;
-        isDead = true;
         bgm?.FadeOut();
-        StartCoroutine(RestoreLightThenDie());
+        DestroyOwnedRainObjects();
     }
 
-    private IEnumerator RestoreLightThenDie()
+    protected override IEnumerator OnDeathPresentation()
     {
         if (globalLight != null)
         {
@@ -407,7 +424,7 @@ public class Boss_Rumia : Boss
         }
 
         PlayerLightController.Instance?.Disable();
-        base.Die();
+        yield return base.OnDeathPresentation();
     }
 
     // ── 탄막 발사 래퍼 ──────────────────────────────────────

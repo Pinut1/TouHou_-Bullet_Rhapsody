@@ -14,7 +14,7 @@ public class LootTableData : ScriptableObject
     public string tableName;
     public LootItem[] lootTable;
 
-    public ItemData GetRandomItem(int playerLuck = 0)
+    public ItemData GetRandomItem(int playerLuck = 0, bool reisenRestrictions = false)
     {
         if (lootTable == null || lootTable.Length == 0) return null;
 
@@ -26,7 +26,7 @@ public class LootTableData : ScriptableObject
             var entry = lootTable[i];
             
             // 아이템이 비어있으면 가중치 0 처리하여 뽑히지 않게 함
-            if (entry.item == null)
+            if (entry == null || !IsEligible(entry.item, reisenRestrictions))
             {
                 currentWeights[i] = 0;
                 continue;
@@ -55,6 +55,7 @@ public class LootTableData : ScriptableObject
             totalWeight += finalWeight;
         }
 
+        if (totalWeight <= 0) return null;
         int roll = Random.Range(0, totalWeight);
         int cumulative = 0;
 
@@ -67,5 +68,29 @@ public class LootTableData : ScriptableObject
             }
         }
         return null;
+    }
+
+    public bool HasEligibleItems(bool reisenRestrictions)
+    {
+        if (lootTable == null) return false;
+        foreach (LootItem entry in lootTable)
+            if (entry != null && IsEligible(entry.item, reisenRestrictions)) return true;
+        return false;
+    }
+
+    public static bool IsEligible(ItemData item, bool reisenRestrictions)
+    {
+        if (item == null) return false;
+        if (!reisenRestrictions) return true;
+        return item.itemType != ItemData.ItemType.Weapon &&
+               item.itemType != ItemData.ItemType.Key &&
+               item.itemType != ItemData.ItemType.Exp;
+    }
+
+    public static bool IsReisenPlayer(GameObject player)
+    {
+        PlayerRuntimeBootstrap bootstrap = player != null ? player.GetComponent<PlayerRuntimeBootstrap>() : null;
+        if (bootstrap != null && bootstrap.IsInitialized) return bootstrap.IsReisen;
+        return GameData.Instance == null || GameData.Instance.selectedCharacter == GameData.CharacterType.Reisen;
     }
 }

@@ -3,76 +3,70 @@ using UnityEngine.UI;
 
 public class WeaponSlotUI : MonoBehaviour
 {
-    [Header("References")]
     public WeaponInventory weaponInventory;
-
-    [Header("Slot Images")]
-    public Image[] slotImages = new Image[3];      // 3칸 무기 아이콘
-    public Image[] slotBorders = new Image[3];     // 3칸 테두리
-
-    [Header("Settings")]
-    public Sprite emptySlotSprite;                 // 빈 슬롯 아이콘
-    public Color selectedColor = Color.yellow;     // 선택된 테두리 색
-    public Color normalColor = Color.gray;         // 일반 테두리 색
-    public float selectedScale = 1.15f;            // 선택 시 확대
-
-    private int lastIndex = -1;
-
-    void Start()
+    public Image[] slotImages = new Image[3];
+    public Image[] slotBorders = new Image[3];
+    public Sprite emptySlotSprite;
+    public Color selectedColor = Color.yellow, normalColor = Color.gray;
+    public float selectedScale = 1.15f;
+    private int _lastIndex = -1;
+    private CanvasGroup _visibility;
+    private void Awake()
     {
-        GameObject player = GameObject.FindWithTag("Player");
-        if (player != null)
-            weaponInventory = player.GetComponent<WeaponInventory>();
+        _visibility = GetComponent<CanvasGroup>();
+        if (_visibility == null) _visibility = gameObject.AddComponent<CanvasGroup>();
     }
-
-    void Update()
+    private void OnEnable()
     {
-        if (weaponInventory == null)
-        {
-            GameObject player = GameObject.FindWithTag("Player");
-            if (player != null) weaponInventory = player.GetComponent<WeaponInventory>();
-            return;
-        }
-
-        UpdateSlotIcons();
-        UpdateSelection();
+        PlayerRuntimeBootstrap.PlayerReady += Bind;
+        PlayerRuntimeBootstrap.PlayerUnavailable += Unbind;
+        PlayerRuntimeBootstrap existing = FindFirstObjectByType<PlayerRuntimeBootstrap>();
+        if (existing != null && existing.IsInitialized) Bind(existing);
     }
-
-    void UpdateSlotIcons()
+    private void OnDisable()
     {
+        PlayerRuntimeBootstrap.PlayerReady -= Bind;
+        PlayerRuntimeBootstrap.PlayerUnavailable -= Unbind;
+    }
+    private void Bind(PlayerRuntimeBootstrap player)
+    {
+        weaponInventory = player.GetComponent<WeaponInventory>();
+        _lastIndex = -1;
+        SetVisible(!player.IsReisen);
+    }
+    private void Unbind(PlayerRuntimeBootstrap player)
+    {
+        if (weaponInventory == null || weaponInventory.gameObject != player.gameObject) return;
+        weaponInventory = null;
+        _lastIndex = -1;
+        SetVisible(false);
+    }
+    private void SetVisible(bool visible)
+    {
+        if (_visibility == null) _visibility = GetComponent<CanvasGroup>();
+        if (_visibility == null) _visibility = gameObject.AddComponent<CanvasGroup>();
+        _visibility.alpha = visible ? 1f : 0f;
+        _visibility.interactable = visible;
+        _visibility.blocksRaycasts = visible;
+    }
+    private void Update()
+    {
+        if (weaponInventory == null) return;
         for (int i = 0; i < 3; i++)
         {
-            if (weaponInventory.weaponInventory[i] != null)
-            {
-                slotImages[i].sprite = weaponInventory.weaponInventory[i].weaponIcon;
-                slotImages[i].color = Color.white;
-            }
-            else
-            {
-                slotImages[i].sprite = emptySlotSprite;
-                slotImages[i].color = new Color(1, 1, 1, 0.3f);  // 반투명
-            }
+            if (slotImages == null || i >= slotImages.Length || slotImages[i] == null) continue;
+            WeaponData weapon = weaponInventory.weaponInventory[i];
+            slotImages[i].sprite = weapon != null ? weapon.weaponIcon : emptySlotSprite;
+            slotImages[i].color = weapon != null ? Color.white : new Color(1f, 1f, 1f, 0.3f);
         }
-    }
-
-    void UpdateSelection()
-    {
         int current = weaponInventory.currentWeaponIndex;
-        if (current == lastIndex) return;  // 변화 없으면 스킵
-        lastIndex = current;
-
+        if (current == _lastIndex) return;
+        _lastIndex = current;
         for (int i = 0; i < 3; i++)
         {
-            bool isSelected = (i == current);
-
-            // 테두리 색상
-            if (slotBorders[i] != null)
-                slotBorders[i].color = isSelected ? selectedColor : normalColor;
-
-            // 선택 슬롯 확대
-            slotImages[i].transform.localScale = isSelected
-                ? Vector3.one * selectedScale
-                : Vector3.one;
+            bool selected = i == current;
+            if (slotBorders != null && i < slotBorders.Length && slotBorders[i] != null) slotBorders[i].color = selected ? selectedColor : normalColor;
+            if (slotImages != null && i < slotImages.Length && slotImages[i] != null) slotImages[i].transform.localScale = selected ? Vector3.one * selectedScale : Vector3.one;
         }
     }
 }

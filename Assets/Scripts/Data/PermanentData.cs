@@ -25,10 +25,14 @@ public static class PermanentData
     private static int _activeSlot = 0;
 
     /// <summary>현재 활성 슬롯 인덱스 (0~2)</summary>
-    public static int ActiveSlot => _activeSlot;
+    public static int ActiveSlot => ValidationRuntimeContext.IsActive ? 0 : _activeSlot;
 
     /// <summary>슬롯 선택 시 SaveSlotManager에서 호출</summary>
-    public static void SetSlot(int slot) => _activeSlot = Mathf.Clamp(slot, 0, 2);
+    public static void SetSlot(int slot)
+    {
+        if (ValidationRuntimeContext.IsActive) return;
+        _activeSlot = Mathf.Clamp(slot, 0, 2);
+    }
 
     // ─────────────────────────────────────────────
     //  PlayerPrefs 키 (슬롯 prefix 포함)
@@ -78,6 +82,7 @@ public static class PermanentData
     // ─────────────────────────────────────────────
     public static bool PurchaseUpgrade(UpgradeType type)
     {
+        if (ValidationRuntimeContext.IsActive) return false;
         int currentLevel = GetUpgrade(type);
         if (currentLevel >= MaxUpgradeLevel)
         {
@@ -122,6 +127,7 @@ public static class PermanentData
     // ─────────────────────────────────────────────
     public static void ResetAll()
     {
+        if (ValidationRuntimeContext.IsActive) return;
         DeleteSecure(KEY_SHARDS);
         DeleteSecure(KEY_HP_UPGRADE);
         DeleteSecure(KEY_GAUGE_UPGRADE);
@@ -133,6 +139,7 @@ public static class PermanentData
     /// <summary>특정 슬롯만 초기화 (슬롯 삭제 시 SaveSlotManager에서 호출)</summary>
     public static void ResetSlot(int slot)
     {
+        if (ValidationRuntimeContext.IsActive) return;
         int prev = _activeSlot;
         SetSlot(slot);
         DeleteSecure(KEY_SHARDS);
@@ -147,6 +154,7 @@ public static class PermanentData
     /// <summary>슬롯 전환 없이 특정 슬롯의 Shards만 조회 (슬롯 UI 표시용)</summary>
     public static int PeekShards(int slot)
     {
+        if (ValidationRuntimeContext.IsActive) return 0;
         int prev = _activeSlot;
         SetSlot(slot);
         int value = LoadShards();
@@ -162,6 +170,7 @@ public static class PermanentData
     // ─────────────────────────────────────────────
     private static void SecureSetInt(string key, int value)
     {
+        if (ValidationRuntimeContext.IsActive) return;
         string hash = ComputeHash(value.ToString() + SECRET);
         PlayerPrefs.SetInt(key, value);
         PlayerPrefs.SetString(key + "_hash", hash);
@@ -170,6 +179,7 @@ public static class PermanentData
 
     private static int SecureGetInt(string key, int defaultValue)
     {
+        if (ValidationRuntimeContext.IsActive) return defaultValue;
         // 저장된 값이 없으면 기본값 반환 (첫 실행)
         if (!PlayerPrefs.HasKey(key))
             return defaultValue;
@@ -190,6 +200,7 @@ public static class PermanentData
 
     private static void DeleteSecure(string key)
     {
+        if (ValidationRuntimeContext.IsActive) return;
         PlayerPrefs.DeleteKey(key);
         PlayerPrefs.DeleteKey(key + "_hash");
     }

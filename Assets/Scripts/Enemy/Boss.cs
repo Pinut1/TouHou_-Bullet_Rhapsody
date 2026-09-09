@@ -77,17 +77,40 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
 
     // BossRegistry.BossEntry에서 주입받을 JSON 파일명 (확장자 제외)
     private string _dialogueKey;
+    private bool _skipValidationDialogue;
+
+    public void SetValidationDialogueSkipped(bool skip)
+    {
+        _skipValidationDialogue = ValidationRuntimeContext.IsActive && skip;
+    }
+
+    // Workshop cancellation is not a kill: no score, reward, death event or presentation.
+    public void CancelValidationEncounter()
+    {
+        if (!ValidationRuntimeContext.IsActive || gameObject.scene.name != ValidationRuntimeContext.CombatSceneName) return;
+        StopAllCoroutines();
+        isDead = true;
+        isExecutingPattern = false;
+        isSpellActive = false;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        ClearAllBullets();
+        StopOwnedCombatOnDeath();
+    }
 
     // ─────────────────────────────────────────────
     //  이벤트
     // ─────────────────────────────────────────────
     public Action<int> OnPhaseChanged;
+    public Action      OnBossDeathStarted;
     public Action      OnBossDeath;
 
     // ─────────────────────────────────────────────
     //  프로퍼티 (외부 접근용)
     // ─────────────────────────────────────────────
     public bool IsDead          => isDead;
+    public bool IsDeathCompleted => _deathCompleted;
+    public bool DidDeathPresentationFail => _deathPresentationFailed;
+    public bool IsEntranceComplete { get; private set; }
     public bool IsSpellActive   => isSpellActive;   // BossHPBar UI용
     public int  CurrentHP       => currentHP;
     public int  CurrentSpellHP  => currentSpellHP;  // BossHPBar 스펠카드 슬라이더용
@@ -115,6 +138,8 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     // ─────────────────────────────────────────────
     private bool[]    _spellTriggered;
     private Coroutine _spellCoroutine;
+    private bool _deathCompleted;
+    private bool _deathPresentationFailed;
 
     // ─────────────────────────────────────────────
     //  탄막 추적 리스트
@@ -122,6 +147,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     //  ClearAllBullets()로 전체 소거 가능
     // ─────────────────────────────────────────────
     private readonly List<GameObject> _activeBullets = new List<GameObject>();
+    private readonly Dictionary<GameObject, uint> _activeBulletActivations = new Dictionary<GameObject, uint>();
 
     // ─────────────────────────────────────────────
     //  컴포넌트 참조
@@ -188,7 +214,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     protected GameObject FireBullet(GameObject prefab, Vector2 pos, float angle, float speed,
                                     bool pierceWalls = false, float lifetime = 8f)
     {
-        if (prefab == null) return null;
+        if (isDead || prefab == null) return null;
 
         Quaternion rot    = Quaternion.Euler(0, 0, angle);
         GameObject bullet = BulletPool.Instance.Get(prefab, pos, rot);
@@ -205,6 +231,8 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
             Destroy(bullet, lifetime); // EnemyBullet 없는 프리팹 대비 fallback
 
         _activeBullets.Add(bullet);
+        if (bullet.TryGetComponent<EnemyBullet>(out var trackedBullet))
+            _activeBulletActivations[bullet] = trackedBullet.ActivationId;
         return bullet;
     }
 
@@ -218,17 +246,17 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         {
             if (b == null) continue;
             if (b.TryGetComponent<EnemyBullet>(out var eb))
-                eb.ReturnToPool();
+            {
+                if (_activeBulletActivations.TryGetValue(b, out uint activation) && eb.ActivationId == activation)
+                    eb.ReturnToPool();
+            }
             else
                 Destroy(b);
         }
         _activeBullets.Clear();
+        _activeBulletActivations.Clear();
 
         // FireBullet()을 거치지 않고 발사된 탄 안전망 (활성 오브젝트만 검색됨)
-        var allBullets = FindObjectsByType<EnemyBullet>(FindObjectsSortMode.None);
-        foreach (var eb in allBullets)
-            if (eb != null) eb.ReturnToPool();
-
         DevLog.Log("[Boss] 탄막 전체 소거 완료");
     }
 
@@ -418,29 +446,126 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     // ─────────────────────────────────────────────
     //  Die
     // ─────────────────────────────────────────────
-    protected virtual void Die()
+    protected void Die()
     {
         if (isDead) return;
         isDead = true;
+        isExecutingPattern = false;
+        isSpellActive = false;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
         StopAllCoroutines();
 
-        // 사망 시 탄막 소거
         ClearAllBullets();
+        OnBossDeathStarted?.Invoke();
 
-        int score = bossData != null ? bossData.scoreValue : 50;
-        GameData.Instance?.AddEnemyKill(score);
-        GameData.Instance?.AddBossDefeat();
+        try
+        {
+            StopOwnedCombatOnDeath();
+        }
+        catch (Exception exception)
+        {
+            FailDeathPresentation(exception);
+            return;
+        }
 
         StartCoroutine(DieSequence());
     }
 
     private IEnumerator DieSequence()
     {
-        if (_defeatLines != null && _defeatLines.Length > 0 && DialogueSystem.Instance != null)
-            yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_defeatLines));
+        bool completed = true;
+        yield return RunPresentationSafely(OnDeathPresentation(), exception =>
+        {
+            completed = false;
+            FailDeathPresentation(exception);
+        });
 
-        OnBossDeath?.Invoke();
+        if (!completed || _deathPresentationFailed) yield break;
+
+        int score = bossData != null ? bossData.scoreValue : 50;
+        GameData.Instance?.AddEnemyKill(score);
+        GameData.Instance?.AddBossDefeat();
+
+        _deathCompleted = true;
+        InvokeBossDeathSafely();
         Destroy(gameObject, 0.5f);
+    }
+
+    /// <summary>Derived bosses synchronously release owned hazards/summons here.</summary>
+    protected virtual void StopOwnedCombatOnDeath() { }
+
+    /// <summary>Derived bosses may prepend presentation, then yield base for defeat dialogue.</summary>
+    protected virtual IEnumerator OnDeathPresentation()
+    {
+        if (_skipValidationDialogue && ValidationRuntimeContext.IsActive) yield break;
+        if (_defeatLines != null && _defeatLines.Length > 0 && DialogueSystem.Instance != null)
+            yield return DialogueSystem.Instance.PlayDialogue(_defeatLines);
+    }
+
+    private IEnumerator RunPresentationSafely(IEnumerator root, Action<Exception> onError)
+    {
+        if (root == null) yield break;
+        var stack = new Stack<IEnumerator>();
+        stack.Push(root);
+        while (stack.Count > 0)
+        {
+            IEnumerator current = stack.Peek();
+            bool advanced;
+            object yielded = null;
+            try
+            {
+                advanced = current.MoveNext();
+                if (advanced) yielded = current.Current;
+            }
+            catch (Exception exception)
+            {
+                onError?.Invoke(exception);
+                yield break;
+            }
+
+            if (!advanced)
+            {
+                (current as IDisposable)?.Dispose();
+                stack.Pop();
+            }
+            else if (yielded is IEnumerator nested)
+            {
+                stack.Push(nested);
+            }
+            else
+            {
+                yield return yielded;
+            }
+        }
+    }
+
+    private void FailDeathPresentation(Exception exception)
+    {
+        _deathPresentationFailed = true;
+        DialogueSystem.Instance?.CancelCurrentConversation();
+        GameDirector.Instance?.CancelCurrentCutscene();
+        Debug.LogException(exception, this);
+        Debug.LogError("[Boss] 사망 연출 실패 — 클리어 이벤트를 보내지 않았습니다.", this);
+    }
+
+    private void InvokeBossDeathSafely()
+    {
+        Delegate[] subscribers = OnBossDeath?.GetInvocationList();
+        if (subscribers == null) return;
+        foreach (Delegate subscriber in subscribers)
+        {
+            try { ((Action)subscriber).Invoke(); }
+            catch (Exception exception) { Debug.LogException(exception, this); }
+        }
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (isDead && !_deathCompleted)
+        {
+            DialogueSystem.Instance?.CancelCurrentConversation();
+            GameDirector.Instance?.CancelCurrentCutscene();
+        }
     }
 
     // ─────────────────────────────────────────────
@@ -480,21 +605,25 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     {
         yield return StartCoroutine(EntranceSequence());
 
-        if (DialogueSystem.Instance == null)
+        DialogueSystem dialogue = DialogueSystem.Instance;
+        if (dialogue == null || (_skipValidationDialogue && ValidationRuntimeContext.IsActive))
+        {
+            IsEntranceComplete = true;
             yield break;
+        }
 
         if (!string.IsNullOrEmpty(_dialogueKey))
         {
             string characterKey = GameData.Instance != null
                 ? GameData.Instance.selectedCharacter.ToString().ToLowerInvariant()
                 : "default";
-            yield return StartCoroutine(
-                DialogueSystem.Instance.PlayDialogueFromJson(_dialogueKey, characterKey));
+            yield return dialogue.PlayDialogueFromJson(_dialogueKey, characterKey);
         }
         else if (_entranceLines != null && _entranceLines.Length > 0)
         {
-            yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_entranceLines));
+            yield return dialogue.PlayDialogue(_entranceLines);
         }
+        IsEntranceComplete = true;
     }
 
     protected virtual IEnumerator EntranceSequence()

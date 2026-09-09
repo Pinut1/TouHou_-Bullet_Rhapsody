@@ -29,10 +29,13 @@ public class ItemPickup : MonoBehaviour
 
         if(triggerInfo.CompareTag("Player"))    
         {
+            if (itemData == null || !LootTableData.IsEligible(itemData, LootTableData.IsReisenPlayer(triggerInfo.gameObject)))
+                return;
+            bool consumed = true;
             if(itemData.itemType == ItemData.ItemType.Weapon)
             {
                 WeaponInventory inventory = triggerInfo.GetComponent<WeaponInventory>();
-                inventory.AddWeapon(itemData.weaponData);
+                consumed = inventory != null && inventory.AddWeapon(itemData.weaponData);
             }
             else if (itemData.itemType == ItemData.ItemType.Health)
             {
@@ -63,7 +66,7 @@ public class ItemPickup : MonoBehaviour
                 PlayerInventory inventory = triggerInfo.GetComponent<PlayerInventory>();
                 inventory.AddGold(itemData.itemValue);
             }
-            Destroy(gameObject);
+            if (consumed) Destroy(gameObject);
         }
     }
 }

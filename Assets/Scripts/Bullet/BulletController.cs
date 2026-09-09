@@ -32,6 +32,13 @@ public class BulletController : MonoBehaviour
         if (other.CompareTag("Player")) return;
         if (other.CompareTag("Bullet")) return;
 
+        // Tactical cover must stop player shots before generic damage or outer-wall handling.
+        if (other.GetComponentInParent<CoverObstacle>() != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         // 적, 보스, 항아리 등 IDamageable을 상속받은 모든 객체에 데미지!
         if (other.TryGetComponent<IDamageable>(out IDamageable target))
         {

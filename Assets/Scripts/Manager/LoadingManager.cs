@@ -44,6 +44,8 @@ public class LoadingManager : MonoBehaviour
     private const string KEY_IMG_IDX = "LoadingImageIndex";
 
     private bool _mapReady = false;
+    private bool _isValidationLoad;
+    private ValidationRuntimeContext.LoadingRequest _validationRequest;
 
     // ─────────────────────────────────────────────
     //  Awake / Start
@@ -60,8 +62,13 @@ public class LoadingManager : MonoBehaviour
 
     private void Start()
     {
-        string targetScene = PlayerPrefs.GetString(KEY_TARGET, "MainMenuScene");
-        int    imgIndex    = PlayerPrefs.GetInt(KEY_IMG_IDX, -1);
+        _isValidationLoad = ValidationRuntimeContext.TryGetLoadingRequest(out _validationRequest);
+        string targetScene = _isValidationLoad
+            ? _validationRequest.TargetScene
+            : PlayerPrefs.GetString(KEY_TARGET, "MainMenuScene");
+        int imgIndex = _isValidationLoad
+            ? _validationRequest.LoadingImageIndex
+            : PlayerPrefs.GetInt(KEY_IMG_IDX, -1);
 
         Sprite sprite = PickSprite(imgIndex);
         if (loadingImage != null && sprite != null)
@@ -80,37 +87,63 @@ public class LoadingManager : MonoBehaviour
         yield return StartCoroutine(Fade(0f, 1f, fadeInTime));
 
         // 2. 비동기 씬 로딩 (아직 활성화 안 함)
-        AsyncOperation op = SceneManager.LoadSceneAsync(targetScene);
+        AsyncOperation op = LoadTargetAsync(targetScene);
+        if (op == null)
+        {
+            Debug.LogError($"[LoadingManager] 씬 로드 요청을 시작하지 못했습니다: {targetScene}");
+            yield break;
+        }
         op.allowSceneActivation = false;
 
         // 3. 최소 holdTime 대기 + 씬 준비 완료 대기
         float elapsed = 0f;
         while (elapsed < holdTime || op.progress < 0.9f)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
 
         // 4. 씬 활성화 (화면은 아직 검은 상태 유지)
         _mapReady = false;
-        TilemapPainter.OnMapReady += HandleMapReady;
+        if (!_isValidationLoad) TilemapPainter.OnMapReady += HandleMapReady;
         op.allowSceneActivation = true;
 
-        // 5. 맵 생성 완료 or 타임아웃 대기
+        // 5. 검증 씬은 명시적 ready 신호, 기존 씬은 맵 완료/타임아웃을 기다립니다.
         float waitTimer = 0f;
-        while (!_mapReady && waitTimer < fallbackTimeout)
+        while ((_isValidationLoad
+                    ? !ValidationRuntimeContext.IsSceneReady(_validationRequest)
+                    : !_mapReady) && waitTimer < fallbackTimeout)
         {
-            waitTimer += Time.deltaTime;
+            waitTimer += Time.unscaledDeltaTime;
             yield return null;
         }
 
-        TilemapPainter.OnMapReady -= HandleMapReady;
+        if (!_isValidationLoad) TilemapPainter.OnMapReady -= HandleMapReady;
+        if (_isValidationLoad && !ValidationRuntimeContext.IsSceneReady(_validationRequest))
+        {
+            Debug.LogError($"[LoadingManager] 검증 씬 ready 신호 시간 초과: {_validationRequest.TargetScene}");
+            yield break;
+        }
 
         // 6. 페이드 아웃 (검은 화면 → 투명)
         yield return StartCoroutine(Fade(1f, 0f, fadeOutTime));
 
         // 7. 자기 자신 제거
+        if (_isValidationLoad) ValidationRuntimeContext.CompleteLoadingRequest(_validationRequest);
         Destroy(gameObject);
+    }
+
+    private AsyncOperation LoadTargetAsync(string targetScene)
+    {
+#if UNITY_EDITOR
+        if (_isValidationLoad)
+        {
+            string path = $"Assets/Scenes/{targetScene}.unity";
+            return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                path, new LoadSceneParameters(LoadSceneMode.Single));
+        }
+#endif
+        return SceneManager.LoadSceneAsync(targetScene);
     }
 
     private void HandleMapReady() => _mapReady = true;
@@ -123,7 +156,7 @@ public class LoadingManager : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             SetAlpha(Mathf.Lerp(from, to, Mathf.Clamp01(elapsed / duration)));
             yield return null;
         }

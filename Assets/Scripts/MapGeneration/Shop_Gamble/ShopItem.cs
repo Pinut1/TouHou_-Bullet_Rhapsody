@@ -64,6 +64,9 @@ public class ShopItem : MonoBehaviour
         }
         if (_inventory == null || _itemData == null) return;
 
+        if (!LootTableData.IsEligible(_itemData, LootTableData.IsReisenPlayer(_playerGO)))
+            return;
+
         if (!_inventory.TrySpendGold(_price))
         {
             ShopUIManager.Instance?.ShowDialogue(ShopDialogueType.NoGold);

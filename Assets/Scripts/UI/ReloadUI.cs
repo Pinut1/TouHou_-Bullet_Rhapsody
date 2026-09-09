@@ -3,43 +3,25 @@ using UnityEngine.UI;
 
 public class ReloadUI : MonoBehaviour
 {
-    [Header("References")]
     public WeaponController weaponController;
     public GameObject reloadGaugeObj;
     public Image fillImage;
-
-    [Header("Reload Frames")]
     public Sprite[] reloadFrames;
-
-    void Start()
+    private void OnEnable()
     {
-        reloadGaugeObj.SetActive(false);
+        PlayerRuntimeBootstrap.PlayerReady += Bind;
+        PlayerRuntimeBootstrap existing = FindFirstObjectByType<PlayerRuntimeBootstrap>();
+        if (existing != null && existing.IsInitialized) Bind(existing);
     }
-
-    void Update()
+    private void OnDisable() => PlayerRuntimeBootstrap.PlayerReady -= Bind;
+    private void Bind(PlayerRuntimeBootstrap player) => weaponController = player.GetComponentInChildren<WeaponController>(true);
+    private void Start() { if (reloadGaugeObj != null) reloadGaugeObj.SetActive(false); }
+    private void Update()
     {
-        if (weaponController == null) return;
-
-        if (weaponController.isReloading)
-        {
-            reloadGaugeObj.SetActive(true);
-            UpdateFrame();
-        }
-        else
-        {
-            reloadGaugeObj.SetActive(false);
-        }
-    }
-
-    void UpdateFrame()
-    {
-        if (fillImage == null || reloadFrames == null || reloadFrames.Length == 0) return;
-
-        int index = Mathf.Clamp(
-            Mathf.FloorToInt(weaponController.reloadProgress * reloadFrames.Length),
-            0, reloadFrames.Length - 1
-        );
-
+        bool active = weaponController != null && weaponController.isReloading;
+        if (reloadGaugeObj != null) reloadGaugeObj.SetActive(active);
+        if (!active || fillImage == null || reloadFrames == null || reloadFrames.Length == 0) return;
+        int index = Mathf.Clamp(Mathf.FloorToInt(weaponController.reloadProgress * reloadFrames.Length), 0, reloadFrames.Length - 1);
         fillImage.sprite = reloadFrames[index];
     }
 }

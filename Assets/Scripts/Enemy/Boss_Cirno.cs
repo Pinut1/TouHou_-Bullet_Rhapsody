@@ -155,7 +155,43 @@ public class Boss_Cirno : Boss
     private Animator  anim;
     private BossBGMController bgm;
 
-    private readonly List<GameObject> spawnedObjects = new List<GameObject>();
+    private readonly List<SpawnedObjectHandle> spawnedObjects = new List<SpawnedObjectHandle>();
+
+    private readonly struct SpawnedObjectHandle
+    {
+        public readonly GameObject Object;
+        public readonly EnemyBullet Bullet;
+        public readonly uint ActivationId;
+
+        public SpawnedObjectHandle(GameObject obj)
+        {
+            Object = obj;
+            Bullet = obj != null ? obj.GetComponent<EnemyBullet>() : null;
+            ActivationId = Bullet != null ? Bullet.ActivationId : 0;
+        }
+
+        public bool IsCurrent => Object != null &&
+            (Bullet == null || (Object.activeInHierarchy && Bullet.ActivationId == ActivationId));
+    }
+
+    private readonly struct PatternBulletHandle
+    {
+        public readonly EnemyBullet Bullet;
+        public readonly Rigidbody2D Body;
+        public readonly uint ActivationId;
+        public readonly float Angle;
+
+        public PatternBulletHandle(GameObject obj, float angle)
+        {
+            Bullet = obj != null ? obj.GetComponent<EnemyBullet>() : null;
+            Body = obj != null ? obj.GetComponent<Rigidbody2D>() : null;
+            ActivationId = Bullet != null ? Bullet.ActivationId : 0;
+            Angle = angle;
+        }
+
+        public bool IsCurrent => Body != null && Body.gameObject.activeInHierarchy &&
+            (Bullet == null || Bullet.ActivationId == ActivationId);
+    }
 
     // ─────────────────────────────────────────────
     //  Start
@@ -264,7 +300,7 @@ public class Boss_Cirno : Boss
         if (!isSpellActive) yield break;
 
         // 1. 동심원 3레이어 발사 — 각도와 속도 기록
-        var bullets = new List<(Rigidbody2D rb, float angle, float speed)>();
+        var bullets = new List<PatternBulletHandle>();
 
         for (int layer = 0; layer < novaLayers; layer++)
         {
@@ -276,8 +312,7 @@ public class Boss_Cirno : Boss
                 float speed = novaBaseSpeed + (layer * novaSpeedPerLayer);
 
                 GameObject b = FireIcePiercing(angle, speed); // 동심원 형태 유지
-                if (b != null && b.TryGetComponent<Rigidbody2D>(out var brb))
-                    bullets.Add((brb, angle, speed));
+                if (b != null) bullets.Add(new PatternBulletHandle(b, angle));
             }
             yield return new WaitForSeconds(novaLayerDelay);
         }
@@ -287,8 +322,8 @@ public class Boss_Cirno : Boss
         if (!isSpellActive || isDead) yield break;
 
         // 3. 탄 정지
-        foreach (var (brb, _, _) in bullets)
-            if (brb != null) brb.linearVelocity = Vector2.zero;
+        foreach (PatternBulletHandle bullet in bullets)
+            if (bullet.IsCurrent) bullet.Body.linearVelocity = Vector2.zero;
 
         yield return new WaitForSeconds(novaFrozenDuration);
         if (!isSpellActive || isDead) yield break;
@@ -299,12 +334,12 @@ public class Boss_Cirno : Boss
         {
             if (!isSpellActive || isDead) yield break;
 
-            foreach (var (brb, angle, _) in bullets)
+            foreach (PatternBulletHandle bullet in bullets)
             {
-                if (brb == null) continue;
+                if (!bullet.IsCurrent) continue;
                 // 발사 방향 반대 = 치르노 방향으로 수렴
-                Vector2 returnDir = -(Quaternion.Euler(0, 0, angle) * Vector2.right);
-                brb.linearVelocity = returnDir * novaReturnSpeed;
+                Vector2 returnDir = -(Quaternion.Euler(0, 0, bullet.Angle) * Vector2.right);
+                bullet.Body.linearVelocity = returnDir * novaReturnSpeed;
             }
 
             elapsed += Time.deltaTime;
@@ -312,8 +347,8 @@ public class Boss_Cirno : Boss
         }
 
         // 5. 수렴된 탄 제거 (치르노 근처에 도달한 탄)
-        foreach (var (brb, _, _) in bullets)
-            if (brb != null) Destroy(brb.gameObject);
+        foreach (PatternBulletHandle bullet in bullets)
+            ReleasePatternBullet(bullet);
         bullets.Clear();
 
         // 6. 잠깐 멈춤 (플레이어 DPS 타이밍)
@@ -346,14 +381,13 @@ public class Boss_Cirno : Boss
         if (!isSpellActive) yield break;
 
         // 1. 링 발사 — 균등 간격 원형
-        var ringBullets = new List<(Rigidbody2D rb, float angle)>();
+        var ringBullets = new List<PatternBulletHandle>();
 
         for (int i = 0; i < ringBulletCount; i++)
         {
             float angle = i * (360f / ringBulletCount);
             GameObject b = FireIcePiercing(angle, ringSpeed); // 링 형태 유지
-            if (b != null && b.TryGetComponent<Rigidbody2D>(out var brb))
-                ringBullets.Add((brb, angle));
+            if (b != null) ringBullets.Add(new PatternBulletHandle(b, angle));
         }
 
         // 2. 링이 퍼지는 동안 대기
@@ -361,8 +395,8 @@ public class Boss_Cirno : Boss
         if (!isSpellActive || isDead) yield break;
 
         // 3. 링 정지
-        foreach (var (brb, _) in ringBullets)
-            if (brb != null) brb.linearVelocity = Vector2.zero;
+        foreach (PatternBulletHandle bullet in ringBullets)
+            if (bullet.IsCurrent) bullet.Body.linearVelocity = Vector2.zero;
 
         yield return new WaitForSeconds(ringFreezeWait);
         if (!isSpellActive || isDead) yield break;
@@ -373,11 +407,11 @@ public class Boss_Cirno : Boss
         {
             if (!isSpellActive || isDead) yield break;
 
-            foreach (var (brb, angle) in ringBullets)
+            foreach (PatternBulletHandle bullet in ringBullets)
             {
-                if (brb == null) continue;
-                Vector2 returnDir = -(Quaternion.Euler(0, 0, angle) * Vector2.right);
-                brb.linearVelocity = returnDir * ringReturnSpeed;
+                if (!bullet.IsCurrent) continue;
+                Vector2 returnDir = -(Quaternion.Euler(0, 0, bullet.Angle) * Vector2.right);
+                bullet.Body.linearVelocity = returnDir * ringReturnSpeed;
             }
 
             elapsed += Time.deltaTime;
@@ -385,8 +419,8 @@ public class Boss_Cirno : Boss
         }
 
         // 5. 수렴된 탄 제거
-        foreach (var (brb, _) in ringBullets)
-            if (brb != null) Destroy(brb.gameObject);
+        foreach (PatternBulletHandle bullet in ringBullets)
+            ReleasePatternBullet(bullet);
         ringBullets.Clear();
 
         // 6. 잠깐 멈춤 (DPS 타이밍)
@@ -501,8 +535,7 @@ public class Boss_Cirno : Boss
         }
 
         yield return new WaitForSeconds(icicleRainWarningTime);
-        Untrack(warning);
-        if (warning != null) Destroy(warning);
+        ReleaseTracked(warning);
         if (isDead) yield break;
 
         if (iceBulletPrefab != null)
@@ -520,8 +553,7 @@ public class Boss_Cirno : Boss
             float fallTime = icicleRainFallHeight / icicleRainFallSpeed;
             yield return new WaitForSeconds(fallTime);
 
-            Untrack(icicle);
-            if (icicle != null) Destroy(icicle);
+            ReleaseTracked(icicle);
 
             if (slowPuddlePrefab != null)
             {
@@ -557,8 +589,7 @@ public class Boss_Cirno : Boss
         }
 
         yield return new WaitForSeconds(icicleWarningTime);
-        Untrack(warning);
-        if (warning != null) Destroy(warning);
+        ReleaseTracked(warning);
         if (isDead) yield break;
 
         if (iceBulletPrefab != null)
@@ -576,8 +607,7 @@ public class Boss_Cirno : Boss
             float fallTime = icicleFallHeight / icicleFallSpeed;
             yield return new WaitForSeconds(fallTime);
 
-            Untrack(icicle);
-            if (icicle != null) Destroy(icicle);
+            ReleaseTracked(icicle);
 
             if (slowPuddlePrefab != null)
             {
@@ -711,22 +741,17 @@ public class Boss_Cirno : Boss
     // ─────────────────────────────────────────────
     //  Die
     // ─────────────────────────────────────────────
-    protected override void Die()
+    protected override void StopOwnedCombatOnDeath()
     {
-        if (isDead) return;
-
         if (icicleRainCoroutine != null) StopCoroutine(icicleRainCoroutine);
         CleanupSpawnedObjects();
-        rb.linearVelocity = Vector2.zero;
-
         bgm?.FadeOut();
-        base.Die();
     }
 
     private void CleanupSpawnedObjects()
     {
-        foreach (GameObject obj in spawnedObjects)
-            if (obj != null) Destroy(obj);
+        foreach (SpawnedObjectHandle handle in spawnedObjects)
+            ReleaseHandle(handle);
         spawnedObjects.Clear();
     }
 
@@ -750,8 +775,40 @@ public class Boss_Cirno : Boss
         return next;
     }
 
-    private void Track(GameObject obj)   { if (obj != null) spawnedObjects.Add(obj); }
-    private void Untrack(GameObject obj) { if (obj != null) spawnedObjects.Remove(obj); }
+    private void Track(GameObject obj)
+    {
+        if (obj != null) spawnedObjects.Add(new SpawnedObjectHandle(obj));
+    }
+
+    private void Untrack(GameObject obj)
+    {
+        if (obj == null) return;
+        spawnedObjects.RemoveAll(handle => handle.Object == obj);
+    }
+
+    private void ReleaseTracked(GameObject obj)
+    {
+        if (obj == null) return;
+        int index = spawnedObjects.FindIndex(handle => handle.Object == obj);
+        if (index < 0) return;
+        SpawnedObjectHandle handle = spawnedObjects[index];
+        spawnedObjects.RemoveAt(index);
+        ReleaseHandle(handle);
+    }
+
+    private static void ReleaseHandle(SpawnedObjectHandle handle)
+    {
+        if (!handle.IsCurrent) return;
+        if (handle.Bullet != null) handle.Bullet.ReturnToPool();
+        else Destroy(handle.Object);
+    }
+
+    private static void ReleasePatternBullet(PatternBulletHandle handle)
+    {
+        if (!handle.IsCurrent) return;
+        if (handle.Bullet != null) handle.Bullet.ReturnToPool();
+        else Destroy(handle.Body.gameObject);
+    }
 
     void OnDrawGizmosSelected()
     {

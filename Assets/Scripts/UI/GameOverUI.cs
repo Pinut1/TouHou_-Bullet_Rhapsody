@@ -31,6 +31,7 @@ public class GameOverUI : MonoBehaviour
     [Tooltip("SceneLoader에 넘길 로딩 이미지 인덱스 (소녀치료중 이미지)")]
     [SerializeField] private int treatmentImageIndex = 2;
     [SerializeField] private float showDelay = 1.2f;   // 사망 후 UI 등장 딜레이
+    private TimeManager.PauseHandle _pauseHandle;
 
     // ─────────────────────────────────────────────
 
@@ -48,6 +49,7 @@ public class GameOverUI : MonoBehaviour
     private void OnDisable()
     {
         PlayerStats.OnPlayerDeath -= HandlePlayerDeath;
+        ReleasePause();
     }
 
     private void HandlePlayerDeath()
@@ -81,12 +83,22 @@ public class GameOverUI : MonoBehaviour
         // 패널 표시
         if (panel != null)
             panel.SetActive(true);
+        if (TimeManager.Instance != null && _pauseHandle == null)
+            _pauseHandle = TimeManager.Instance.AcquirePause(this);
     }
 
     // ── 버튼 ─────────────────────────────────────
 
     private void OnReturn()
     {
+        ReleasePause();
+        if (ValidationRuntimeContext.IsActive)
+        {
+            SceneLoader.LoadValidation(ValidationRuntimeContext.CombatSceneName, 1, restartRun: true,
+                                       loadingImageIndex: treatmentImageIndex);
+            return;
+        }
+
         // 사망 복귀 플래그 설정 (HubManager가 에이린 대사 출력에 사용)
         PlayerPrefs.SetInt("DeathReturn", 1);
         PlayerPrefs.Save();
@@ -96,5 +108,11 @@ public class GameOverUI : MonoBehaviour
 
         // 소녀치료중 이미지 인덱스를 지정해서 EternalScene 로드
         SceneLoader.Load("EternalScene", treatmentImageIndex);
+    }
+
+    private void ReleasePause()
+    {
+        _pauseHandle?.Dispose();
+        _pauseHandle = null;
     }
 }

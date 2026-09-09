@@ -41,6 +41,8 @@ public class StageManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
+        if (GameData.Instance == null)
+            new GameObject("GameData_Runtime").AddComponent<GameData>();
     }
 
     void Start()
@@ -124,15 +126,24 @@ public class StageManager : MonoBehaviour
         }
 
         CinemachineTargetUpdater.Instance?.SetTarget(spawnedPlayer.transform);
+        PlayerRuntimeBootstrap.EnsureAndInitialize(spawnedPlayer, currentStage);
     }
 
     // ── 씬 전환 전 플레이어 상태 저장 ─────────────────────
-    void SavePlayerState()
+    public void SavePlayerState()
     {
         if (GameData.Instance == null) return;
 
         GameObject playerObj = GameObject.FindWithTag("Player");
         if (playerObj == null) return;
+
+        PlayerRuntimeBootstrap bootstrap = playerObj.GetComponent<PlayerRuntimeBootstrap>();
+        if (bootstrap != null)
+        {
+            bootstrap.SaveTo(GameData.Instance);
+            Debug.Log($"[StageManager] Player state saved by runtime bootstrap. HP:{GameData.Instance.savedHP} Gold:{GameData.Instance.savedGold}");
+            return;
+        }
 
         var stats = playerObj.GetComponent<PlayerStats>();
         var inv   = playerObj.GetComponent<PlayerInventory>();

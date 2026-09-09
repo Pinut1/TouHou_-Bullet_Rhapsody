@@ -35,7 +35,20 @@ public class PlayerLightController : MonoBehaviour
     // ─────────────────────────────────────────────
     void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(this); return; }
+        if (Instance != null && Instance != this)
+        {
+            if (ValidationRuntimeContext.IsActive && Instance.gameObject.scene != gameObject.scene)
+            {
+                PlayerLightController previous = Instance;
+                Instance = this;
+                Destroy(previous);
+            }
+            else
+            {
+                Destroy(this);
+                return;
+            }
+        }
         Instance = this;
 
         // Inspector 미연결 시 자식에서 자동 탐색

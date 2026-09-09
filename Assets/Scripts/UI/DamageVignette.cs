@@ -1,75 +1,42 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 
 public class DamageVignette : MonoBehaviour
 {
-    public Image vignetteImage;  // 풀스크린 빨간 Image
-    public float flashDuration = 0.3f;
-    public float maxAlpha = 0.4f;
-
-    private PlayerStats playerStats;
-    private int lastHP;
-    private int lastArmor;
-
-    void Start()
+    public Image vignetteImage;
+    public float flashDuration = 0.3f, maxAlpha = 0.4f;
+    private PlayerStats _stats;
+    private void OnEnable()
     {
-        playerStats = FindFirstObjectByType<PlayerStats>();
-        lastHP = playerStats.currentHP;
-        lastArmor = playerStats.currentArmor;
-
-        // 시작 시 투명
-        Color c = vignetteImage.color;
-        c.a = 0;
-        vignetteImage.color = c;
+        PlayerRuntimeBootstrap.PlayerReady += Bind;
+        PlayerRuntimeBootstrap existing = FindFirstObjectByType<PlayerRuntimeBootstrap>();
+        if (existing != null && existing.IsInitialized) Bind(existing);
+        SetAlpha(0f);
     }
-
-    void Update()
+    private void OnDisable()
     {
-        // HP나 아머가 줄었으면 플래시
-        bool tookDamage = false;
-
-        if (playerStats.currentHP < lastHP) tookDamage = true;
-        if (playerStats.currentArmor < lastArmor) tookDamage = true;
-
-        if (tookDamage)
-        {
-            StopAllCoroutines();
-            StartCoroutine(Flash());
-        }
-        lastHP = playerStats.currentHP;
-        lastArmor = playerStats.currentArmor;
+        PlayerRuntimeBootstrap.PlayerReady -= Bind;
+        if (_stats != null) _stats.DamageQueued -= TriggerFlash;
     }
-
-    IEnumerator Flash()
+    private void Bind(PlayerRuntimeBootstrap player)
     {
-        // 페이드 인
-        float half = flashDuration / 2f;
-        float timer = 0;
-        while (timer < half)
-        {
-            timer += Time.unscaledDeltaTime;
-            float alpha = Mathf.Lerp(0, maxAlpha, timer / half);
-            SetAlpha(alpha);
-            yield return null;
-        }
-
-        // 페이드 아웃
-        timer = 0;
-        while (timer < half)
-        {
-            timer += Time.unscaledDeltaTime;
-            float alpha = Mathf.Lerp(maxAlpha, 0, timer / half);
-            SetAlpha(alpha);
-            yield return null;
-        }
-        SetAlpha(0);
+        if (_stats != null) _stats.DamageQueued -= TriggerFlash;
+        _stats = player.GetComponent<PlayerStats>();
+        if (_stats != null) _stats.DamageQueued += TriggerFlash;
     }
-
-    void SetAlpha(float a)
+    private void TriggerFlash() { StopAllCoroutines(); StartCoroutine(Flash()); }
+    private IEnumerator Flash()
     {
-        Color c = vignetteImage.color;
-        c.a = a;
-        vignetteImage.color = c;
+        float half = Mathf.Max(0.01f, flashDuration * 0.5f);
+        for (float t = 0f; t < half; t += Time.unscaledDeltaTime) { SetAlpha(Mathf.Lerp(0f, maxAlpha, t / half)); yield return null; }
+        for (float t = 0f; t < half; t += Time.unscaledDeltaTime) { SetAlpha(Mathf.Lerp(maxAlpha, 0f, t / half)); yield return null; }
+        SetAlpha(0f);
+    }
+    private void SetAlpha(float value)
+    {
+        if (vignetteImage == null) vignetteImage = GetComponent<Image>();
+        if (vignetteImage == null) return;
+        Color color = vignetteImage.color; color.a = value; vignetteImage.color = color;
     }
 }

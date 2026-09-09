@@ -549,17 +549,12 @@ public class Boss_Daiyousei : Boss
     // ─────────────────────────────────────────────
     //  사망
     // ─────────────────────────────────────────────
-    protected override void Die()
+    protected override void StopOwnedCombatOnDeath()
     {
-        if (isDead) return;
-        isDead = true;
-
         DestroyList(_sc0Summons);
         DestroyList(_sc1Summons);
         DestroyList(_normalSummons);
         _bgm?.FadeOut();
-
-        base.Die();
     }
 
     // ─────────────────────────────────────────────

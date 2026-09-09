@@ -2,27 +2,25 @@ using UnityEngine;
 
 public class PlayerHitbox : MonoBehaviour
 {
-    private PlayerStats playerStats;
-    private PlayerController playerController;
+    private PlayerStats _stats;
+    private PlayerCombatKit _kit;
 
-    void Start()
+    private void Awake()
     {
-        // 부모에서 컴포넌트 가져오기
-        playerStats = GetComponentInParent<PlayerStats>();
-        playerController = GetComponentInParent<PlayerController>();
+        InitializeRuntime();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    public void InitializeRuntime()
     {
-        // 구르기 무적 중이면 무시
-        if (playerController != null && playerController.isInvincible) return;
+        _stats = GetComponentInParent<PlayerStats>();
+        _kit = GetComponentInParent<PlayerCombatKit>();
+    }
 
-        // 적 총알 피격
+    private void OnTriggerEnter2D(Collider2D other)
+    {
         EnemyBullet bullet = other.GetComponent<EnemyBullet>();
-        if (bullet != null && playerStats != null)
-        {
-            playerStats.TakeDamage(bullet.damage);
-            bullet.ReturnToPool();
-        }
+        if (bullet == null || _stats == null) return;
+        _kit?.NotifyActualHitThisFrame();
+        if (_stats.TryQueueDamage(bullet.damage)) bullet.ReturnToPool();
     }
 }

@@ -15,11 +15,6 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
-    void Start()
-    {
-        Time.timeScale = 1f;
-    }
-
     public void QuitGame()
     {
         Time.timeScale = 1f;

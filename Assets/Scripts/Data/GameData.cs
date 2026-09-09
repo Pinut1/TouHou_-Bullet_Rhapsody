@@ -50,12 +50,21 @@ public class GameData : MonoBehaviour
     [Header("플레이어 런 상태 (씬 간 이월)")]
     public bool         hasRunPlayerData  = false;
     public int          savedHP           = -1;
+    public int          savedArmor        = 0;
     public int          savedGold         = 0;
     public int          savedKeys         = 0;
     public int          savedBombs        = 0;
     public WeaponData[] savedWeaponSlots  = new WeaponData[3];
     public int[]        savedAmmoSlots    = new int[3];
     public int          savedWeaponIndex  = 0;
+    public bool         savedHasTakenDamage = false;
+
+    [Header("Reisen combat snapshot")]
+    public bool  hasReisenCombatSnapshot = false;
+    public int   savedFixedAmmo = -1;
+    public float savedGauge = 0f;
+    public int   savedBombCapacity = 1;
+    public int   lastBombRefillStage = 0;
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -71,7 +80,20 @@ public class GameData : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        LoadShards();
+        if (ValidationRuntimeContext.IsActive)
+            ResetValidationData(ValidationRuntimeContext.CurrentStage);
+        else
+            LoadShards();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public static void ReleaseValidationInstance(GameData data)
+    {
+        if (Instance == data) Instance = null;
     }
 
     // ─────────────────────────────────────────────
@@ -79,12 +101,27 @@ public class GameData : MonoBehaviour
     // ─────────────────────────────────────────────
     public void SaveShards()
     {
+        if (ValidationRuntimeContext.IsActive) return;
         PermanentData.SaveShards(shards);
     }
 
     public void LoadShards()
     {
+        if (ValidationRuntimeContext.IsActive)
+        {
+            shards = 0;
+            return;
+        }
         shards = PermanentData.LoadShards();
+    }
+
+    public void ResetValidationData(int stage)
+    {
+        selectedCharacter = CharacterType.Reisen;
+        currentSlot = 0;
+        shards = 0;
+        ResetRunData();
+        currentStage = Mathf.Max(1, stage);
     }
 
     // ─────────────────────────────────────────────
@@ -101,12 +138,19 @@ public class GameData : MonoBehaviour
         // 플레이어 런 상태 초기화
         hasRunPlayerData  = false;
         savedHP           = -1;
+        savedArmor        = 0;
         savedGold         = 0;
         savedKeys         = 0;
         savedBombs        = 0;
         savedWeaponSlots  = new WeaponData[3];
         savedAmmoSlots    = new int[3];
         savedWeaponIndex  = 0;
+        savedHasTakenDamage = false;
+        hasReisenCombatSnapshot = false;
+        savedFixedAmmo = -1;
+        savedGauge = 0f;
+        savedBombCapacity = 1;
+        lastBombRefillStage = 0;
     }
 
     // ─────────────────────────────────────────────
@@ -117,6 +161,7 @@ public class GameData : MonoBehaviour
     public void AddEnemyKill(int score = 1)
     {
         enemiesKilled++;
+        if (ValidationRuntimeContext.IsActive) return;
         shards += score;
         shardsEarnedThisRun += score;
         SaveShards();
@@ -126,6 +171,7 @@ public class GameData : MonoBehaviour
     public void AddRoomClear()
     {
         roomsCleared++;
+        if (ValidationRuntimeContext.IsActive) return;
         shards += 3;
         shardsEarnedThisRun += 3;
         SaveShards();
@@ -135,6 +181,11 @@ public class GameData : MonoBehaviour
     public void AddBossDefeat()
     {
         bossesDefeated++;
+        if (ValidationRuntimeContext.IsActive)
+        {
+            ValidationRuntimeContext.RecordBossReward();
+            return;
+        }
         shards += 15;
         shardsEarnedThisRun += 15;
         SaveShards();
