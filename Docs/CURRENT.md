@@ -1,4 +1,28 @@
-# 현재 작업 상태 — 2026-07-15
+# 현재 작업 상태 — 2026-12-01
+
+## 2026-12-01 — Patch08_Cirno (Patch07_HubFlow 기준)
+
+데모 흐름(1면 루미아 → 2면 치르노 → 런 클리어 결산)을 자동 점검으로 끝까지 통과시켰다.
+
+### 고친 버그
+- **루미아·대요정 격파 후 진행 불가**: 자식 `Die()`가 `isDead`를 먼저 켜고 `base.Die()`를 불러 `isDead` 가드에 막힘
+  → `OnBossDeath`·포탈이 오지 않아 다음 면으로 갈 수 없었다. `Boss.FinishDeath()`를 분리해 해결.
+- **스펠카드 컷신 도중 격파·사망 시 게임 정지**: 컷신 코루틴이 보스 위에서 돌아 보스의 Stop(All)Coroutines에
+  같이 끊기면서 시간 복구가 실행되지 않아 `timeScale=0`에 고정. 컷신을 `GameDirector`에서 돌리도록 수정.
+- **겹친 컷신이 서로 표시창을 끄는 문제**: 가장 최근 컷신만 표시창을 끄도록 `GameDirector`에 컷신 번호 추가.
+
+### 자동 점검 (Tools > Smoke Test, 배치: `-executeMethod <이름>.Run`)
+- `CirnoSmokeTest` — DebugScene 치르노: T1(스펠 전환 멈춤), T2(탄 풀 오염), T3(예외), OnBossDeath 1회 → 통과
+- `StageFlowSmokeTest` — StageScene 1면→2면→결산, OnRunCleared 1회 → 통과
+- 결과: `Docs/Artifacts/cirno_smoke.txt`, `Docs/Artifacts/stage_flow_smoke.txt`
+
+### 남은 것
+- T4(레이저 표시), T6(상점 골드), T8(대요정 재미 비교)은 사람이 직접 플레이로 확인
+- 자동 점검은 HP를 직접 깎아 흐름만 본다. 조작감·밸런스는 검증하지 않음
+
+---
+
+## 이전 기록 (2026-07-15)
 
 > Codex와 개발자가 작업을 시작할 때 가장 먼저 확인하는 현재 상태 문서.
 > 일정은 `MILESTONES_2026-07-14.md`, 설계는 `DESIGN_DIRECTION_2026-07-14.md`와 `TECH_DEBT.md`를 따른다.

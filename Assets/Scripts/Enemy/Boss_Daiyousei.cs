@@ -559,7 +559,7 @@ public class Boss_Daiyousei : Boss
         DestroyList(_normalSummons);
         _bgm?.FadeOut();
 
-        base.Die();
+        FinishDeath();
     }
 
     // ─────────────────────────────────────────────

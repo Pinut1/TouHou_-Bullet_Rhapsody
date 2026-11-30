@@ -329,10 +329,11 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         Debug.Log($"[스펠카드 {index + 1}] 선언: {spellCards[index].spellCardName}" +
                   $" | HP: {currentSpellHP}");
 
-        // 컷씬
+        // 컷씬 — GameDirector에서 돌린다. 보스 쪽에서 돌리면 컷씬 도중 스펠 격파·사망으로
+        // StopCoroutine/StopAllCoroutines가 불릴 때 시간 복구가 실행되지 않아 timeScale이 0에 고정된다.
         if (GameDirector.Instance != null)
         {
-            yield return StartCoroutine(
+            yield return GameDirector.Instance.StartCoroutine(
                 GameDirector.Instance.PlaySpellCardCutscene(
                     spellCards[index].spellCardIllustration,
                     spellCards[index].spellCardName,
@@ -422,6 +423,16 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     {
         if (isDead) return;
         isDead = true;
+        FinishDeath();
+    }
+
+    /// <summary>
+    /// 사망 마무리 (탄 소거·집계·격파 대사·OnBossDeath).
+    /// 연출을 먼저 돌리려고 Die()에서 isDead를 미리 켠 자식은 base.Die() 대신 이걸 호출한다
+    /// — base.Die()는 isDead 가드에 막혀 OnBossDeath가 오지 않는다.
+    /// </summary>
+    protected void FinishDeath()
+    {
         StopAllCoroutines();
 
         // 사망 시 탄막 소거

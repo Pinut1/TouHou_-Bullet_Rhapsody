@@ -407,7 +407,7 @@ public class Boss_Rumia : Boss
         }
 
         PlayerLightController.Instance?.Disable();
-        base.Die();
+        FinishDeath();
     }
 
     // ── 탄막 발사 래퍼 ──────────────────────────────────────

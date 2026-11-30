@@ -39,6 +39,8 @@ public class GameDirector : MonoBehaviour
     /// </summary>
     public IEnumerator PlaySpellCardCutscene(Sprite illustration, string spellName, float duration)
     {
+        // 컷신이 겹치면 가장 최근 것만 표시창을 끈다 (이전 컷신이 새 컷신의 창을 꺼 버리지 않게)
+        int cutsceneId = ++_latestCutsceneId;
         IsCutscenePlaying = true;
         // TimeManager를 통해 일시정지 — BulletTime 상태 보존
         if (TimeManager.Instance != null)
@@ -59,18 +61,22 @@ public class GameDirector : MonoBehaviour
         // unscaledTime 기준 대기 (시간 정지 중에도 작동)
         yield return new WaitForSecondsRealtime(duration);
 
-        if (spellCardDisplay != null)
+        if (spellCardDisplay != null && cutsceneId == _latestCutsceneId && spellCardDisplay.gameObject.activeInHierarchy)
         {
             spellCardDisplay.Hide();
             // 완전히 페이드아웃 되도록 약간의 추가 대기 후 다시 꺼줌
             yield return new WaitForSecondsRealtime(0.5f);
-            spellCardDisplay.gameObject.SetActive(false);
+            if (cutsceneId == _latestCutsceneId)
+                spellCardDisplay.gameObject.SetActive(false);
         }
 
         if (TimeManager.Instance != null)
             TimeManager.Instance.ResumeFromCutscene();
         else
             Time.timeScale = 1f;
-        IsCutscenePlaying = false;
+        if (cutsceneId == _latestCutsceneId)
+            IsCutscenePlaying = false;
     }
+
+    private int _latestCutsceneId;
 }
