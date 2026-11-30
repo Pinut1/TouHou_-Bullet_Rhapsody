@@ -14,7 +14,7 @@ public class DamageVignette : MonoBehaviour
 
     void Start()
     {
-        playerStats = FindObjectOfType<PlayerStats>();
+        playerStats = FindFirstObjectByType<PlayerStats>();
         lastHP = playerStats.currentHP;
         lastArmor = playerStats.currentArmor;
 

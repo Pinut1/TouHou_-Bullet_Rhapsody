@@ -22,6 +22,11 @@ public class GameData : MonoBehaviour
     public CharacterType selectedCharacter = CharacterType.Reisen;
 
     // ─────────────────────────────────────────────
+    //  세이브 슬롯
+    // ─────────────────────────────────────────────
+    public int currentSlot = 0;
+
+    // ─────────────────────────────────────────────
     //  스테이지 진행
     // ─────────────────────────────────────────────
     public int currentStage = 1;
@@ -36,6 +41,21 @@ public class GameData : MonoBehaviour
     [Header("재화 (Shards)")]
     public int shards             = 0;  // 영구 재화 (이월됨)
     public int shardsEarnedThisRun = 0;  // 이번 런에서 획득한 양 (결과창용)
+
+    // ─────────────────────────────────────────────
+    //  플레이어 런 상태 (스테이지 간 이월)
+    //  씬 전환 직전 StageManager.SavePlayerState()에서 저장
+    //  스폰 직후 각 컴포넌트 Start()에서 복원
+    // ─────────────────────────────────────────────
+    [Header("플레이어 런 상태 (씬 간 이월)")]
+    public bool         hasRunPlayerData  = false;
+    public int          savedHP           = -1;
+    public int          savedGold         = 0;
+    public int          savedKeys         = 0;
+    public int          savedBombs        = 0;
+    public WeaponData[] savedWeaponSlots  = new WeaponData[3];
+    public int[]        savedAmmoSlots    = new int[3];
+    public int          savedWeaponIndex  = 0;
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -77,6 +97,16 @@ public class GameData : MonoBehaviour
         bossesDefeated      = 0;
         shardsEarnedThisRun = 0; // shards는 초기화하지 않음 (이월)
         currentStage        = 1;
+
+        // 플레이어 런 상태 초기화
+        hasRunPlayerData  = false;
+        savedHP           = -1;
+        savedGold         = 0;
+        savedKeys         = 0;
+        savedBombs        = 0;
+        savedWeaponSlots  = new WeaponData[3];
+        savedAmmoSlots    = new int[3];
+        savedWeaponIndex  = 0;
     }
 
     // ─────────────────────────────────────────────

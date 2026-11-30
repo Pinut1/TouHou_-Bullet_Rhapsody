@@ -2,193 +2,359 @@
 
 ## 프로젝트 개요
 
-- **장르**: 탄막 로그라이크 (엔터 더 건전 + 아이작 스타일, 탑다운 뷰)
-- **엔진**: Unity 2D (C#)
-- **개발 형태**: 1인 개발
-- **데모 목표**: 루미아 → 치르노 스테이지 + 간단한 엔딩
-- **데모 마감**: 2026년 4월 10일
+- **장르**: 탄막 로그라이크 (동방 팬게임)
+- **엔진**: Unity 6000.3.6f1 (Unity 6, C#)
+- **개발 형태**: 1인 개발 (Solo Indie)
+- **목표**: 포트폴리오 + 스팀 출시
+- **MCP**: Unity MCP 연동 중 — 씬 조립/오브젝트 생성/Inspector 연결 작업은 MCP로 처리 가능
+- **⭐ 디자인 방향 단일 출처**: `Docs/DESIGN_DIRECTION_2026-07-14.md` — 무기 고정+퍽, 봄/데스봄, 맵 규칙, 3단 로드맵. 시스템 설계·기획 논의 전 반드시 읽을 것 (기술 부채는 `Docs/TECH_DEBT.md`)
+- **⭐ 일정 단일 출처**: `Docs/MILESTONES_2026-07-14.md` — M0~M5, 북극성 = 2027-03 itch.io 데모. 작업 시작 시 현재 마일스톤 확인
 
 ---
 
-## 씬 구조
+## ⚡ 작업 프로토콜 (자동화 핵심)
 
+> 개발자가 큰 목표를 던지면, Claude는 아래 순서를 **자율적으로** 실행한다.
+> 매 단계마다 승인을 구하지 말고, 완료 후 한 번에 보고한다.
+
+### Step 1 — 계획 수립 (실행 전 출력)
+목표를 받으면 즉시 작업을 분해해서 아래 형식으로 출력한다:
 ```
-씬 0: MainMenuScene — 타이틀 + 버튼 (게임 시작 / 종료)
-씬 1: StoryScene    — 인트로 스토리 (말풍선 타자기 연출, StoryDirector 제어)
-씬 2: EternalScene  — 영원정 허브 (NPC 대화, 스테이지 입구, HubManager)
-씬 3: SampleScene   — 실제 게임 (맵 생성, 전투, 보스)
+📋 작업 계획
+1. [읽기] 노션 기획서 / 관련 .cs 파일 확인
+2. [구현] {구체적인 파일명}.cs 수정/생성
+3. [대사] 노션 대사집 읽기 → DialogueLine 배열 생성
+4. [검증] 코딩 컨벤션 체크, 누락 항목 확인
+예상 파일: Boss_XXX.cs, BossRegistry 업데이트 필요
+```
+계획 출력 후 바로 실행한다. 승인 대기하지 않는다.
+
+### Step 2 — 자율 실행 순서
+```
+① 노션에서 기획/대사 읽기  →  ② 관련 .cs 파일 탐색
+→  ③ 코드 작성/수정  →  ④ 대사 데이터 생성
+→  ⑤ 컨벤션 자가검증  →  ⑥ 완료 보고
 ```
 
-> Build Settings 순서: MainMenuScene(0) → StoryScene(1) → EternalScene(2) → SampleScene(3)
+### Step 3 — 완료 보고 형식
+```
+✅ 완료 보고
+- 수정된 파일: Boss_XXX.cs, BossRegistry.cs
+- 추가된 기능: 스펠카드 N개, 노멀 패턴 M개
+- 대사: N줄 추가 (노션 {페이지명} 기반)
+- 주의사항: Inspector에서 {필드명} 연결 필요
+
+❓ 다음 작업: {다음으로 할 것 제안} 할까요?
+```
+
+### 체크포인트 (이때만 멈추고 질문)
+- 기획서에 내용이 없어서 패턴을 창작해야 할 때
+- 기존 구조를 크게 변경해야 할 때 (파괴적 리팩토링)
+- 에디터 작업(prefab/씬 조립)이 필요한 것을 발견했을 때
 
 ---
 
-## 핵심 아키텍처
+## 📚 작업 유형별 자동 참조 경로
+
+### 보스 추가 요청 시 자동으로 할 것
+```
+1. 노션 「보스 패턴 기획서」읽기  →  ID: 3262391f-7a83-8159-b890-d5b407d8698f
+2. 노션 「홍마관 루트 대사집」읽기  →  ID: 3262391f-7a83-81d4-8f2f-d55510f48f94
+3. Assets/Scripts/Enemy/ 폴더 탐색  ← Boss 스크립트 위치 (Boss/ 아님)
+4. Boss.cs 추상 클래스 상속해서 Boss_{Name}.cs 생성
+5. BossRegistry.cs에 등록 코드 추가
+6. 격파 대사 → SetDefeatDialogueLines() 주입
+```
+
+⚠️ 노션 보스 패턴 기획서에는 루미아·치르노만 상세 기재됨.
+대요정 이후 보스는 기획서 미작성 → 패턴 창작 필요 → 반드시 개발자에게 확인 후 구현.
+
+### 대사/텍스트 작업 요청 시 자동으로 할 것
+```
+- 미스티아 상점 대사  →  노션 ID: 33b2391f-7a83-81d3-a1c8-db19a1e5aa61
+- 산뇨 겜블방 대사   →  노션 ID: 33c2391f-7a83-8174-87b9-cf98e2dce810
+- 테위 영원정 대사   →  노션 ID: 33c2391f-7a83-81b2-8fd8-f737a2d80fbe
+- 홍마관 루트 대사   →  노션 ID: 3262391f-7a83-81d4-8f2f-d55510f48f94
+
+읽은 내용을 DialogueLine[] 배열로 변환해서 바로 코드에 주입한다.
+```
+
+### 버그 수정 요청 시 자동으로 할 것
+```
+1. 에러 메시지 / 증상으로 관련 .cs 파일 특정
+2. 원인 분석 → 수정 → 같은 패턴의 다른 파일도 함께 수정
+3. 컨벤션 위반(velocity, FindObjectOfType) 발견 시 함께 수정
+4. 수정 이유를 완료 보고에 명시
+```
+
+### 리팩토링 요청 시 자동으로 할 것
+```
+1. 노션 「리팩토링 체크리스트」확인  →  ID: 33c2391f-7a83-8193-b97d-ce9075efab4f
+2. 체크리스트 항목 순서대로 처리
+3. 완료된 항목 체크 후 노션 업데이트
+```
+
+---
+
+## 코딩 컨벤션 (반드시 준수)
+
+```
+✅ Rigidbody2D.linearVelocity       (velocity 사용 금지)
+✅ FindFirstObjectByType<T>()        (FindObjectOfType 사용 금지)
+❌ .unity / .prefab / .asset / .meta 파일 직접 수정 금지
+```
+
+**자가검증**: 코드 작성 후 위 3가지를 반드시 grep해서 위반 없는지 확인한다.
+
+---
+
+## 아키텍처 개요
+
+### 씬 구성
+```
+MainMenuScene  → 타이틀
+LoadingScene   → 씬 전환 중간 화면 (LoadingManager.cs)
+StageScene     → 메인 게임 (탄막 로그라이크) ← 구 SampleScene (2026-05-12 rename)
+EternalScene   → 영원정 허브 (업그레이드, 스테이지 선택)
+StoryScene     → 스토리 연출
+DebugScene     → 보스/기능 단독 테스트용 (Build Settings 미포함)
+```
+
+⚠️ "SampleScene"은 없음. 코드/Inspector에서 모두 "StageScene"으로 교체 완료.
+
+### 핵심 싱글턴
+```
+GameData.cs               DontDestroyOnLoad — 런 데이터, 재화(Shards), 스테이지
+PermanentData.cs          PlayerPrefs 기반 — 영구 업그레이드 (MD5 해시 보안)
+SaveSlotManager.cs        DontDestroyOnLoad — 슬롯 선택/저장/삭제 (3슬롯)
+StageManager.cs           맵 생성 + 플레이어 스폰 + 보스 클리어 처리
+GameDirector.cs           스펠카드 컷씬 (timeScale 조작)
+FieldBGMController.cs     필드 BGM 페이드인/아웃
+DialogueSystem.cs         비주얼노벨 대화 시스템 (timeScale=0에서도 동작)
+CinemachineTargetUpdater  StageScene 전용 — 플레이어 스폰 후 Cinemachine Follow 주입
+```
+
+### 카메라 구조
+```
+StageScene:
+  Main Camera → CinemachineBrain + CinemachineTargetUpdater
+  CinemachineCamera → Follow는 StageManager.SpawnPlayerAtStartRoom()에서 런타임 주입
+
+EternalScene:
+  Main Camera → CinemachineBrain
+  CinemachineCamera → Follow = Player (Inspector 직접 연결, 고정)
+```
+⚠️ CameraFollow.cs (레거시 커스텀 팔로우)는 삭제됨. 절대 재생성하지 말 것.
+
+### 플레이어
+```
+PlayerController.cs  이동, 구르기(무적), 폭탄
+PlayerStats.cs       HP, 아머, 피격 무적 (IDamageable)
+PlayerInventory.cs   골드, 키, 폭탄
+WeaponInventory.cs   무기 슬롯 3개, 교체
+WeaponController.cs  조준, 발사, 재장전
+PlayerLightController.cs  루미아 기믹용 Point Light 2D 제어
+```
+
+### 맵 생성
+```
+MapGenerator.cs      BSP 알고리즘으로 방/복도 생성
+TilemapPainter.cs    타일맵 페인팅 + RoomController 생성
+RoomInitializer.cs   문/배리어/적 스폰 포인트 배치
+RoomController.cs    전투 흐름 (문 열고닫기, 보스 스폰, 클리어)
+RoomNode.cs          방 데이터 (RoomType: Normal/Start/Boss/Shop/Gamble/Secret)
+```
+
+### 보스 시스템 (핵심)
+
+#### Boss.cs (추상 기반 클래스)
+```
+스펠카드 시스템:
+  - 노멀 HP / 스펠카드 HP 분리 관리 (원작 동방 방식)
+  - TakeDamage() → 노멀/스펠카드 HP 분기
+  - 노멀 HP 0 → TryTriggerNextSpellCard() → RunSpellCard()
+  - 스펠카드 HP 0 → BreakSpellCard() [void, 즉시 실행]
+  - 마지막 스펠카드 격파 → Die()
+
+탄막 관리:
+  - FireBullet() → _activeBullets 자동 추적
+  - ClearAllBullets() → 스펠카드 진입/격파/사망 시 자동 호출
+  - SummonEnemy() → 대요정/레밀리아 등 런타임 적 소환용
+
+자식 클래스 구현 포인트:
+  - Start() override 시 마지막에 base.Start() 호출 (초기화 순서 보장)
+  - BossLoop()          노멀 패턴 루프
+  - ExecuteSpellCard()  스펠카드 패턴 (while isSpellActive 루프)
+  - OnSpellCardEnd()    격파 후 콜백
+  - HandleMovement()    이동 로직
+
+Inspector 설정:
+  - maxHP              노멀 구간 HP
+  - spellCards[]       스펠카드 목록 (이름/일러스트/시간/HP)
+```
+
+#### 구현된 보스
+```
+Boss_Rumia.cs      루미아 (0.5면 튜토리얼)
+  - 시야 제한 기믹 (GlobalLight intensity 조절)
+  - 스펠카드 0: 어둠의 부호 「다크 사이드 오브 더 문」
+  - 스펠카드 1: 경계 「어둠과 빛의 나선」
+  - 탄막 프리팹 3종: darkBulletPrefab / moonBulletPrefab / spiralBulletPrefab
+
+Boss_Cirno.cs      치르노 (1면)
+  - 스펠카드 0: 퍼펙트 프리즈 (탄 발사 → 정지 → 수렴 → 재발사)
+  - 스펠카드 1: ⑨식 프리즈 크로스 (링 → 수렴 → 십자(+) → X자)
+  - 노멀 2구간: 아이시클 레인 백그라운드 추가
+
+Boss_Daiyousei.cs  대요정 (2면) ← 2026-05-12 구현, DebugScene 테스트 필요
+  - 기믹: 쫄몹 소환 (Nomal_Enemy_01), 생존 수에 따라 탄막 강도 변화
+  - 노멀 패턴: 요정 소환 + 빛의 산탄 (3갈래)
+  - 스펠카드 0: 요정「스타 오브 더 이너 문」(8방향 회전 방사탄 + 요정 3마리 소환)
+  - 스펠카드 1: 우정「프리즘 서클」(삼각형 포메이션 요정 + 교차 탄막)
+  - Inspector: bulletPrefab(Enemy_Purple_Bullet_01), fairyPrefab(Nomal_Enemy_01) 연결 필요
+  - maxHP: 250 / SC0 HP: 300 / SC1 HP: 350 권장
+  - ⚠️ BossRegistry 등록 + 프리팹 생성 아직 안 됨
+```
+
+#### BossRegistry.cs
+```
+ScriptableObject — 스테이지별 보스 프리팹 + 대화 데이터 등록
+CharacterDialogueSet — 선택 캐릭터별 대사 분기
+```
+
+#### BossHPBar.cs
+```
+슬라이더 2개 구조:
+  normalHPSlider    노멀 구간 HP 표시
+  spellCardHPSlider 스펠카드 진행 중 표시 (isSpellActive 기준 전환)
+Boss.IsSpellActive / CurrentSpellMaxHP 프로퍼티로 접근
+```
+
+### 상점/겜블 시스템
+```
+ShopRoom.cs + ShopUIManager.cs   미스티아 NPC 상점
+GambleRoom.cs + GambleUIManager.cs  코마쿠사 산뇨 NPC 겜블방
+LootTableData.cs  ScriptableObject — weight 기반 랜덤 아이템
+ItemApplier.cs    아이템 효과 적용 공통 유틸
+```
 
 ### 재화 시스템
-- **조각 (Shard)**: 유일한 영구 재화. 런 중 적 처치/방 클리어/보스 처치로 획득.
-  이월됨 — 런 종료 후에도 보존. 영원정에서 강화(메인) 또는 겜블(보조)에 소비.
-- **런 중 골드**: PlayerInventory.gold — 런 전용, 상점에서 소비
-- **럭키코인**: **폐지됨** — 언급하지 말 것
-
-조각 획득량:
-- 잡몹 처치: EnemyData.scoreValue (1~2개)
-- 방 클리어: 3개 고정 (AddRoomClear 내부 처리)
-- 보스 처치: 15개 고정 (AddBossDefeat 내부 처리)
-
-### 보스 구조
 ```
-BossRegistry (ScriptableObject)
-  └ storyBosses[] — stage번호 : BossEntry(prefab + BossData) 1:1 매핑
-
-TilemapPainter → 보스방 RoomController에 bossRegistry 자동 주입
-RoomController.TrySpawnBoss() → BossRegistry.GetStoryBoss(currentStage) → 스폰
+Shards — 영구 재화 (런 이월, PlayerPrefs 저장)
+Gold   — 런 내 소비 재화 (상점/겜블)
+런 종료/사망 시 GameData.ResetRunData() → Gold 초기화, Shards 이월
 ```
-보스 추가 시 BossRegistry ScriptableObject에 항목만 추가하면 됨. 씬 수정 불필요.
 
-### 이벤트 구독 패턴
-- UnityEvent 대신 C# `Action` 사용 (`Boss.OnBossDeath`, `Boss.OnPhaseChanged`)
-- 오브젝트 풀링: `PoolManager` 사용
-
----
-
-## 스크립트 폴더 구조
-
+### 대화 시스템
 ```
-Assets/Scripts/
-  Audio/         BossBGMController.cs
-  Bullet/        BulletController.cs
-  Camera/        CameraFollow.cs (클래스명 CameraFallow — 오타지만 그대로)
-  Data/          GameData.cs, PermanentData.cs
-  Enemy/         Boss.cs, Boss_Cirno.cs, BossData.cs, BossRegistry.cs
-                 Enemy.cs, EnemyBullet.cs, EnemyData.cs
-                 SandBag.cs, TankEnemy.cs
-  Interfaces/    IDamageable.cs, IExplodable.cs, ITrackableEnemy.cs
-  Item/          BombProjectile.cs, ItemData.cs, ItemPickup.cs
-  Manager/       GameDirector.cs, GameManager.cs, EternalManager.cs (미적용)
-  MapGeneration/ DoorController.cs, MapGenerator.cs, RoomInitializer.cs
-                 RoomNode.cs, StageManager.cs, TilemapPainter.cs
-  Player/        PlayerController.cs, PlayerHitbox.cs
-                 PlayerInventory.cs, PlayerStats.cs
-                 WeaponController.cs, WeaponInventory.cs
-  Room/          BattleTrigger.cs, DestructibleObject.cs
-                 LootTableData.cs, RewardManager.cs
-                 RoomController.cs, RoomData.cs
-  Stage/         EnemySpawner.cs, StageData.cs
-  Story/         StoryScriptData.cs  — 대사 데이터 ScriptableObject
-                 DialogueBubble.cs   — 말풍선 UI (타자기 효과)
-                 StoryDirector.cs    — 스토리 씬 흐름 제어
-                 HubManager.cs       — 영원정 허브 관리
-  UI/            AmmoDisplay.cs, BossHPBar.cs, BulletTimeGauge.cs
-                 DamageVignette.cs, GameOverUI.cs, HPDisplay.cs
-                 InventoryUI.cs, ReloadUI.cs, SpellCardDisplay.cs
-                 WeaponSlotUI.cs
-  Weapon/        WeaponData.cs
-  TimeManager.cs
+DialogueLine.cs      대사 1줄 데이터 (화자/스프라이트/위치/텍스트)
+DialogueSystem.cs    비주얼노벨 UI (타임스케일 0에서도 동작)
+BossRegistry에서 CharacterDialogueSet[]으로 캐릭터별 대사 주입
+격파 대사: Boss.SetDefeatDialogueLines() → DieSequence()에서 재생
 ```
 
 ---
 
-## 파일별 주요 설계 결정
+## 전투 흐름 (보스)
 
-### GameData.cs (⚠️ 프로젝트에 구버전 있음 — 교체 필요)
-- DontDestroyOnLoad 싱글턴
-- `shards` 필드 — 조각 (구버전은 `totalScore`로 돼있음, 교체 필요)
-- `shardsEarnedThisRun` — 이번 런 획득량 (결과 화면용)
-- `ResetRunData()`에서 shards 초기화 안 함 (이월)
-- `CalculateFinalCoins()` — 삭제됨 (구버전에 있음, 제거 필요)
-
-### PermanentData.cs (⚠️ 프로젝트에 구버전 있음 — 교체 필요)
-- static 클래스, PlayerPrefs 래퍼
-- MD5 해시 변조 방지 (SECRET 키 포함)
-- `PurchaseUpgrade()` — GameData.Instance.shards 직접 차감
-- LuckyCoins 관련 메서드 전부 삭제됨 (구버전에 있음, 제거 필요)
-- 강화 비용 (데모 기준): HP 10/20/35, 게이지 15/25/40, 골드 8/15/25 조각
-
-### Boss.cs
-- abstract 클래스
-- `BossData` 주입: RoomController가 스폰 시 `boss.bossData = entry.bossData`
-- `CurrentHP => currentHP` 프로퍼티로 읽기 전용 노출
-- `Die()`에서 `GameData.Instance?.AddEnemyKill(score)` + `AddBossDefeat()` 호출
-
-### RoomController.cs
-- `bossSpawnPoint` 없음 — 보스는 `transform.position` (방 중앙)에 스폰
-- `enemySpawner` — `[HideInInspector]`, RoomInitializer가 런타임 주입
-- `bossRegistry` — TilemapPainter가 런타임 주입
-
-### PlayerStats.cs
-- `maxHP`, `currentHP`, `isDead`, `hasTakenDamage` (노다이 트래커)
-- 영구 강화 수치는 EternalManager.ApplyPermanentUpgrades()에서 Start 시 반영
+```
+1. 노멀 패턴 반복 (maxHP 소진까지)
+2. 노멀 HP 0 → 스펠카드 선언 (ClearAllBullets() 자동 호출)
+3. 스펠카드 패턴 반복 (while isSpellActive)
+4. 스펠카드 HP 0 → 격파 → ClearAllBullets() → 노멀 HP 리셋
+5. 다시 노멀 패턴 (OnSpellCardEnd 콜백으로 구간 전환 처리)
+6. 남은 스펠카드 없으면 → Die()
+```
 
 ---
 
-## 미적용 파일 목록 (뽑았지만 프로젝트에 아직 안 넣은 것)
+## 플레이어 DontDestroyOnLoad 구조
 
-다음 파일들은 설계/작성됐지만 실제 프로젝트에 아직 교체/추가 안 됨:
+```
+스테이지 진입 시 StageManager.SpawnPlayerAtStartRoom()
+  → 기존 플레이어 있으면 위치만 이동 (인벤토리/무기 이월)
+  → 없으면 새로 Instantiate + DontDestroyOnLoad
 
-| 파일 | 위치 | 상태 |
-|------|------|------|
-| GameData.cs (shards 버전) | Assets/Scripts/Data/ | ⚠️ 교체 필요 |
-| PermanentData.cs (조각 버전) | Assets/Scripts/Data/ | ⚠️ 교체 필요 |
-| EternalManager.cs | Assets/Scripts/Manager/ | 🔲 신규 추가 필요 |
-| UpgradeUI.cs | Assets/Scripts/UI/ | 🔲 신규 추가 필요 |
-| TitleManager.cs | Assets/Scripts/Manager/ | 🔲 신규 추가 필요 |
-| StoryScriptData.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| DialogueBubble.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| StoryDirector.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| HubManager.cs | Assets/Scripts/Story/ | ✅ 작성 완료 (Unity 세팅 필요) |
-| NPCInteraction.cs | Assets/Scripts/Room/ | 🔲 신규 추가 필요 |
-| StagePortal.cs | Assets/Scripts/Room/ | 🔲 신규 추가 필요 |
+영원정 복귀 시 (사망/클리어):
+  → GameOverUI.OnReturn() or RunResultUI.OnReturn()
+  → GameObject.FindWithTag("Player") Destroy
+  → EternalScene 로드 (영원정 씬의 별도 플레이어 오브젝트 사용)
+```
 
 ---
 
-## 데모 남은 작업 (우선순위 순)
+## 노션 주요 페이지 ID
 
-1. **GameData.cs / PermanentData.cs 교체** — shards 버전으로
-2. **EternalScene 씬 세팅** — 프리미티브로 빠르게 (타일맵 없이 색깔 블록)
-   - 바닥 스프라이트 + 벽 BoxCollider2D
-   - 에이린/카구야 NPC 오브젝트 배치
-   - 스테이지 입구 오브젝트 배치
-3. **Boss_Rumia.cs 구현** (3/24~3/30)
-4. **스테이지 2개 연결** 루미아 → 치르노 (3/31~4/6)
-5. **TitleScene 세팅** — BGM + 버튼 3개 (TitleManager.cs 사용)
-6. **버그 픽스 + 데모 마무리** (4/7~4/10)
-
-데모 이후 작업: 겜블방(테위), 타일맵 제대로 된 영원정, 호감도 시스템
-
----
-
-## 🔄 CLI 작업 대기 목록
-
-> Antigravity 설계 완료 후 Claude CLI에서 처리할 작업 목록.
-> 완료 시 [완료 날짜]로 업데이트.
-
-| 상태 | 작업 | 메모 |
-|------|------|------|
-| 🔲 대기 | StoryScene 빌드 세팅 추가 | Build Settings에 씬 4개 순서대로 등록 |
-| 🔲 대기 | MainMenuScene 버튼 → StoryScene 으로 전환 연결 | 기존 "게임 시작" 버튼 씬 이름 수정 |
-| 🔲 대기 | Boss_Rumia.cs 구현 | [AG:설계예정] 3페이즈, 시야 제한 기믹 |
+| 페이지 | ID |
+|---|---|
+| 프로젝트 루트 | `3252391f-7a83-808c-ac01-ef9e236327a7` |
+| 보스 패턴 기획서 | `3262391f-7a83-8159-b890-d5b407d8698f` |
+| 홍마관 루트 대사집 | `3262391f-7a83-81d4-8f2f-d55510f48f94` |
+| 미스티아 대사집 | `33b2391f-7a83-81d3-a1c8-db19a1e5aa61` |
+| 산뇨 겜블방 대사집 | `33c2391f-7a83-8174-87b9-cf98e2dce810` |
+| 테위 영원정 대사집 | `33c2391f-7a83-81b2-8fd8-f737a2d80fbe` |
+| 로드맵 | `3412391f-7a83-812b-b0f3-ec8b036a0380` |
+| 리팩토링 체크리스트 | `33c2391f-7a83-8193-b97d-ce9075efab4f` |
+| 치르노 스펠카드 기획 | `3412391f-7a83-810c-b2ee-dc55bfee658a` |
 
 ---
 
-## 코딩 컨벤션
+## 현재 진행 상황
 
-- C# Action 사용 (UnityEvent 사용 안 함)
-- 싱글턴: `public static XXX Instance { get; private set; }` + Awake에서 처리
-- `FindFirstObjectByType` 사용 (`FindObjectOfType` deprecated)
-- ScriptableObject 기반 데이터 분리 (BossData, BossRegistry, StageData 등)
-- 오브젝트 풀링: PoolManager 사용
-- Header 어트리뷰트로 Inspector 섹션 구분
+> 아래 내용은 2026-05-12의 레거시 스냅샷이다. 현재 작업 상태는 `Docs/CURRENT.md`,
+> 일정과 완료 조건은 `Docs/MILESTONES_2026-07-14.md`를 단일 출처로 사용한다.
+
+### 레거시 스냅샷 (2026-05-12)
+
+### 완료
+- [x] 맵 생성 (BSP) + 문 방향 버그 수정
+- [x] 보스 시스템 (Boss.cs 추상 클래스 + 스펠카드 시스템)
+- [x] Boss_Rumia.cs / Boss_Cirno.cs
+- [x] BossHPBar.cs (노멀/스펠카드 슬라이더 분리)
+- [x] 상점/겜블 시스템, 대화 시스템, 재화 시스템
+- [x] 데모 시연 완료
+- [x] **Patch06 (2026-04-14)**
+  - 플레이어 런 상태 이월, DontDestroyOnLoad 정리
+  - CinemachineTargetUpdater, SaveSlotManager, CharacterSelectUI 완성
+- [x] **Patch07 (2026-05-12)**
+  - SampleScene → StageScene 전체 rename (파일/코드/Inspector 전부)
+  - CameraFollow.cs (레거시) 삭제
+  - MainMenuScene: SaveSlotManager 오브젝트 생성 완료 (MCP)
+  - EternalScene: SelectedNameText + Back_Button 생성 및 연결 완료 (MCP)
+  - EternalScene: CinemachineBrain + CinemachineCamera(Player Follow) 추가 완료 (MCP)
+  - StageScene: CinemachineTargetUpdater Main Camera 부착 확인 완료
+  - CharacterSelectUI.cs 버그 수정: 잠긴 캐릭터 색상 RefreshUI 덮어쓰기
+  - DebugCheats.cs 버그 수정: ScriptableObject 직접 변조 → Instantiate 복사본으로
+  - Boss_Daiyousei.cs 구현 (소환 기믹, 스펠카드 2개)
+
+### 다음 할 것 (우선순위 순)
+- [ ] **Boss_Daiyousei 프리팹 + BossRegistry 등록** (DebugScene에서 테스트)
+  - DOTween 설치 후 연출 개선 가능 (Asset Store에서 설치)
+- [ ] 메이링 (3면) — 근접 돌진 기믹
+- [ ] 파츄리 (4면) — 속성 전환 시스템
+- [ ] 사쿠야 (5면) — 시간 정지 기믹
+- [ ] 레밀리아 (6면) — 분신 소환
+- [ ] EX 플랑드르 / 유카리
+- [ ] 캐릭터별 플레이어 프리팹 분리
+- [ ] 리팩토링 (TankEnemy, FindObjectOfType 정리)
+- [ ] GitHub 공개 + itch.io / 스팀 출시 준비
+
+### 알려진 미수정 항목 (낮은 우선순위)
+- `DamageVignette.cs` — PlayerStats null 체크 없음
+- `BossLaser.cs` — Shader.Find() null 미처리
+- `CharacterRegistry.cs` — entries null 체크 없음
+- `Enemy_Purple_Bullet_01 .prefab` — 파일명 공백 포함 (에디터에서 rename 필요)
 
 ---
 
-## 노션 문서
+## 주의사항
 
-- 프로젝트 루트: https://www.notion.so/TouhouBulletRphasody-3252391f7a83808cac01ef9e236327a7
-- DevLog: https://www.notion.so/3252391f7a8381069afdee4cadc1f3c1
-- 게임 전체 설정: https://www.notion.so/3252391f7a83815291f9e0bb123bcf90
-- 시스템 기획서: https://www.notion.so/3262391f7a8381c99dbaffd7259c2499
-- 조각 재화 시스템: https://www.notion.so/3282391f7a8381f2b6edd6705943adb9
-- 테위 겜블방: https://www.notion.so/3282391f7a838155847dd032077a604d
-- 테위 대사집: https://www.notion.so/3282391f7a83818f9553fd123df0a2e5
-- 대사집: https://www.notion.so/3262391f7a838149a548c866dd3316a8
+- `spellCards[]` 배열은 발동 순서대로 등록할 것
+- 각 보스 `Start()`에서 `base.Start()`는 **반드시 마지막에** 호출
+- 스펠카드 패턴 코루틴은 `while (isSpellActive && !isDead)` 로 감쌀 것
+- `GlobalLight` 태그는 씬의 Global Light 2D 오브젝트에 달아야 루미아 기믹 동작
+- 플레이어 태그: `"Player"` (대소문자 구분)
+- 보스 스크립트 위치: `Assets/Scripts/Enemy/` (`Boss/` 폴더 아님)
+- 씬 이름: `StageScene` (`SampleScene` 없음)
+- DOTween: Asset Store 설치 예정 — 연출/이동/UI 애니메이션용, 탄막 루프는 코루틴 유지
+- CameraFollow.cs 삭제됨 — 카메라는 Cinemachine만 사용

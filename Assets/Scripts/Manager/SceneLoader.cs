@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 /// LoadingManager가 로딩 씬에서 실제 전환을 처리합니다.
 ///
 /// 사용법:
-///   SceneLoader.Load("SampleScene");
+///   SceneLoader.Load("StageScene");
 ///   SceneLoader.Load("EternalScene", loadingImageIndex: 1);
 /// </summary>
 public static class SceneLoader

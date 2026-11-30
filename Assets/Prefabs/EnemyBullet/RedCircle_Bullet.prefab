@@ -128,7 +128,7 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.2, y: 0.1}
+  m_Offset: {x: 0, y: 0}
   m_Radius: 0.6
 --- !u!50 &792238681213095899
 Rigidbody2D:
@@ -175,3 +175,4 @@ MonoBehaviour:
   homingSpeed: 5
   homingActivateDelay: 0.5
   maxBounces: 0
+  ignoreWalls: 0

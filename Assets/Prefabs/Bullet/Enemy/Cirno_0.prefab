@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 879038957081717161}
   - component: {fileID: 9220453131176130291}
   - component: {fileID: 6090852965434551576}
+  - component: {fileID: 2581431614756763889}
   - component: {fileID: 527796621922211172}
   - component: {fileID: 4478410128202183516}
-  - component: {fileID: 9175901217081408720}
   - component: {fileID: -4000516752675522309}
   m_Layer: 8
   m_Name: Cirno_0
@@ -118,6 +118,88 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2581431614756763889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7802484708937965921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec841a1360d0831498388ca0e2a90f21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
+  maxHP: 1000
+  moveSpeed: 2
+  spellCards:
+  - spellCardName: "\uD37C\uD399\uD2B8 \uD504\uB9AC\uC988 "
+    spellCardIllustration: {fileID: 3718231556744362896, guid: d26501ca8afe09c42bf32a18c7893542, type: 3}
+    displayTime: 1.5
+    spellCardHP: 1000
+  - spellCardName: "\u2468\uC2DD \uD504\uB9AC\uC988 \uD06C\uB85C\uC2A4"
+    spellCardIllustration: {fileID: 3718231556744362896, guid: d26501ca8afe09c42bf32a18c7893542, type: 3}
+    displayTime: 1.5
+    spellCardHP: 1000
+  bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
+  preferredDist: 5
+  distDeadzone: 1.5
+  wallAvoidRadius: 1.5
+  phase2SpeedMult: 1.3
+  patternCooldown: 1.5
+  icicleFallCount: 8
+  icicleFallInterval: 0.4
+  icicleFallRadius: 1.5
+  icicleWarningTime: 0.8
+  icicleFallSpeed: 8
+  icicleFallHeight: 4
+  puddleDuration: 2
+  icicleFallScale: 1
+  freezeBoltCount: 8
+  freezeBoltInterval: 0.3
+  freezeBoltSpeed: 8
+  burstShotCount: 3
+  burstBulletsPerShot: 5
+  burstSpread: 60
+  burstBulletSpeed: 6
+  burstInterval: 0.55
+  icicleRainInterval: 0.9
+  icicleRainRadius: 3
+  icicleRainScale: 1.5
+  icicleRainWarningTime: 0.6
+  icicleRainFallSpeed: 6
+  icicleRainFallHeight: 5
+  icicleRainPuddleDur: 1.5
+  novaLayers: 4
+  novaBulletsPerLayer: 32
+  novaBaseSpeed: 3
+  novaSpeedPerLayer: 1
+  novaLayerDelay: 0.2
+  novaLayerAngleOffset: 5
+  novaFreezeDelay: 2
+  novaFrozenDuration: 1
+  novaReturnSpeed: 5
+  novaReturnDuration: 4
+  novaPauseDuration: 0.5
+  novaSecondSpeed: 5
+  novaCooldown: 1.5
+  ringBulletCount: 48
+  ringSpeed: 4
+  ringExpandDuration: 2
+  ringFreezeWait: 0.5
+  ringReturnSpeed: 7
+  ringReturnDuration: 1.2
+  ringPauseDuration: 0.4
+  laserWarningDuration: 0.9
+  laserFreezeDuration: 0.3
+  laserRotateDuration: 1.2
+  laserHoldAtXDuration: 0.4
+  laserDamage: 1
+  laserActiveWidth: 0.45
+  crossCooldown: 1.2
+  iceBulletPrefab: {fileID: 9067202916627406737, guid: 9bb10c2dae3efba4aa0c97878d3f88f5, type: 3}
+  warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
+  slowPuddlePrefab: {fileID: 5490350932396209358, guid: c0a6fa25bdee3784989693708875da6d, type: 3}
 --- !u!60 &527796621922211172
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -198,70 +280,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &9175901217081408720
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7802484708937965921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec841a1360d0831498388ca0e2a90f21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Boss_Cirno
-  maxHP: 1100
-  moveSpeed: 2.5
-  bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
-  phase2HPRatio: 0.5
-  phase2MoveSpeed: 3.5
-  preferredDist: 5
-  distDeadzone: 1.5
-  wallAvoidRadius: 1.5
-  patternCooldown: 1.5
-  icicleFallCount: 10
-  icicleFallInterval: 0.4
-  icicleFallRadius: 1.5
-  icicleWarningTime: 1
-  icicleFallSpeed: 8
-  icicleFallHeight: 3
-  puddleDuration: 10
-  icicleFallScale: 1
-  freezeBoltCount: 8
-  freezeBoltInterval: 0.3
-  freezeBoltSpeed: 8
-  lastBoltHomingRange: 20
-  burstShotCount: 3
-  burstBulletsPerShot: 10
-  burstSpread: 60
-  burstBulletSpeed: 6
-  burstInterval: 0.55
-  novaLayers: 6
-  novaBulletsPerLayer: 30
-  novaBaseSpeed: 1.5
-  novaSpeedPerLayer: 1
-  novaLayerDelay: 0.2
-  novaLayerAngleOffset: 5
-  novaFreezeDelay: 1
-  novaFrozenDuration: 2
-  novaCooldown: 2
-  novaHomingBurstCount: 3
-  novaHomingCount: 8
-  novaHomingSpread: 80
-  novaHomingSpeed: 5
-  novaHomingInterval: 0.5
-  novaHomingDelay: 0.2
-  novaHomingActivateDelay: 0.8
-  icicleRainInterval: 1
-  icicleRainRadius: 2
-  icicleRainScale: 1
-  icicleRainWarningTime: 0.6
-  icicleRainFallSpeed: 6
-  icicleRainFallHeight: 3
-  icicleRainPuddleDur: 1.5
-  iceBulletPrefab: {fileID: 9067202916627406737, guid: 9bb10c2dae3efba4aa0c97878d3f88f5, type: 3}
-  warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
-  slowPuddlePrefab: {fileID: 5490350932396209358, guid: c0a6fa25bdee3784989693708875da6d, type: 3}
 --- !u!114 &-4000516752675522309
 MonoBehaviour:
   m_ObjectHideFlags: 0

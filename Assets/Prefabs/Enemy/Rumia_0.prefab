@@ -153,33 +153,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss_Rumia
   maxHP: 1000
   moveSpeed: 2
+  spellCards:
+  - spellCardName: "\uC554\uBD80\u300C\uB2E4\uD06C\uC0AC\uC774\uB4DC \uC624\uBE0C
+      \uB354 \uBB38\u300D"
+    spellCardIllustration: {fileID: 21300000, guid: 2d6d75f1d18e1474580d87ebc51fde3a, type: 3}
+    displayTime: 3
+    spellCardHP: 1000
+  - spellCardName: "\uC57C\uBD80\u300C\uBBF8\uB4DC\uB098\uC774\uD2B8 \uBC84\uB4DC\u300D"
+    spellCardIllustration: {fileID: 21300000, guid: 2d6d75f1d18e1474580d87ebc51fde3a, type: 3}
+    displayTime: 3
+    spellCardHP: 1000
   bossData: {fileID: 11400000, guid: 74ada34702ad53c44a3456d23eeb8766, type: 2}
-  phase2HPRatio: 0.5
-  phase2MoveSpeed: 2.5
   preferredDist: 4
   distDeadzone: 1.2
   wallAvoidRadius: 1.5
   patternCooldown: 1.8
+  phase2SpeedMult: 1.4
   spreadCount: 30
   spreadBulletSpeed: 3
-  spreadWaveCount: 3
-  spreadWaveInterval: 0.8
+  spreadWaveCount: 5
+  spreadWaveInterval: 0.6
   lineCount: 5
   lineSpacing: 1
   curtainWaveCount: 5
   curtainWaveInterval: 0.25
-  curtainBulletSpeed: 5
+  curtainBulletSpeed: 4
   rainCount: 10
   rainRadius: 0.8
   rainInterval: 0.5
   rainWarningTime: 0.6
   rainBulletSpeed: 5
+  rainFallHeight: 4
   rainBulletScale: 0.8
+  moonLayers: 5
+  moonBulletsPerLayer: 30
+  moonBaseSpeed: 2
+  moonSpeedPerLayer: 1
+  moonLayerAngleOffset: 15
+  moonLayerDelay: 0.15
+  moonWaveCount: 6
+  moonWaveInterval: 1.6
+  moonWaveRotation: 20
+  spiralBulletsPerArm: 45
+  spiralAngleStep: 18
+  spiralSpeedBase: 4
+  spiralFireInterval: 0.08
+  scatterCount: 30
+  scatterSpeed: 1.5
+  scatterAngleStep: 22.5
+  scatterFireInterval: 0.1
+  scatterScale: 0.2
+  radialCount: 16
+  radialSpeed: 6
+  radialFireDelay: 0.5
+  spell1WaveCount: 4
+  spell1WaveInterval: 2.5
   globalLight: {fileID: 0}
   darkIntensity: 0.05
   normalIntensity: 1
   lightRestoreTime: 1.5
   darkBulletPrefab: {fileID: 4664960318452718078, guid: 3b2e985ffebd4b940aed40c8c5773f0d, type: 3}
+  moonBulletPrefab: {fileID: 1622827531238448739, guid: 0f2c9282c62f15848ae3a322d7cd1b00, type: 3}
+  spiralBulletPrefab: {fileID: 2539267386766674563, guid: b4024027089802a409c5a6c5d72f6df9, type: 3}
   warningCirclePrefab: {fileID: 882984056590771669, guid: 32e3c13dde0cdf84ab4e197910dceece, type: 3}
 --- !u!60 &1215292581927010484
 PolygonCollider2D:

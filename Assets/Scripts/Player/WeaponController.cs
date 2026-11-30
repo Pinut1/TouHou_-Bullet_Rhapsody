@@ -21,7 +21,7 @@ public class WeaponController : MonoBehaviour
     public int currentAmmo;
     public bool isReloading = false;
     [HideInInspector] public float reloadProgress = 0f; // 0.0 ~ 1.0 (UI용)
-    private int[] savedAmmo = new int[3];  // 슬롯별 잔탄 저장
+    public int[] savedAmmo = new int[3];   // 슬롯별 잔탄 저장 (StageManager.SavePlayerState에서 접근)
 
     private Camera mainCamera;
     
@@ -30,19 +30,32 @@ public class WeaponController : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
-        inventory = GetComponentInParent<WeaponInventory>();
-        
-        // 모든 슬롯 탄약 초기화
-        for (int i = 0; i < 3; i++)
+        inventory  = GetComponentInParent<WeaponInventory>();
+
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData)
         {
-            if (inventory.weaponInventory[i] != null)
-                savedAmmo[i] = inventory.weaponInventory[i].maxAmmo;
+            // 이전 스테이지에서 이월된 탄약 복원
+            for (int i = 0; i < 3; i++)
+                savedAmmo[i] = GameData.Instance.savedAmmoSlots[i];
+            currentAmmo = savedAmmo[inventory.currentWeaponIndex];
         }
-        currentAmmo = savedAmmo[0];
+        else
+        {
+            // 런 첫 시작 — 모든 슬롯 최대 탄약으로 초기화
+            for (int i = 0; i < 3; i++)
+            {
+                if (inventory.weaponInventory[i] != null)
+                    savedAmmo[i] = inventory.weaponInventory[i].maxAmmo;
+            }
+            currentAmmo = savedAmmo[0];
+        }
     }
     
     void Update()
     {
+        // 씬 재로드 후 카메라 재캐싱 (DontDestroyOnLoad 플레이어 대응)
+        if (mainCamera == null) mainCamera = Camera.main;
+
         // 컷씬 연출 중에는 조준 및 사격 무시
         if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
             return;
@@ -123,7 +136,7 @@ public class WeaponController : MonoBehaviour
             if (target != null)
             {
                 target.TakeDamage(weapon.weaponDamage);
-                Debug.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
+                DevLog.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
             }
         }
         else
@@ -205,6 +218,7 @@ public class WeaponController : MonoBehaviour
 
     void RotateTowardsMouse()
     {
+        if (mainCamera == null) return;
         // 마우스 월드 좌표 구하기
         Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
@@ -232,6 +246,7 @@ public class WeaponController : MonoBehaviour
     
     void UpdateSorting()
     {
+        if (mainCamera == null) return;
         // 마우스 위치에 따라 소팅 오더 변경
         Vector3 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         

@@ -4,50 +4,95 @@ using TMPro;
 
 /// <summary>
 /// 보스 HP바 UI 컨트롤러
-/// 
-/// 사용법:
-///   1. 기존 UI 캔버스 안에 BossHPRoot 오브젝트 생성 (기본 비활성화)
-///   2. BossHPRoot 안에 Slider, BossNameText, PhaseText 배치
-///   3. 이 스크립트를 아무 활성 오브젝트에 부착 (BossHPRoot 아닌 곳)
-///   4. Inspector에서 각 필드 연결
-///   5. RoomController.StartBattle()에서 SetBoss() 호출
+///
+/// ── UI 구성 ──────────────────────────────────────────────
+/// BossHPRoot
+///   ├─ BossNameText       (TextMeshProUGUI)
+///   ├─ NormalHPSlider     (Slider — 노멀 구간 HP)
+///   └─ SpellCardHPSlider  (Slider — 스펠카드 HP, 평소 비활성화)
+///
+/// ── 동작 ─────────────────────────────────────────────────
+/// 노멀 구간  : NormalHPSlider 표시
+/// 스펠카드 중: SpellCardHPSlider 표시 (NormalHPSlider 숨김)
 /// </summary>
 public class BossHPBar : MonoBehaviour
 {
     [Header("UI 참조")]
-    [SerializeField] private GameObject bossHPRoot;         // 평소 비활성화, 보스전 시 활성화
-    [SerializeField] private Slider hpSlider;
+    [SerializeField] private GameObject      bossHPRoot;
     [SerializeField] private TextMeshProUGUI bossNameText;
+
+    [Header("슬라이더")]
+    [SerializeField] private Slider normalHPSlider;    // 노멀 구간 HP
+    [SerializeField] private Slider spellCardHPSlider; // 스펠카드 HP
+
     private Boss currentBoss;
 
+    // ─────────────────────────────────────────────
+    //  Update
+    // ─────────────────────────────────────────────
     void Update()
     {
         if (currentBoss == null) return;
 
-        // 매 프레임 HP 비율을 슬라이더에 반영
-        hpSlider.value = (float)currentBoss.CurrentHP / currentBoss.maxHP;
+        if (currentBoss.IsSpellActive)
+        {
+            // 스펠카드 진행 중
+            normalHPSlider.gameObject.SetActive(false);
+            spellCardHPSlider.gameObject.SetActive(true);
+
+            int spellHP    = currentBoss.CurrentSpellHP;
+            int spellMaxHP = currentBoss.CurrentSpellMaxHP;
+
+            spellCardHPSlider.value = spellMaxHP > 0
+                ? (float)spellHP / spellMaxHP
+                : 0f;
+        }
+        else
+        {
+            // 노멀 구간
+            normalHPSlider.gameObject.SetActive(true);
+            spellCardHPSlider.gameObject.SetActive(false);
+
+            normalHPSlider.value = (float)currentBoss.CurrentHP / currentBoss.maxHP;
+        }
     }
 
-    /// <summary>
-    /// RoomController에서 보스 스폰 후 호출.
-    /// 보스 참조를 받아 HP바를 활성화하고 이벤트를 구독한다.
-    /// </summary>
+    // ─────────────────────────────────────────────
+    //  SetBoss — RoomController에서 보스 스폰 후 호출
+    // ─────────────────────────────────────────────
     public void SetBoss(Boss boss, string bossName)
     {
+        if (currentBoss != null)
+            currentBoss.OnBossDeath -= HideBossHP;
+
         currentBoss = boss;
 
-        bossNameText.text = bossName;
-        hpSlider.value = 1f;
+        if (bossNameText != null)
+            bossNameText.text = bossName;
+
+        normalHPSlider.value    = 1f;
+        spellCardHPSlider.value = 1f;
+
+        normalHPSlider.gameObject.SetActive(true);
+        spellCardHPSlider.gameObject.SetActive(false);
 
         bossHPRoot.SetActive(true);
 
-        // 이벤트 구독
-        boss.OnBossDeath    += HideBossHP;
+        boss.OnBossDeath += HideBossHP;
     }
 
+    // ─────────────────────────────────────────────
+    //  HideBossHP
+    // ─────────────────────────────────────────────
     private void HideBossHP()
     {
         bossHPRoot.SetActive(false);
         currentBoss = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (currentBoss != null)
+            currentBoss.OnBossDeath -= HideBossHP;
     }
 }

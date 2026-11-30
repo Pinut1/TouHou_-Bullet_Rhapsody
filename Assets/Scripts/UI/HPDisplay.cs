@@ -21,14 +21,32 @@ public class HPDisplay : MonoBehaviour
 
     void Start()
     {
+        // 씬 재로드마다 항상 태그로 재탐색 (DontDestroyOnLoad 플레이어 대응)
+        // Inspector 연결은 에디터 테스트용으로만 사용하고 런타임에서는 무시
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+            playerStats = player.GetComponent<PlayerStats>();
+
+        if (playerStats == null)
+            Debug.LogWarning("[HPDisplay] PlayerStats를 찾을 수 없습니다.");
+
         UpdateHearts();
     }
 
     void Update()
     {
+        // 플레이어 스폰 타이밍 차이로 Start에서 못 찾은 경우 재시도
+        if (playerStats == null)
+        {
+            GameObject player = GameObject.FindWithTag("Player");
+            if (player != null)
+                playerStats = player.GetComponent<PlayerStats>();
+            return;
+        }
+
         // 상태가 변했을 때만 UI 갱신
-        if (playerStats.currentHP != lastHP || 
-            playerStats.currentArmor != lastArmor || 
+        if (playerStats.currentHP != lastHP ||
+            playerStats.currentArmor != lastArmor ||
             playerStats.maxHP != lastMaxHP)
         {
             UpdateHearts();
@@ -37,6 +55,7 @@ public class HPDisplay : MonoBehaviour
 
     public void UpdateHearts()
     {
+        if (playerStats == null) return;
         lastHP = playerStats.currentHP;
         lastArmor = playerStats.currentArmor;
         lastMaxHP = playerStats.maxHP;

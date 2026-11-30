@@ -62,7 +62,7 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         _isActivated = true;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (data == null || player == null || isTriggered || !_isActivated) return;
 
@@ -153,13 +153,13 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         if (data.bulletPrefab == null) return;
 
         Vector2 direction = (player.position - transform.position).normalized;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        float   angle     = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        GameObject bullet = Instantiate(data.bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
-        if (bullet.GetComponent<Rigidbody2D>() != null)
-        {
-            bullet.GetComponent<Rigidbody2D>().linearVelocity = direction * data.bulletSpeed;
-        }
+        GameObject bullet = BulletPool.Instance.Get(data.bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+        if (bullet.TryGetComponent<Rigidbody2D>(out var rb))
+            rb.linearVelocity = direction * data.bulletSpeed;
+        if (bullet.TryGetComponent<EnemyBullet>(out var eb))
+            eb.Init(false, eb.lifetime);
     }
 
     private IEnumerator BurstShot()
@@ -177,19 +177,19 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         if (data.bulletPrefab == null) return;
 
         Vector2 baseDirection = (player.position - transform.position).normalized;
-        float baseAngle = Mathf.Atan2(baseDirection.y, baseDirection.x) * Mathf.Rad2Deg;
-        float startAngle = baseAngle - (data.spreadAngle * (data.bulletsPerShot - 1) / 2f);
+        float   baseAngle     = Mathf.Atan2(baseDirection.y, baseDirection.x) * Mathf.Rad2Deg;
+        float   startAngle    = baseAngle - (data.spreadAngle * (data.bulletsPerShot - 1) / 2f);
 
         for (int i = 0; i < data.bulletsPerShot; i++)
         {
-            float angle = startAngle + (data.spreadAngle * i);
-            Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+            float  angle = startAngle + (data.spreadAngle * i);
+            Vector2 dir  = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
 
-            GameObject bullet = Instantiate(data.bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
-            if (bullet.GetComponent<Rigidbody2D>() != null)
-            {
-                bullet.GetComponent<Rigidbody2D>().linearVelocity = dir * data.bulletSpeed;
-            }
+            GameObject bullet = BulletPool.Instance.Get(data.bulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+            if (bullet.TryGetComponent<Rigidbody2D>(out var rb))
+                rb.linearVelocity = dir * data.bulletSpeed;
+            if (bullet.TryGetComponent<EnemyBullet>(out var eb))
+                eb.Init(false, eb.lifetime);
         }
     }
 

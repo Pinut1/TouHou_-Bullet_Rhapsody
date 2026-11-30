@@ -35,7 +35,12 @@ public class PlayerStats : MonoBehaviour, IDamageable
         // 영구 업그레이드 보너스 반영
         maxHP += PermanentData.GetMaxHPBonus();
 
-        currentHP = maxHP;
+        // 이전 스테이지에서 이월된 HP 복원 (없으면 maxHP로 시작)
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData && GameData.Instance.savedHP > 0)
+            currentHP = Mathf.Min(GameData.Instance.savedHP, maxHP);
+        else
+            currentHP = maxHP;
+
         currentArmor = 0;
         pc = GetComponent<PlayerController>();
         sr = GetComponent<SpriteRenderer>();
@@ -50,7 +55,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
         // 한 대라도 맞으면 EX 해금 조건 실패 (혹은 랭크 하락 등)
         hasTakenDamage = true;
-        Debug.Log("Player was hit! No-hit run failed.");
+        DevLog.Log("Player was hit! No-hit run failed.");
 
         // 1. 방어막부터 깎음
         if (currentArmor > 0)
@@ -62,13 +67,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
                 currentHP += currentArmor;
                 currentArmor = 0;
             }
-            Debug.Log("Armor hit! Remaining Armor: " + currentArmor);
+            DevLog.Log("Armor hit! Remaining Armor: " + currentArmor);
         }
         // 2. 방어막이 없으면 진짜 체력 깎음
         else
         {
             currentHP -= damage;
-            Debug.Log("HP hit! Remaining HP: " + currentHP);
+            DevLog.Log("HP hit! Remaining HP: " + currentHP);
         }
 
         if (currentHP <= 0)

@@ -147,4 +147,11 @@ MonoBehaviour:
     stage: 2
     bossPrefab: {fileID: 7802484708937965921, guid: b1fe3e0b822ba5749be4e6f2532bb8b8, type: 3}
     bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
+  - dialogueByCharacter: []
+    defaultDialogue: []
+    defeatDialogueByCharacter: []
+    defaultDefeatDialogue: []
+    stage: 3
+    bossPrefab: {fileID: 7802484708937965921, guid: 9cd2182d6e4951440be45de54bd3f7d4, type: 3}
+    bossData: {fileID: 11400000, guid: 84652250d907aec45a6e527ec41ebdb4, type: 2}
   rogueBossPool: []

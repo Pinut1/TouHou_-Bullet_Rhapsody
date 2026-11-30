@@ -17,10 +17,26 @@ public class WeaponInventory : MonoBehaviour
     {
         wc = GetComponentInChildren<WeaponController>();
 
-        weaponCount = 1;
-        weaponInventory[0] = defaultPistol;
-        currentWeapon = defaultPistol;
-        currentWeaponIndex = 0;
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData)
+        {
+            // 이전 스테이지에서 이월된 무기 슬롯 복원
+            for (int i = 0; i < 3; i++)
+                weaponInventory[i] = GameData.Instance.savedWeaponSlots[i];
+
+            currentWeaponIndex = GameData.Instance.savedWeaponIndex;
+            currentWeapon      = weaponInventory[currentWeaponIndex] ?? defaultPistol;
+            weaponCount        = 0;
+            for (int i = 0; i < 3; i++)
+                if (weaponInventory[i] != null) weaponCount++;
+        }
+        else
+        {
+            // 런 첫 시작
+            weaponCount        = 1;
+            weaponInventory[0] = defaultPistol;
+            currentWeapon      = defaultPistol;
+            currentWeaponIndex = 0;
+        }
     }
 
     // Update is called once per frame

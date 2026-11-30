@@ -8,8 +8,27 @@ public class AmmoDisplay : MonoBehaviour
     public WeaponInventory weaponInventory;
     public TextMeshProUGUI ammoText;
 
+    void Start()
+    {
+        FindPlayerComponents();
+    }
+
+    void FindPlayerComponents()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player == null) return;
+        weaponInventory   = player.GetComponent<WeaponInventory>();
+        weaponController  = player.GetComponentInChildren<WeaponController>();
+    }
+
     void Update()
     {
+        if (weaponInventory == null || weaponController == null)
+        {
+            FindPlayerComponents();
+            return;
+        }
+
         if (weaponInventory.currentWeapon == null) return;
 
         if (weaponController.isReloading)

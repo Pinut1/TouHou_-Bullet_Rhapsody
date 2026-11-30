@@ -18,8 +18,10 @@ public class StageManager : MonoBehaviour
     public TilemapPainter tilemapPainter;
 
     [Header("플레이어 스폰")]
-    [Tooltip("플레이어 프리팹 또는 씬에 이미 있는 플레이어 오브젝트")]
-    public GameObject playerPrefab;   // 프리팹으로 스폰할 경우 연결
+    [Tooltip("캐릭터 타입 → 프리팹 매핑. 연결 시 GameData.selectedCharacter 기준으로 자동 선택")]
+    public CharacterRegistry characterRegistry;
+    [Tooltip("CharacterRegistry 미연결 시 폴백으로 사용하는 프리팹")]
+    public GameObject playerPrefab;
     public GameObject playerObject;   // 씬에 이미 있는 플레이어는 여기에 연결
 
     [Header("스테이지 설정")]
@@ -52,7 +54,7 @@ public class StageManager : MonoBehaviour
         else
         {
             Debug.LogError("[StageManager] Start — GameData.Instance가 null! " +
-                           "SampleScene에 GameData 오브젝트가 배치되어 있는지 확인하세요.");
+                           "StageScene에 GameData 오브젝트가 배치되어 있는지 확인하세요.");
         }
 
         GenerateStage();
@@ -78,6 +80,7 @@ public class StageManager : MonoBehaviour
     }
 
     // ── 플레이어 시작방 스폰 ───────────────────────────────
+    // 플레이어는 씬 로컬 오브젝트 — 런 상태는 GameData가 보관/복원
     void SpawnPlayerAtStartRoom()
     {
         RoomNode startRoom = GetRoomByType(RoomType.Start);
@@ -88,23 +91,81 @@ public class StageManager : MonoBehaviour
         }
 
         Vector3 spawnPos = tilemapPainter.TileToWorld(startRoom.Center);
+        GameObject spawnedPlayer = null;
 
-        if (playerPrefab != null)
+        // CharacterRegistry가 있으면 선택된 캐릭터 프리팹 우선 사용
+        // GameData 없으면 Registry 첫 번째 엔트리(기본 캐릭터)로 폴백
+        GameObject prefabToSpawn = playerPrefab;
+        if (characterRegistry != null && characterRegistry.entries.Length > 0)
         {
-            // 프리팹 방식: 플레이어를 새로 Instantiate
-            Instantiate(playerPrefab, spawnPos, Quaternion.identity);
+            var type = GameData.Instance != null
+                ? GameData.Instance.selectedCharacter
+                : characterRegistry.entries[0].characterType;
+
+            GameObject registryPrefab = characterRegistry.GetPrefab(type);
+            if (registryPrefab != null) prefabToSpawn = registryPrefab;
+        }
+
+        if (prefabToSpawn != null)
+        {
+            spawnedPlayer = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
             Debug.Log($"[StageManager] 플레이어 스폰: {spawnPos}");
         }
         else if (playerObject != null)
         {
-            // 씬에 이미 있는 플레이어 이동
             playerObject.transform.position = spawnPos;
+            spawnedPlayer = playerObject;
             Debug.Log($"[StageManager] 플레이어 이동: {spawnPos}");
         }
         else
         {
             Debug.LogWarning("[StageManager] playerPrefab 또는 playerObject를 Inspector에 연결해주세요.");
+            return;
         }
+
+        CinemachineTargetUpdater.Instance?.SetTarget(spawnedPlayer.transform);
+    }
+
+    // ── 씬 전환 전 플레이어 상태 저장 ─────────────────────
+    void SavePlayerState()
+    {
+        if (GameData.Instance == null) return;
+
+        GameObject playerObj = GameObject.FindWithTag("Player");
+        if (playerObj == null) return;
+
+        var stats = playerObj.GetComponent<PlayerStats>();
+        var inv   = playerObj.GetComponent<PlayerInventory>();
+        var wInv  = playerObj.GetComponent<WeaponInventory>();
+        var wCtrl = playerObj.GetComponentInChildren<WeaponController>();
+
+        if (stats != null)
+            GameData.Instance.savedHP = stats.currentHP;
+
+        if (inv != null)
+        {
+            GameData.Instance.savedGold  = inv.gold;
+            GameData.Instance.savedKeys  = inv.keys;
+            GameData.Instance.savedBombs = inv.bombs;
+        }
+
+        if (wInv != null)
+        {
+            for (int i = 0; i < 3; i++)
+                GameData.Instance.savedWeaponSlots[i] = wInv.weaponInventory[i];
+            GameData.Instance.savedWeaponIndex = wInv.currentWeaponIndex;
+        }
+
+        if (wCtrl != null && wInv != null)
+        {
+            // 현재 장착 무기의 잔탄을 savedAmmo에 먼저 반영
+            wCtrl.savedAmmo[wInv.currentWeaponIndex] = wCtrl.currentAmmo;
+            for (int i = 0; i < 3; i++)
+                GameData.Instance.savedAmmoSlots[i] = wCtrl.savedAmmo[i];
+        }
+
+        GameData.Instance.hasRunPlayerData = true;
+        Debug.Log($"[StageManager] 플레이어 상태 저장 완료 — HP:{GameData.Instance.savedHP} Gold:{GameData.Instance.savedGold}");
     }
 
     // ── 보스 클리어 → 다음 스테이지 ───────────────────────
@@ -146,12 +207,13 @@ public class StageManager : MonoBehaviour
 
     public void LoadNextStage()
     {
+        // 씬 전환 전에 플레이어 상태를 GameData에 저장
+        SavePlayerState();
+
         // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
         if (currentStage > 2)
         {
             Debug.Log("[StageManager] 데모 클리어! 결산 화면 표시");
-            // RunResultUI가 이벤트 받아서 결산 → 씬 이동 처리
-            // GameData.ResetRunData()는 RunResultUI에서 "영원정으로" 버튼 클릭 시 호출됨
             OnRunCleared?.Invoke();
             return;
         }

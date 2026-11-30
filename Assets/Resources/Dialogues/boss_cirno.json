@@ -1,0 +1,26 @@
+{
+  "sections": [
+    {
+      "character": "default",
+      "lines": [
+        { "speaker": "치르노", "side": "Right", "sprite": "cirno", "text": "⑨가 상대해줄게!" }
+      ]
+    },
+    {
+      "character": "reisen",
+      "lines": [
+        { "speaker": "레이센",  "side": "Left",  "sprite": "reisen", "text": "여기가 마물의 호수... 이상한 기운이 느껴져." },
+        { "speaker": "치르노",  "side": "Right", "sprite": "cirno",  "text": "토끼가 왔네! 얼려버릴게~" },
+        { "speaker": "레이센",  "side": "Left",  "sprite": "reisen", "text": "...준비됐어." }
+      ]
+    },
+    {
+      "character": "reimu",
+      "lines": [
+        { "speaker": "레이무",  "side": "Left",  "sprite": "reimu",  "text": "또 이상한 일이 생겼군. 요괴인가?" },
+        { "speaker": "치르노",  "side": "Right", "sprite": "cirno",  "text": "무녀잖아! 이번엔 지지 않아!" },
+        { "speaker": "레이무",  "side": "Left",  "sprite": "reimu",  "text": "귀찮게... 얼른 끝내자." }
+      ]
+    }
+  ]
+}

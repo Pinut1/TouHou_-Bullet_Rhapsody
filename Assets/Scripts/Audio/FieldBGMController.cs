@@ -6,7 +6,7 @@ using System.Collections;
 /// 보스 전투 시작 시 FadeOut(), 보스 처치/전투 종료 시 Resume()으로 제어합니다.
 ///
 /// [Unity 세팅]
-///   - SampleScene의 상시 존재하는 오브젝트(예: AudioManager)에 이 컴포넌트를 추가
+///   - StageScene의 상시 존재하는 오브젝트(예: AudioManager)에 이 컴포넌트를 추가
 ///   - fieldBGMByStage 배열에 스테이지 순서대로 AudioClip 연결 (인덱스 0 = 스테이지 1)
 /// </summary>
 public class FieldBGMController : MonoBehaviour

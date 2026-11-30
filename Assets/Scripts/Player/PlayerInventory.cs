@@ -9,8 +9,18 @@ public class PlayerInventory : MonoBehaviour
 
     void Start()
     {
-        // 영구 업그레이드 시작 골드 보너스 반영
-        gold += PermanentData.GetStartGoldBonus();
+        if (GameData.Instance != null && GameData.Instance.hasRunPlayerData)
+        {
+            // 이전 스테이지에서 이월된 인벤토리 복원
+            gold  = GameData.Instance.savedGold;
+            keys  = GameData.Instance.savedKeys;
+            bombs = GameData.Instance.savedBombs;
+        }
+        else
+        {
+            // 런 첫 시작 — 영구 업그레이드 보너스만 적용
+            gold += PermanentData.GetStartGoldBonus();
+        }
     }
 
     public void AddGold(int amount)
@@ -19,9 +29,15 @@ public class PlayerInventory : MonoBehaviour
         Debug.Log("Gold + " + amount + " | Total: " + gold);
     }
 
-    public void SpendGold(int amount)
+    /// <summary>
+    /// 잔액이 충분할 때만 차감. 검증을 인벤토리가 소유하므로
+    /// 새 구매처가 잔액 확인을 빼먹어도 공짜 구매가 불가능함.
+    /// </summary>
+    public bool TrySpendGold(int amount)
     {
-        gold = Mathf.Max(0, gold - amount);
+        if (gold < amount) return false;
+        gold -= amount;
+        return true;
     }
 
     public void AddKey(int amount = 1)
