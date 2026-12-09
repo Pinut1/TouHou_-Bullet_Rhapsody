@@ -45,7 +45,7 @@ public class WeaponController : MonoBehaviour
             for (int i = 0; i < 3; i++)
             {
                 if (inventory.weaponInventory[i] != null)
-                    savedAmmo[i] = inventory.weaponInventory[i].maxAmmo;
+                    savedAmmo[i] = MaxAmmo(inventory.weaponInventory[i]);
             }
             currentAmmo = savedAmmo[0];
         }
@@ -132,7 +132,11 @@ public class WeaponController : MonoBehaviour
         }
     }
 
-    static int PerkDamage(WeaponData weapon)
+    /// <summary>퍽(탄창 확장)을 반영한 장탄 수</summary>
+    public static int MaxAmmo(WeaponData weapon)
+        => Mathf.Max(1, Mathf.RoundToInt(PlayerPerks.Scale(weapon.maxAmmo, StatType.MagazinePercent)));
+
+    public static int PerkDamage(WeaponData weapon)
         => Mathf.Max(1, Mathf.RoundToInt(PlayerPerks.Scale(weapon.weaponDamage, StatType.DamagePercent)));
 
     void HitscanShot(WeaponData weapon)
@@ -201,7 +205,7 @@ public class WeaponController : MonoBehaviour
     {
         WeaponData weapon = inventory.currentWeapon;
         if (weapon == null) yield break;
-        if (currentAmmo == weapon.maxAmmo) yield break;  // 이미 풀탄
+        if (currentAmmo >= MaxAmmo(weapon)) yield break;  // 이미 풀탄
 
         isReloading = true;
         reloadProgress = 0f;
@@ -209,14 +213,15 @@ public class WeaponController : MonoBehaviour
 
         Debug.Log("재장전 중...");
         
-        while (reloadTimer < weapon.reloadTime)
+        float reloadTime = Mathf.Max(0.2f, PlayerPerks.Scale(weapon.reloadTime, StatType.ReloadPercent));
+        while (reloadTimer < reloadTime)
         {
             reloadTimer += Time.deltaTime;
-            reloadProgress = Mathf.Clamp01(reloadTimer / weapon.reloadTime);
+            reloadProgress = Mathf.Clamp01(reloadTimer / reloadTime);
             yield return null; // 한 프레임 대기
         }
 
-        currentAmmo = weapon.maxAmmo;
+        currentAmmo = MaxAmmo(weapon);
         isReloading = false;
         reloadProgress = 0f;
         Debug.Log("재장전 완료!");

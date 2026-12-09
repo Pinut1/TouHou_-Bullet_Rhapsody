@@ -127,6 +127,7 @@ public class PlayerController : MonoBehaviour
             rollDirection = moveInput;  // 구르기 방향 고정!
             rollTimer = rollDuration;
             rollCoolTimer = Mathf.Max(0.2f, PlayerPerks.Scale(rollCooldown, StatType.RollCooldownPercent));
+            RunEvents.RaiseRolled();
         }
 
         

@@ -113,7 +113,7 @@ public static class PerkSmokeTest
     static IEnumerator Steps()
     {
         log.Add("퍽 시스템 자동 점검");
-        Check("퍽 에셋 10종 로드", PlayerPerks.All.Length == 10, $"{PlayerPerks.All.Length}종");
+        Check("퍽 에셋 20종 로드", PlayerPerks.All.Length == 20, $"{PlayerPerks.All.Length}종");
 
         yield return Until("1면 맵 생성", () => StageManager.Instance != null && StageManager.Instance.CurrentRooms.Count > 0
             && UnityEngine.Object.FindFirstObjectByType<PlayerController>() != null && PlayerPerks.Instance != null, 60f);
@@ -158,11 +158,32 @@ public static class PerkSmokeTest
         int hpBefore = stats.maxHP;
         foreach (var perk in PlayerPerks.All) if (perks.StacksOf(perk) == 0) perks.Add(perk);
         // 여분의 하트를 처음에 골랐다면 이미 반영돼 있다
-        int hpGain = picked.name == "Perk_MaxHP" ? 0 : 1;
-        Check("최대 체력 +1", stats.maxHP == hpBefore + hpGain && stats.maxHP == 5 + PermanentData.GetMaxHPBonus() + 1, $"{hpBefore} → {stats.maxHP}");
-        Check("피해 배율 (강화 +20%, 확산 -10%)", Mathf.Approximately(PlayerPerks.Scale(10f, StatType.DamagePercent), 11f), $"10 → {PlayerPerks.Scale(10f, StatType.DamagePercent):0.##}");
-        Check("이동 속도 +10%", Mathf.Approximately(PlayerPerks.Scale(pc.moveSpeed, StatType.MoveSpeedPercent), pc.moveSpeed * 1.1f));
-        Check("관통 1 · 추가 탄 2 · 분열 2", PlayerPerks.Count(StatType.Pierce) == 1 && PlayerPerks.Count(StatType.ExtraShots) == 2 && PlayerPerks.Count(StatType.Split) == 2);
+        // 20종을 1개씩 가진 상태의 기대값 (태그 수: 화력 6, 탄막 6, 기동 4, 생존 4, 사냥 4 → 모든 태그 2·4 시너지 발동)
+        Check("태그 수 (화력 6·탄막 6·기동 4·생존 4·사냥 4)", perks.TagCount(PerkTag.Firepower) == 6 && perks.TagCount(PerkTag.Barrage) == 6
+            && perks.TagCount(PerkTag.Mobility) == 4 && perks.TagCount(PerkTag.Survival) == 4 && perks.TagCount(PerkTag.Hunt) == 4);
+        Check("최대 체력 +2 (퍽 1 + 생존 시너지 1)", stats.maxHP == 5 + PermanentData.GetMaxHPBonus() + 2, $"{hpBefore} → {stats.maxHP}");
+        // 강화 +20%, 확산 -10%, 저격 +35%, 화력 시너지 +10% +15% → +70%
+        Check("피해 배율 +70%", Mathf.Approximately(PlayerPerks.Scale(10f, StatType.DamagePercent), 17f), $"10 → {PlayerPerks.Scale(10f, StatType.DamagePercent):0.##}");
+        Check("이동 속도 +20% (퍽 10% + 기동 시너지 10%)", Mathf.Approximately(PlayerPerks.Scale(pc.moveSpeed, StatType.MoveSpeedPercent), pc.moveSpeed * 1.2f));
+        Check("관통 2 (퍽 1 + 탄막 시너지 1) · 추가 탄 2 · 분열 2", PlayerPerks.Count(StatType.Pierce) == 2 && PlayerPerks.Count(StatType.ExtraShots) == 2 && PlayerPerks.Count(StatType.Split) == 2);
+
+        // 트리거형
+        var time = TimeManager.Instance;
+        if (time != null)
+        {
+            time.currentGauge = 0f;
+            RunEvents.RaiseEnemyKilled(playerGo.transform.position + new Vector3(50f, 50f));
+            Check("처치 → 게이지 +13 (호흡 8 + 사냥 시너지 5)", Mathf.Approximately(time.currentGauge, 13f), $"{time.currentGauge}");
+        }
+        var inventoryGold = playerGo.GetComponent<PlayerInventory>();
+        int goldBefore = inventoryGold.gold;
+        stats.currentHP = 1;
+        RunEvents.RaiseRoomCleared();
+        Check("방 정리 → 골드 +5, 체력 +1", inventoryGold.gold == goldBefore + 5 && stats.currentHP == 2, $"골드 {goldBefore}→{inventoryGold.gold}, 체력 {stats.currentHP}");
+        float dmgBefore = perks.Get(StatType.DamagePercent);
+        RunEvents.RaiseRolled();
+        Check("구르기 → 1.5초간 피해 +40%", Mathf.Approximately(perks.Get(StatType.DamagePercent), dmgBefore + 0.4f));
+        Check("피격 탄 소거 반경 4.5 (결계 2.5 + 생존 시너지 2)", Mathf.Approximately(perks.Get(StatType.HitClearRadius), 4.5f));
 
         // 3) 실제 사격: 추가 탄 수와 탄에 실린 퍽 값
         var weapon = playerGo.GetComponentInChildren<WeaponController>();
@@ -174,8 +195,11 @@ public static class PerkSmokeTest
         if (shot.Count > 0)
         {
             var b = shot[0];
-            Check("탄에 관통·분열·유도 적용", Get<int>(b, "pierceLeft") == 1 && Get<int>(b, "splitCount") == 2 && Get<float>(b, "homing") > 0f);
+            Check("탄에 관통·분열·유도 적용", Get<int>(b, "pierceLeft") == 2 && Get<int>(b, "splitCount") == 2 && Get<float>(b, "homing") > 0f);
         }
+
+        Check("장탄 +50%", WeaponController.MaxAmmo(inventory.currentWeapon) == Mathf.RoundToInt(inventory.currentWeapon.maxAmmo * 1.5f),
+            $"{inventory.currentWeapon.maxAmmo} → {WeaponController.MaxAmmo(inventory.currentWeapon)}");
 
         // 4) 다음 면으로 넘어가도 유지
         int owned = perks.Stacks.Values.Sum();

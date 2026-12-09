@@ -37,7 +37,7 @@ public class AmmoDisplay : MonoBehaviour
         }
         else
         {
-            ammoText.text = weaponController.currentAmmo + " / " + weaponInventory.currentWeapon.maxAmmo;
+            ammoText.text = weaponController.currentAmmo + " / " + WeaponController.MaxAmmo(weaponInventory.currentWeapon);
         }
     }
 }

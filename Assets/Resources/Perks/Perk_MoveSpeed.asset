@@ -17,6 +17,7 @@ MonoBehaviour:
   rarity: 0
   maxStacks: 3
   color: {r: 0.45, g: 0.85, b: 0.45, a: 1}
+  tags: 02000000
   modifiers:
   - stat: 2
     value: 0.1

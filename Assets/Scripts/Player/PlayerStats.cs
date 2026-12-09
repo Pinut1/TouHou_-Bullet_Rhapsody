@@ -75,6 +75,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
             currentHP -= damage;
             DevLog.Log("HP hit! Remaining HP: " + currentHP);
         }
+        RunEvents.RaisePlayerHit();
 
         if (currentHP <= 0)
         {

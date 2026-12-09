@@ -191,7 +191,10 @@ public class RoomController : MonoBehaviour
 
         // 일반 전투방을 정리하면 퍽 3택1
         if (hadEnemies && GetRoomNode()?.RoomType == RoomType.Normal)
+        {
+            RunEvents.RaiseRoomCleared();
             PerkChoiceUI.Offer();
+        }
     }
 
     void SpawnRewards()

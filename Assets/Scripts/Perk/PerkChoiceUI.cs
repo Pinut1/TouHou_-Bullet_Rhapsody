@@ -69,9 +69,11 @@ public class PerkChoiceUI : MonoBehaviour
             var perk = choices[i];
             var texts = cards[i].GetComponentsInChildren<TextMeshProUGUI>();
             texts[0].text = perk.displayName;
-            texts[1].text = perk.rarity == PerkRarity.Rare ? "희귀" : "일반";
-            texts[1].color = perk.rarity == PerkRarity.Rare ? new Color(1f, 0.82f, 0.35f) : new Color(0.75f, 0.75f, 0.75f);
-            texts[2].text = perk.description;
+            string rarity = perk.rarity == PerkRarity.Rare ? "<color=#FFD15A>희귀</color>" : "일반";
+            string tags = perk.tags == null ? "" : string.Join(" · ", perk.tags.Select(PerkData.TagName));
+            texts[1].text = tags.Length > 0 ? $"{rarity}  ·  {tags}" : rarity;
+            texts[1].color = new Color(0.8f, 0.8f, 0.8f);
+            texts[2].text = perk.description + SynergyHint(perk);
             int owned = PlayerPerks.Instance.StacksOf(perk);
             texts[3].text = $"[{i + 1}]   보유 {owned} / {perk.maxStacks}";
             cards[i].transform.Find("Bar").GetComponent<Image>().color = perk.color;
@@ -81,6 +83,22 @@ public class PerkChoiceUI : MonoBehaviour
         IsOpen = true;
         if (TimeManager.Instance != null) TimeManager.Instance.PauseForCutscene();
         else Time.timeScale = 0f;
+    }
+
+    // 이 퍽을 고르면 다음 시너지에 얼마나 가까워지는지
+    static string SynergyHint(PerkData perk)
+    {
+        if (perk.tags == null || PlayerPerks.Instance == null) return "";
+        var lines = new List<string>();
+        foreach (var tag in perk.tags)
+        {
+            int after = PlayerPerks.Instance.TagCount(tag) + 1;
+            var next = PlayerPerks.Synergies[tag].FirstOrDefault(t => t.need >= after);
+            if (next.need == 0) continue;
+            string state = after >= next.need ? "<color=#9CFF8A>달성</color>" : $"{after}/{next.need}";
+            lines.Add($"{PerkData.TagName(tag)} {state} → {PlayerPerks.SynergyText(next.bonus)}");
+        }
+        return lines.Count == 0 ? "" : "\n\n<size=22><color=#B8B8B8>" + string.Join("\n", lines) + "</color></size>";
     }
 
     void Choose(int index)
@@ -101,8 +119,17 @@ public class PerkChoiceUI : MonoBehaviour
     void RefreshOwned()
     {
         var perks = PlayerPerks.Instance;
-        string text = perks == null || perks.Stacks.Count == 0 ? "" :
-            "퍽\n" + string.Join("\n", perks.Stacks.Select(p => p.Value > 1 ? $"{p.Key.displayName} ×{p.Value}" : p.Key.displayName));
+        string text = "";
+        if (perks != null && perks.Stacks.Count > 0)
+        {
+            text = "퍽\n" + string.Join("\n", perks.Stacks.Select(p => p.Value > 1 ? $"{p.Key.displayName} ×{p.Value}" : p.Key.displayName));
+            // 발동 중인 시너지
+            var active = PlayerPerks.Synergies
+                .SelectMany(pair => pair.Value.Where(t => perks.TagCount(pair.Key) >= t.need)
+                    .Select(t => $"{PerkData.TagName(pair.Key)} {t.need}: {PlayerPerks.SynergyText(t.bonus)}"))
+                .ToList();
+            if (active.Count > 0) text += "\n\n<color=#9CFF8A>시너지</color>\n" + string.Join("\n", active);
+        }
         if (ownedText.text != text) ownedText.text = text;
     }
 
@@ -121,8 +148,8 @@ public class PerkChoiceUI : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         gameObject.AddComponent<GraphicRaycaster>();
 
-        ownedText = Text(transform, "Owned", "", 26, TextAlignmentOptions.TopLeft);
-        Place(ownedText.rectTransform, new Vector2(0, 0.5f), new Vector2(30, 120), new Vector2(360, 400));
+        ownedText = Text(transform, "Owned", "", 22, TextAlignmentOptions.TopLeft);
+        Place(ownedText.rectTransform, new Vector2(0, 0.5f), new Vector2(30, 60), new Vector2(380, 620));
         ownedText.color = new Color(1f, 1f, 1f, 0.8f);
 
         panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
@@ -143,7 +170,7 @@ public class PerkChoiceUI : MonoBehaviour
     {
         var go = new GameObject($"Card{index}", typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(parent, false);
-        Place((RectTransform)go.transform, new Vector2(0.5f, 0.5f), new Vector2((index - 1) * 460, -30), new Vector2(420, 360));
+        Place((RectTransform)go.transform, new Vector2(0.5f, 0.5f), new Vector2((index - 1) * 460, -40), new Vector2(420, 400));
         go.GetComponent<Image>().color = new Color(0.12f, 0.12f, 0.14f, 0.96f);
         var button = go.GetComponent<Button>();
         var colors = button.colors;
@@ -164,7 +191,7 @@ public class PerkChoiceUI : MonoBehaviour
         var rarity = Text(go.transform, "Rarity", "", 24, TextAlignmentOptions.Center);
         Place(rarity.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -100), new Vector2(380, 36));
         var desc = Text(go.transform, "Desc", "", 28, TextAlignmentOptions.Top);
-        Place(desc.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -160), new Vector2(360, 120));
+        Place(desc.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(370, 170));
         var hint = Text(go.transform, "Hint", "", 24, TextAlignmentOptions.Center);
         Place(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(380, 36));
         hint.color = new Color(1f, 1f, 1f, 0.6f);
