@@ -15,6 +15,16 @@ M2(퍽/modifier)의 첫 단계. `Docs/TECH_DEBT.md` 2번 설계(StatSheet → �
 - 자동 점검 `PerkSmokeTest`: 방 정리→선택창→선택→수치→실제 사격(3발·관통/분열/유도)→다음 면 유지 → 통과
   - 기존 `StageFlowSmokeTest`·`CirnoSmokeTest`도 재통과. 화면: `Docs/Artifacts/perk_choice.png`
 
+### 이어서 (같은 날) — 권총 고정 · 칩 빌드 · 메타 성장 · 맵 버그
+- **맵 생성 버그 수정**: 가장 큰 잎만 나누다 막히면 멈춰 맵의 52%가 목표 방 수 미달(최소 3개, 7%는 전투방 없음).
+  나눌 수 있는 다음 잎을 나누고 모자라면 재분할 → `MapGenSmokeTest` 500회 0건
+- **무기는 기본 권총 하나**: 루트 테이블·씬의 무기 픽업 제거 (`Tools > Perks > Remove Weapon Drops`), 슬롯 2·3 숨김
+- **칩 빌드**: 퍽 20종 + 태그(화력/탄막/기동/생존/사냥) 2·4개 시너지, `RunEvents` 기반 트리거형(처치·피격·방 정리·구르기)
+  - `Enemy.Die`가 한 프레임에 여러 번 불려 처치가 중복 집계되던 문제도 막음
+- **메타 성장**: 영원정 강화 7종 — 기존 3종 + 시작 퍽, 다시 뽑기, 선택지 4장, 희귀 확률. 창은 `MetaUpgradeUI`(코드 생성)
+- 자동 점검 5종: StageFlow · Cirno · Perk · MapGen · Meta (Meta는 슬롯 2 값을 백업·복원)
+- 레퍼런스: Ascend to ZERO의 칩 빌드·메타 성장 (시간 정지·체력=시간은 채택하지 않음)
+
 ### 다음
 - 퍽 밸런스는 직접 플레이로 조정 (특히 확산·분열 중첩 시 화력)
 - 상점·겜블 품목을 퍽으로 교체, 트리거형 퍽(OnEnemyKilled 등)은 다음 단계

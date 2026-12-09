@@ -57,6 +57,15 @@ public class GameData : MonoBehaviour
     public int[]        savedAmmoSlots    = new int[3];
     public int          savedWeaponIndex  = 0;
     public System.Collections.Generic.List<string> ownedPerkIds = new System.Collections.Generic.List<string>(); // 이번 런에서 고른 퍽 (에셋 이름)
+    public int  rerollsLeft     = -1;    // 퍽 다시 뽑기 남은 횟수 (-1 = 아직 영구 강화에서 안 읽음)
+    public bool startPerksGiven = false; // 영구 강화 '시작 퍽'을 이번 런에 지급했는지
+
+    /// <summary>이번 런의 다시 뽑기 남은 횟수 (처음 읽을 때 영구 강화 레벨로 채운다)</summary>
+    public int RerollsLeft
+    {
+        get { if (rerollsLeft < 0) rerollsLeft = PermanentData.GetRerollsPerRun(); return rerollsLeft; }
+        set => rerollsLeft = value;
+    }
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -109,6 +118,8 @@ public class GameData : MonoBehaviour
         savedAmmoSlots    = new int[3];
         savedWeaponIndex  = 0;
         ownedPerkIds.Clear();
+        rerollsLeft     = -1;
+        startPerksGiven = false;
     }
 
     // ─────────────────────────────────────────────

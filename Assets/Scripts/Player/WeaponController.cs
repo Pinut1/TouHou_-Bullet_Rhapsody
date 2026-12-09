@@ -61,7 +61,7 @@ public class WeaponController : MonoBehaviour
             return;
 
         // 퍽 선택창이 떠 있으면 클릭이 사격으로 새지 않게
-        if (PerkChoiceUI.IsOpen)
+        if (PerkChoiceUI.IsOpen || MetaUpgradeUI.IsOpen)
             return;
 
         RotateTowardsMouse();

@@ -18,16 +18,20 @@ public class PerkChoiceUI : MonoBehaviour
     GameObject panel;
     readonly List<Button> cards = new List<Button>();
     TextMeshProUGUI ownedText;
+    TextMeshProUGUI rerollText;
     List<PerkData> current = new List<PerkData>();
 
     /// <summary>전투방 클리어 시 호출. 더 받을 수 있는 퍽이 없으면 아무것도 하지 않는다.</summary>
     public static void Offer()
     {
         if (PlayerPerks.Instance == null) return;
-        var choices = PlayerPerks.Instance.RollChoices(3);
+        var choices = PlayerPerks.Instance.RollChoices(PermanentData.GetChoiceCount());
         if (choices.Count == 0) return;
         Ensure().Show(choices);
     }
+
+    /// <summary>다시 뽑기 (영구 강화로 얻은 횟수 소모). 성공하면 true</summary>
+    public static bool Reroll() => instance != null && instance.DoReroll();
 
     /// <summary>점검·디버그용: 보이는 카드 중 index번째를 고른다.</summary>
     public static void ChooseForTest(int index) => instance?.Choose(index);
@@ -56,16 +60,41 @@ public class PerkChoiceUI : MonoBehaviour
         if (!IsOpen) return;
         for (int i = 0; i < current.Count; i++)
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) { Choose(i); return; }
+        if (Input.GetKeyDown(KeyCode.R)) DoReroll();
     }
 
     void Show(List<PerkData> choices)
     {
+        Fill(choices);
+        panel.SetActive(true);
+        IsOpen = true;
+        if (TimeManager.Instance != null) TimeManager.Instance.PauseForCutscene();
+        else Time.timeScale = 0f;
+    }
+
+    bool DoReroll()
+    {
+        var data = GameData.Instance;
+        if (!IsOpen || data == null || data.RerollsLeft <= 0) return false;
+        data.RerollsLeft--;
+        Fill(PlayerPerks.Instance.RollChoices(PermanentData.GetChoiceCount()));
+        return true;
+    }
+
+    void Fill(List<PerkData> choices)
+    {
         current = choices;
+        // 장수에 맞춰 가운데 정렬
+        float spacing = choices.Count >= 4 ? 430f : 460f;
+        int rerolls = GameData.Instance != null ? GameData.Instance.RerollsLeft : 0;
+        rerollText.gameObject.SetActive(rerolls > 0 || PermanentData.GetRerollsPerRun() > 0);
+        rerollText.text = $"[R] 다시 뽑기 — 남은 {rerolls}회";
         for (int i = 0; i < cards.Count; i++)
         {
             bool visible = i < choices.Count;
             cards[i].gameObject.SetActive(visible);
             if (!visible) continue;
+            ((RectTransform)cards[i].transform).anchoredPosition = new Vector2((i - (choices.Count - 1) / 2f) * spacing, -40);
             var perk = choices[i];
             var texts = cards[i].GetComponentsInChildren<TextMeshProUGUI>();
             texts[0].text = perk.displayName;
@@ -78,11 +107,6 @@ public class PerkChoiceUI : MonoBehaviour
             texts[3].text = $"[{i + 1}]   보유 {owned} / {perk.maxStacks}";
             cards[i].transform.Find("Bar").GetComponent<Image>().color = perk.color;
         }
-
-        panel.SetActive(true);
-        IsOpen = true;
-        if (TimeManager.Instance != null) TimeManager.Instance.PauseForCutscene();
-        else Time.timeScale = 0f;
     }
 
     // 이 퍽을 고르면 다음 시너지에 얼마나 가까워지는지
@@ -149,7 +173,7 @@ public class PerkChoiceUI : MonoBehaviour
         gameObject.AddComponent<GraphicRaycaster>();
 
         ownedText = Text(transform, "Owned", "", 22, TextAlignmentOptions.TopLeft);
-        Place(ownedText.rectTransform, new Vector2(0, 0.5f), new Vector2(30, 60), new Vector2(380, 620));
+        Place(ownedText.rectTransform, new Vector2(0, 1f), new Vector2(24, -290), new Vector2(380, 640)); // 왼쪽 위 HUD(하트·열쇠·골드) 아래
         ownedText.color = new Color(1f, 1f, 1f, 0.8f);
 
         panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
@@ -161,8 +185,11 @@ public class PerkChoiceUI : MonoBehaviour
         var title = Text(panel.transform, "Title", "방을 정리했습니다. 퍽을 하나 고르세요", 46, TextAlignmentOptions.Center);
         Place(title.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 250), new Vector2(1400, 80));
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 4; i++)
             cards.Add(Card(panel.transform, i));
+        rerollText = Text(panel.transform, "Reroll", "", 28, TextAlignmentOptions.Center);
+        Place(rerollText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -300), new Vector2(800, 50));
+        rerollText.color = new Color(1f, 1f, 1f, 0.75f);
         panel.SetActive(false);
     }
 

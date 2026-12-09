@@ -63,6 +63,7 @@ public class PlayerPerks : MonoBehaviour
                 if (perk != null) Stack(perk);
             }
         RecalculateSynergies();
+        GrantStartPerks();
 
         RunEvents.EnemyKilled += OnEnemyKilled;
         RunEvents.PlayerHit   += OnPlayerHit;
@@ -138,6 +139,24 @@ public class PlayerPerks : MonoBehaviour
         }
     }
 
+    // 영구 강화 '시작 퍽': 런 첫 면에서 한 번, 체력을 건드리지 않는 일반 퍽을 무작위로 준다
+    // (Awake 시점이라 PlayerStats.Start보다 먼저 — 최대 체력 퍽은 제외해 이중 반영을 피한다)
+    void GrantStartPerks()
+    {
+        var data = GameData.Instance;
+        if (data == null || data.startPerksGiven) return;
+        data.startPerksGiven = true;
+        var pool = All.Where(p => p.rarity == PerkRarity.Common && p.modifiers.All(m => m.stat != StatType.MaxHP)).ToList();
+        for (int i = 0; i < PermanentData.GetStartPerks() && pool.Count > 0; i++)
+        {
+            var perk = pool[UnityEngine.Random.Range(0, pool.Count)];
+            pool.Remove(perk);
+            Stack(perk);
+            data.ownedPerkIds.Add(perk.name);
+        }
+        RecalculateSynergies();
+    }
+
     // ── 트리거형 효과 ──────────────────────────────────────
     void OnEnemyKilled(Vector3 position)
     {
@@ -204,5 +223,5 @@ public class PlayerPerks : MonoBehaviour
         return picked;
     }
 
-    static float Weight(PerkData perk) => perk.rarity == PerkRarity.Rare ? 0.4f : 1f;
+    static float Weight(PerkData perk) => perk.rarity == PerkRarity.Rare ? PermanentData.GetRareWeight() : 1f;
 }
