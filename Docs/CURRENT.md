@@ -1,4 +1,27 @@
-# 현재 작업 상태 — 2026-12-01
+# 현재 작업 상태 — 2026-12-09
+
+## 2026-12-09 — Patch09_Perks: 퍽(런 성장) 시스템 MVP
+
+M2(퍽/modifier)의 첫 단계. `Docs/TECH_DEBT.md` 2번 설계(StatSheet → 효과 → 데이터)를 MVP 크기로 줄여 구현했다.
+
+- `PerkData`(SO, Resources/Perks): 이름·설명·희귀도·최대 중첩·StatModifier[]. 10종은 `Tools > Perks > Build Perk Assets`로 생성
+  - 스탯 5: 강화 탄환(피해+20%), 속사(연사+15%), 가벼운 발걸음(이속+10%), 여분의 하트(최대HP+1), 고속탄(탄속+25%)
+  - 탄 형태 4: 관통탄, 확산 사격(+2발, 피해-10%), 분열탄(명중 시 파편 2), 유도탄 / 회피 1: 재빠른 구르기(쿨-25%)
+- `PlayerPerks`: 보유 퍽과 합산치. 소비자는 기본값을 바꾸지 않고 `PlayerPerks.Scale/Count`로 읽는다 (공유 SO 변조 없음)
+  - 반영: WeaponController(피해·연사·탄속·추가 탄), BulletController(관통·분열·유도), PlayerController(이속·구르기), PlayerStats(최대 HP)
+  - 런 이월: `GameData.ownedPerkIds`(에셋 이름), 다음 면 Awake에서 복원
+- `PerkChoiceUI`: 적이 있던 일반 전투방을 정리하면 3택1 (클릭 또는 1·2·3), 고르는 동안 시간 정지, 왼쪽에 보유 퍽 목록
+  - 선택창이 열려 있으면 사격·무기 교체(1·2·3) 입력을 막는다
+- 자동 점검 `PerkSmokeTest`: 방 정리→선택창→선택→수치→실제 사격(3발·관통/분열/유도)→다음 면 유지 → 통과
+  - 기존 `StageFlowSmokeTest`·`CirnoSmokeTest`도 재통과. 화면: `Docs/Artifacts/perk_choice.png`
+
+### 다음
+- 퍽 밸런스는 직접 플레이로 조정 (특히 확산·분열 중첩 시 화력)
+- 상점·겜블 품목을 퍽으로 교체, 트리거형 퍽(OnEnemyKilled 등)은 다음 단계
+
+---
+
+## 이전 기록 (2026-12-01)
 
 ## 2026-12-01 — Patch08_Cirno (Patch07_HubFlow 기준)
 

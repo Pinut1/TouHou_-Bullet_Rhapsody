@@ -56,6 +56,7 @@ public class GameData : MonoBehaviour
     public WeaponData[] savedWeaponSlots  = new WeaponData[3];
     public int[]        savedAmmoSlots    = new int[3];
     public int          savedWeaponIndex  = 0;
+    public System.Collections.Generic.List<string> ownedPerkIds = new System.Collections.Generic.List<string>(); // 이번 런에서 고른 퍽 (에셋 이름)
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -107,6 +108,7 @@ public class GameData : MonoBehaviour
         savedWeaponSlots  = new WeaponData[3];
         savedAmmoSlots    = new int[3];
         savedWeaponIndex  = 0;
+        ownedPerkIds.Clear();
     }
 
     // ─────────────────────────────────────────────

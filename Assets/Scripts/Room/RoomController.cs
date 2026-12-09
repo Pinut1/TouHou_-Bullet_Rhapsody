@@ -34,6 +34,7 @@ public class RoomController : MonoBehaviour
 
     private bool isActive  = false;
     private bool isCleared = false;
+    private bool hadEnemies = false;   // 적이 있던 전투방만 퍽 보상 (시작방 등 빈 방 제외)
 
     // ─────────────────────────────────────────────
     //  초기화
@@ -88,6 +89,7 @@ public class RoomController : MonoBehaviour
 
         if (enemySpawner != null)
             enemies = enemySpawner.SpawnEnemies();
+        hadEnemies = enemies.Count > 0;
 
         TrySpawnBoss();
     }
@@ -186,6 +188,10 @@ public class RoomController : MonoBehaviour
         OpenDoors();
         SpawnRewards();
         Debug.Log("[RoomController] 방 클리어!");
+
+        // 일반 전투방을 정리하면 퍽 3택1
+        if (hadEnemies && GetRoomNode()?.RoomType == RoomType.Normal)
+            PerkChoiceUI.Offer();
     }
 
     void SpawnRewards()

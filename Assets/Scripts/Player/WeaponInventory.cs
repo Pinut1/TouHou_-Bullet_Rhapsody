@@ -42,6 +42,9 @@ public class WeaponInventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // 퍽 선택창의 1·2·3 키와 겹치지 않게
+        if (PerkChoiceUI.IsOpen) return;
+
         WeaponSwap();
     }
 

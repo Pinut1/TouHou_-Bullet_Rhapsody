@@ -33,7 +33,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
     void Start()
     {
         // 영구 업그레이드 보너스 반영
-        maxHP += PermanentData.GetMaxHPBonus();
+        maxHP += PermanentData.GetMaxHPBonus() + PlayerPerks.Count(StatType.MaxHP);
 
         // 이전 스테이지에서 이월된 HP 복원 (없으면 maxHP로 시작)
         if (GameData.Instance != null && GameData.Instance.hasRunPlayerData && GameData.Instance.savedHP > 0)

@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         inventory = GetComponent<PlayerInventory>();
         animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        // 퍽(런 성장) — 프리팹을 건드리지 않고 런타임에 붙인다. 이전 면에서 고른 퍽은 Awake에서 복원
+        if (GetComponent<PlayerPerks>() == null) gameObject.AddComponent<PlayerPerks>();
         // DontDestroyOnLoad 제거 — 런 상태는 GameData가 보관, 플레이어는 씬 로컬
     }
 
@@ -58,7 +60,7 @@ public class PlayerController : MonoBehaviour
             {
                 speedMultiplier = 0f;
             }
-            rb.linearVelocity = moveInput * moveSpeed * speedMultiplier;
+            rb.linearVelocity = moveInput * PlayerPerks.Scale(moveSpeed, StatType.MoveSpeedPercent) * speedMultiplier;
         }
     }
 
@@ -124,7 +126,7 @@ public class PlayerController : MonoBehaviour
             isInvincible = true;
             rollDirection = moveInput;  // 구르기 방향 고정!
             rollTimer = rollDuration;
-            rollCoolTimer = rollCooldown;
+            rollCoolTimer = Mathf.Max(0.2f, PlayerPerks.Scale(rollCooldown, StatType.RollCooldownPercent));
         }
 
         

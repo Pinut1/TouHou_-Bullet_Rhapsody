@@ -31,11 +31,19 @@ public static class StageFlowSmokeTest
     static bool isBatch;
     static int runClears;
 
+    /// <summary>점검 시작·종료 시점 (화면 녹화 등 외부 도구가 붙는 자리)</summary>
+    public static event Action Started;
+    public static event Action Finishing;
+
+    // -smokeSlow: 패턴을 눈으로 볼 수 있게 단계마다 더 오래 기다린다 / -smokeQuit: 창 모드에서도 끝나면 에디터 종료
+    static bool HasArg(string arg) => Environment.GetCommandLineArgs().Contains(arg);
+    static float PhaseSeconds => HasArg("-smokeSlow") ? 5f : 1.5f;
+
     // 플레이 모드 진입 시 도메인 리로드로 정적 상태가 사라지므로, 리로드 뒤에 다시 이어 붙인다
     static StageFlowSmokeTest()
     {
         if (!SessionState.GetBool(RunningKey, false)) return;
-        isBatch = SessionState.GetBool(BatchKey, false);
+        isBatch = SessionState.GetBool(BatchKey, false) || HasArg("-smokeQuit");
         Application.logMessageReceived += OnLog;
         if (EditorApplication.isPlaying) StartSteps();
         else EditorApplication.playModeStateChanged += OnPlayModeChanged;
@@ -77,6 +85,7 @@ public static class StageFlowSmokeTest
         StageManager.OnRunCleared += CountRunClear;
         steps = Steps();
         EditorApplication.update += Tick;
+        Started?.Invoke();
     }
 
     static void CountRunClear() => runClears++;
@@ -149,7 +158,7 @@ public static class StageFlowSmokeTest
             {
                 Boss b = boss;
                 yield return Until($"{stage}면 패턴 진행 ({hit + 1})", () => b == null || b.IsDead || Running(b, executing), 30f);
-                yield return Wait(1.5f);
+                yield return Wait(PhaseSeconds);
                 if (boss == null || boss.IsDead) break;
                 boss.TakeDamage(boss.IsSpellActive ? boss.CurrentSpellHP : boss.CurrentHP);
             }
@@ -179,6 +188,7 @@ public static class StageFlowSmokeTest
 
     static void Finish()
     {
+        Finishing?.Invoke();
         EditorApplication.update -= Tick;
         Application.logMessageReceived -= OnLog;
         StageManager.OnRunCleared -= CountRunClear;

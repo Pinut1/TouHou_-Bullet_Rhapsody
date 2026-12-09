@@ -60,6 +60,10 @@ public class WeaponController : MonoBehaviour
         if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
             return;
 
+        // 퍽 선택창이 떠 있으면 클릭이 사격으로 새지 않게
+        if (PerkChoiceUI.IsOpen)
+            return;
+
         RotateTowardsMouse();
         UpdateSorting();
         Shoot();
@@ -80,7 +84,7 @@ public class WeaponController : MonoBehaviour
 
         if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
         {
-            nextFireTime = Time.time + weapon.fireRate;
+            nextFireTime = Time.time + weapon.fireRate / (1f + (PlayerPerks.Instance != null ? PlayerPerks.Instance.Get(StatType.FireRatePercent) : 0f));
 
             if (weapon.isHitscan)
             {
@@ -90,8 +94,7 @@ public class WeaponController : MonoBehaviour
             else if (weapon.bulletsPerShot <= 1)
             {
                 // 단발
-                GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, firePoint.rotation);
-                bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
+                FireBullet(weapon, firePoint.rotation.eulerAngles.z);
             }
             else
             {
@@ -102,9 +105,7 @@ public class WeaponController : MonoBehaviour
                 for (int i = 0; i < weapon.bulletsPerShot; i++)
                 {
                     float angle = startAngle + (weapon.spreadAngle * i);
-                    Quaternion rot = Quaternion.Euler(0, 0, angle);
-                    GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, rot);
-                    bullet.GetComponent<BulletController>().Init(weapon.bulletSpeed, weapon.bulletLifeTime, weapon.weaponDamage);
+                    FireBullet(weapon, angle);
                 }
             }
 
@@ -114,6 +115,25 @@ public class WeaponController : MonoBehaviour
                 StartCoroutine(Reload());
         }   
     }
+
+    // 탄 하나 발사 + 퍽 반영 (피해·탄속·관통·분열·유도), 추가 탄 퍽이면 좌우로 더 쏜다
+    void FireBullet(WeaponData weapon, float angle)
+    {
+        int extra = PlayerPerks.Count(StatType.ExtraShots);
+        for (int i = 0; i <= extra; i++)
+        {
+            // 0, +8, -8, +16, -16 ... 순서로 벌어진다
+            float offset = i == 0 ? 0f : ((i + 1) / 2) * 8f * (i % 2 == 1 ? 1f : -1f);
+            GameObject bullet = Instantiate(weapon.bulletPrefab, firePoint.position, Quaternion.Euler(0, 0, angle + offset));
+            var controller = bullet.GetComponent<BulletController>();
+            controller.Init(PlayerPerks.Scale(weapon.bulletSpeed, StatType.BulletSpeedPercent), weapon.bulletLifeTime, PerkDamage(weapon));
+            controller.ApplyPerks(PlayerPerks.Count(StatType.Pierce), PlayerPerks.Count(StatType.Split),
+                PlayerPerks.Instance != null ? PlayerPerks.Instance.Get(StatType.Homing) : 0f);
+        }
+    }
+
+    static int PerkDamage(WeaponData weapon)
+        => Mathf.Max(1, Mathf.RoundToInt(PlayerPerks.Scale(weapon.weaponDamage, StatType.DamagePercent)));
 
     void HitscanShot(WeaponData weapon)
     {
@@ -135,8 +155,9 @@ public class WeaponController : MonoBehaviour
             IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
             if (target != null)
             {
-                target.TakeDamage(weapon.weaponDamage);
-                DevLog.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {weapon.weaponDamage}");
+                int damage = PerkDamage(weapon);
+                target.TakeDamage(damage);
+                DevLog.Log($"[Hitscan] 명중: {hit.collider.name}, 데미지: {damage}");
             }
         }
         else
