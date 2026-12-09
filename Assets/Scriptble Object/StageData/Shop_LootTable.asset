@@ -20,7 +20,5 @@ MonoBehaviour:
     weight: 40
   - item: {fileID: 11400000, guid: 228c734e5f9e56a4b9bd6adc3b26a4d5, type: 2}
     weight: 30
-  - item: {fileID: 11400000, guid: a54130fde3fa13b439a322ef870d89d8, type: 2}
-    weight: 10
   - item: {fileID: 11400000, guid: 40bc5cfd7956fe44eaa996f6464d2ba2, type: 2}
     weight: 30

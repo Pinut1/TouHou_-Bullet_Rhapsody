@@ -121,6 +121,7 @@ public static class PerkSmokeTest
 
         // 1) 일반 전투방 하나를 실제로 정리
         var room = StageManager.Instance.CurrentRooms.FirstOrDefault(r => r.RoomType == RoomType.Normal && r.Controller != null);
+        log.Add("  방 구성: " + string.Join(", ", StageManager.Instance.CurrentRooms.GroupBy(r => r.RoomType).Select(g => $"{g.Key} {g.Count()}")));
         if (room == null) { problems.Add("[퍽] 일반 전투방 없음"); yield break; }
         var playerGo = UnityEngine.Object.FindFirstObjectByType<PlayerController>().gameObject;
         playerGo.transform.position = room.Controller.transform.position;

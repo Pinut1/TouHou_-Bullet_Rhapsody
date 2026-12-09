@@ -23,6 +23,13 @@ public class WeaponSlotUI : MonoBehaviour
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
             weaponInventory = player.GetComponent<WeaponInventory>();
+
+        // 무기는 기본 권총 하나 — 2·3번 슬롯은 숨긴다 (성장은 퍽으로)
+        for (int i = 1; i < 3; i++)
+        {
+            if (slotBorders.Length > i && slotBorders[i] != null) slotBorders[i].gameObject.SetActive(false);
+            if (slotImages.Length > i && slotImages[i] != null) slotImages[i].gameObject.SetActive(false);
+        }
     }
 
     void Update()
