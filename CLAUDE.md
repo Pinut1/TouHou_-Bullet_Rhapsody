@@ -21,14 +21,24 @@
 | `G:\Tohou\TouHou_WebGL_Build` | 웹 빌드 전용 (detached). 빌드용 수정(WebGLBuild.cs·TitleRestyle.cs·타이틀 씬·텍스처 크기)은 **커밋하지 않는다** |
 | `C:\...\OneDrive\Documents\GitHub\TouHou_-Bullet_Rhapsody`, `G:\Tohou\TouHou_-Bullet_Rhapsody` | 쓰지 않는다 (옛 브랜치) |
 
-### 유니티가 열려 있을 때
-- 작업 폴더에 `Temp/UnityLockfile`이 있으면 유니티가 열린 것 → **배치 모드 실행 금지** (프로젝트 잠금). 코드·데이터 파일만 고치고, 확인은 개발자가 에디터에서 한다
-- 에셋을 만드는 에디터 메뉴(`Tools > ...`)가 필요하면 개발자에게 메뉴 실행을 부탁하거나, 유니티를 닫은 뒤 배치로 돌린다
-- 자동 점검(`Tools > Smoke Test`)도 유니티가 닫혀 있을 때 배치로, 또는 개발자가 메뉴로 실행
+### 유니티 CLI 적극 활용 (2026-12-14 변경)
+열려 있는 에디터에는 **Unity CLI(`unity`)로 직접 명령**한다. 프로젝트에 `com.unity.pipeline` 패키지가 있어야 연결된다 (`Packages/manifest.json`).
+- 연결 확인: `unity status` → `G:\Tohou\TouHou_Cirno`가 `ready`로 보이면 연결됨. 명령은 `cd G:/Tohou/TouHou_Cirno` 후 `unity command <이름> --인자 값`
+- 자주 쓰는 명령
+  - 메뉴 실행(자동 점검·에셋 생성): `unity command invoke_menu --path "Tools/Smoke Test/Stage Flow"`
+  - 컴파일: `unity command recompile` → `unity command recompile_status` / 오류 확인: `unity command console.status`, `unity command get` (콘솔)
+  - 씬: `unity command list_open`, `unity command open --path Assets/Scenes/DebugScene.unity`
+  - 플레이 모드: `editor.playmode` 그룹의 `start` / `stop` / `pause`
+  - 화면 캡처: `capture` 그룹의 `game_view` / `scene_view` (결과를 직접 보고 확인)
+  - 전체 목록: `unity list`, 검색: `unity command --query <단어>`
+- **씬을 여는 명령 전에** `list_open`으로 `isDirty`를 확인한다. 저장 안 된 변경이 있으면 개발자에게 먼저 묻는다. 점검이 끝나면 원래 열려 있던 씬으로 되돌린다
+- **플레이 모드에 들어가는 점검**(Stage Flow·Cirno·Meiling·Perk·Meta)은 개발자가 에디터로 테스트하는 중이면 끊기므로, 돌리기 전에 한마디 하고 돌린다. 정적 점검(Hub Scene)과 Map Generation은 바로 돌려도 된다
+- 코드를 고친 뒤에는 개발자가 창을 누르기를 기다리지 말고 `recompile` → `console.status`로 컴파일 오류부터 확인한다
+- 에디터가 **닫혀 있을 때만** 배치 모드(`Unity.exe -batchmode -executeMethod ...`)를 쓴다. `Temp/UnityLockfile`이 있거나 `unity status`에 프로젝트가 보이면 배치 모드 금지 (프로젝트 잠금)
 
 ### 테스트 → 배포 순서
 1. **유니티 테스트 방(DebugScene)** 에서 개발자가 확인 — 보스는 디버그 패널로 바로 스폰, F1 치트 패널 · F3 무적 · F4 피해 100 · F5 보스방 이동
-2. 자동 점검 통과 (StageFlow · Cirno/Meiling · Perk · MapGen · Meta · HubSceneCheck)
+2. 자동 점검 통과 (StageFlow · Cirno/Meiling · Perk · MapGen · Meta · HubSceneCheck) — 에디터가 열려 있으면 Unity CLI로 메뉴 실행
 3. 필요할 때만 WebGL 로컬 확인 (`python -m http.server 8765 -d G:\Tohou\TouHou_WebGL_Build\Builds\WebGL`)
 4. **개발자 OK를 받은 뒤에만** PR 병합 → 웹 빌드 → 포트폴리오 사이트 배포. OK는 그때그때 받는다 (이전 OK가 다음 배포를 허락하지 않음)
 
