@@ -33,6 +33,8 @@
   - 전체 목록: `unity list`, 검색: `unity command --query <단어>`
 - **씬을 여는 명령 전에** `list_open`으로 `isDirty`를 확인한다. 저장 안 된 변경이 있으면 개발자에게 먼저 묻는다. 점검이 끝나면 원래 열려 있던 씬으로 되돌린다
 - **플레이 모드에 들어가는 점검**(Stage Flow·Cirno·Meiling·Perk·Meta)은 개발자가 에디터로 테스트하는 중이면 끊기므로, 돌리기 전에 한마디 하고 돌린다. 정적 점검(Hub Scene)과 Map Generation은 바로 돌려도 된다
+  - 에디터 창이 포커스를 잃으면 플레이 모드가 멈춰 게임 시간이 0에서 안 움직인다 → 먼저 `unity command set_run_in_background --enabled true`, 끝나면 `--enabled false` (에디터 전용 덮어쓰기라 빌드에는 안 들어감)
+  - 결과는 `Docs/Artifacts/*.txt` 수정 시각이 바뀌면 읽고, 중간에 `unity command game_view --output-path <png>`로 화면을 찍어 직접 본다
 - 코드를 고친 뒤에는 개발자가 창을 누르기를 기다리지 말고 `recompile` → `console.status`로 컴파일 오류부터 확인한다
 - 에디터가 **닫혀 있을 때만** 배치 모드(`Unity.exe -batchmode -executeMethod ...`)를 쓴다. `Temp/UnityLockfile`이 있거나 `unity status`에 프로젝트가 보이면 배치 모드 금지 (프로젝트 잠금)
 
