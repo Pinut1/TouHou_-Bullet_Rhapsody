@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Spoils
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC804\uB9AC\uD488"
-  description: "\uBC29\uC744 \uC815\uB9AC\uD560 \uB54C\uB9C8\uB2E4 \uACE8\uB4DC +5"
+  description: "\uBC29\uC744 \uC815\uB9AC\uD560 \uB54C\uB9C8\uB2E4 \uACE8\uB4DC +8"
   rarity: 0
   maxStacks: 3
   color: {r: 1, g: 0.85, b: 0.2, a: 1}
   tags: 04000000
   modifiers:
   - stat: 17
-    value: 5
+    value: 8

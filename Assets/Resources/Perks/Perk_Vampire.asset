@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Perk_Vampire
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uD761\uD608 \uD0C4\uD658"
-  description: "\uC801\uC744 \uCC98\uCE58\uD558\uBA74 8% \uD655\uB960\uB85C \uCCB4\uB825
+  description: "\uC801\uC744 \uCC98\uCE58\uD558\uBA74 12% \uD655\uB960\uB85C \uCCB4\uB825
     1 \uD68C\uBCF5"
   rarity: 1
   maxStacks: 2
@@ -21,4 +21,4 @@ MonoBehaviour:
   tags: 0400000003000000
   modifiers:
   - stat: 12
-    value: 0.08
+    value: 0.12

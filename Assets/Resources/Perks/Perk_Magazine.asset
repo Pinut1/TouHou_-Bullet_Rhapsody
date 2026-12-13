@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Magazine
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uD0C4\uCC3D \uD655\uC7A5"
-  description: "\uC7A5\uD0C4 \uC218 +50%"
+  description: "\uC7A5\uD0C4 \uC218 +100%"
   rarity: 0
   maxStacks: 2
   color: {r: 0.85, g: 0.75, b: 0.5, a: 1}
   tags: 01000000
   modifiers:
   - stat: 10
-    value: 0.5
+    value: 1

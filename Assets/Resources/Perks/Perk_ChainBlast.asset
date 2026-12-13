@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Perk_ChainBlast
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC5F0\uC1C4 \uD3ED\uBC1C"
-  description: "\uC801\uC744 \uCC98\uCE58\uD558\uBA74 \uC8FC\uBCC0\uC5D0 \uC791\uC740
-    \uD3ED\uBC1C"
+  description: "\uC801\uC744 \uCC98\uCE58\uD558\uBA74 \uC8FC\uBCC0\uC5D0 \uD3ED\uBC1C
+    (\uD0C4 \uD53C\uD574\uB9CC\uD07C)"
   rarity: 1
   maxStacks: 2
   color: {r: 1, g: 0.5, b: 0.15, a: 1}

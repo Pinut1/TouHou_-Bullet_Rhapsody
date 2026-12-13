@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Reload
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uBE60\uB978 \uC7A5\uC804"
-  description: "\uC7AC\uC7A5\uC804 \uC2DC\uAC04 -30%"
+  description: "\uC7AC\uC7A5\uC804 \uC2DC\uAC04 -40%"
   rarity: 0
   maxStacks: 2
   color: {r: 0.6, g: 0.9, b: 0.8, a: 1}
   tags: 02000000
   modifiers:
   - stat: 11
-    value: -0.3
+    value: -0.4

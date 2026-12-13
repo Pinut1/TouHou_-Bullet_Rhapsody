@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Perk_Spread
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uD655\uC0B0 \uC0AC\uACA9"
-  description: "\uC88C\uC6B0\uB85C \uD0C4\uC774 1\uBC1C\uC529 \uB354 \uB098\uAC11\uB2C8\uB2E4\n(\uD0C4
-    \uD53C\uD574 -10%)"
+  description: "\uC88C\uC6B0\uB85C \uD0C4\uC774 1\uBC1C\uC529 \uB354 \uB098\uAC11\uB2C8\uB2E4"
   rarity: 1
   maxStacks: 2
   color: {r: 1, g: 0.85, b: 0.3, a: 1}
@@ -22,5 +21,3 @@ MonoBehaviour:
   modifiers:
   - stat: 7
     value: 2
-  - stat: 0
-    value: -0.1

@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Split
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uBD84\uC5F4\uD0C4"
-  description: "\uBA85\uC911\uD558\uBA74 \uC791\uC740 \uD30C\uD3B8 2\uAC1C\uB85C
-    \uAC08\uB77C\uC9D1\uB2C8\uB2E4"
+  description: "\uBA85\uC911\uD558\uBA74 \uD30C\uD3B8 3\uAC1C\uB85C \uAC08\uB77C\uC9D1\uB2C8\uB2E4"
   rarity: 1
   maxStacks: 2
   color: {r: 0.55, g: 0.75, b: 1, a: 1}
   tags: 01000000
   modifiers:
   - stat: 8
-    value: 2
+    value: 3

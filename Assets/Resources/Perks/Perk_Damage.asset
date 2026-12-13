@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Damage
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uAC15\uD654 \uD0C4\uD658"
-  description: "\uD0C4 \uD53C\uD574 +20%"
+  description: "\uD0C4 \uD53C\uD574 +30%"
   rarity: 0
   maxStacks: 5
   color: {r: 0.95, g: 0.35, b: 0.35, a: 1}
   tags: 00000000
   modifiers:
   - stat: 0
-    value: 0.2
+    value: 0.3

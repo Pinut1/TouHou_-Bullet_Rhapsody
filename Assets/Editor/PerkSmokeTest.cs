@@ -162,10 +162,10 @@ public static class PerkSmokeTest
         Check("태그 수 (화력 6·탄막 6·기동 4·생존 4·사냥 4)", perks.TagCount(PerkTag.Firepower) == 6 && perks.TagCount(PerkTag.Barrage) == 6
             && perks.TagCount(PerkTag.Mobility) == 4 && perks.TagCount(PerkTag.Survival) == 4 && perks.TagCount(PerkTag.Hunt) == 4);
         Check("최대 체력 +2 (퍽 1 + 생존 시너지 1)", stats.maxHP == 5 + PermanentData.GetMaxHPBonus() + 2, $"{hpBefore} → {stats.maxHP}");
-        // 강화 +20%, 확산 -10%, 저격 +35%, 화력 시너지 +10% +15% → +70%
-        Check("피해 배율 +70%", Mathf.Approximately(PlayerPerks.Scale(10f, StatType.DamagePercent), 17f), $"10 → {PlayerPerks.Scale(10f, StatType.DamagePercent):0.##}");
-        Check("이동 속도 +20% (퍽 10% + 기동 시너지 10%)", Mathf.Approximately(PlayerPerks.Scale(pc.moveSpeed, StatType.MoveSpeedPercent), pc.moveSpeed * 1.2f));
-        Check("관통 2 (퍽 1 + 탄막 시너지 1) · 추가 탄 2 · 분열 2", PlayerPerks.Count(StatType.Pierce) == 2 && PlayerPerks.Count(StatType.ExtraShots) == 2 && PlayerPerks.Count(StatType.Split) == 2);
+        // 강화 +30%, 저격 +50%, 화력 시너지 +15% +25% → +120%
+        Check("피해 배율 +120%", Mathf.Approximately(PlayerPerks.Scale(10f, StatType.DamagePercent), 22f), $"10 → {PlayerPerks.Scale(10f, StatType.DamagePercent):0.##}");
+        Check("이동 속도 +30% (퍽 15% + 기동 시너지 15%)", Mathf.Approximately(PlayerPerks.Scale(pc.moveSpeed, StatType.MoveSpeedPercent), pc.moveSpeed * 1.3f));
+        Check("관통 2 (퍽 1 + 탄막 시너지 1) · 추가 탄 2 · 분열 3", PlayerPerks.Count(StatType.Pierce) == 2 && PlayerPerks.Count(StatType.ExtraShots) == 2 && PlayerPerks.Count(StatType.Split) == 3);
 
         // 트리거형
         var time = TimeManager.Instance;
@@ -173,17 +173,17 @@ public static class PerkSmokeTest
         {
             time.currentGauge = 0f;
             RunEvents.RaiseEnemyKilled(playerGo.transform.position + new Vector3(50f, 50f));
-            Check("처치 → 게이지 +13 (호흡 8 + 사냥 시너지 5)", Mathf.Approximately(time.currentGauge, 13f), $"{time.currentGauge}");
+            Check("처치 → 게이지 +20 (호흡 12 + 사냥 시너지 8)", Mathf.Approximately(time.currentGauge, 20f), $"{time.currentGauge}");
         }
         var inventoryGold = playerGo.GetComponent<PlayerInventory>();
         int goldBefore = inventoryGold.gold;
         stats.currentHP = 1;
         RunEvents.RaiseRoomCleared();
-        Check("방 정리 → 골드 +5, 체력 +1", inventoryGold.gold == goldBefore + 5 && stats.currentHP == 2, $"골드 {goldBefore}→{inventoryGold.gold}, 체력 {stats.currentHP}");
+        Check("방 정리 → 골드 +8, 체력 +1", inventoryGold.gold == goldBefore + 8 && stats.currentHP == 2, $"골드 {goldBefore}→{inventoryGold.gold}, 체력 {stats.currentHP}");
         float dmgBefore = perks.Get(StatType.DamagePercent);
         RunEvents.RaiseRolled();
-        Check("구르기 → 1.5초간 피해 +40%", Mathf.Approximately(perks.Get(StatType.DamagePercent), dmgBefore + 0.4f));
-        Check("피격 탄 소거 반경 4.5 (결계 2.5 + 생존 시너지 2)", Mathf.Approximately(perks.Get(StatType.HitClearRadius), 4.5f));
+        Check("구르기 → 2초간 피해 +60%", Mathf.Approximately(perks.Get(StatType.DamagePercent), dmgBefore + 0.6f));
+        Check("피격 탄 소거 반경 5.5 (결계 3.5 + 생존 시너지 2)", Mathf.Approximately(perks.Get(StatType.HitClearRadius), 5.5f));
 
         // 3) 실제 사격: 추가 탄 수와 탄에 실린 퍽 값
         var weapon = playerGo.GetComponentInChildren<WeaponController>();
@@ -195,10 +195,10 @@ public static class PerkSmokeTest
         if (shot.Count > 0)
         {
             var b = shot[0];
-            Check("탄에 관통·분열·유도 적용", Get<int>(b, "pierceLeft") == 2 && Get<int>(b, "splitCount") == 2 && Get<float>(b, "homing") > 0f);
+            Check("탄에 관통·분열·유도 적용", Get<int>(b, "pierceLeft") == 2 && Get<int>(b, "splitCount") == 3 && Get<float>(b, "homing") > 0f);
         }
 
-        Check("장탄 +50%", WeaponController.MaxAmmo(inventory.currentWeapon) == Mathf.RoundToInt(inventory.currentWeapon.maxAmmo * 1.5f),
+        Check("장탄 +100%", WeaponController.MaxAmmo(inventory.currentWeapon) == Mathf.RoundToInt(inventory.currentWeapon.maxAmmo * 2f),
             $"{inventory.currentWeapon.maxAmmo} → {WeaponController.MaxAmmo(inventory.currentWeapon)}");
 
         // 4) 다음 면으로 넘어가도 유지

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Perk_Marksman
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC800\uACA9 \uC790\uC138"
-  description: "\uD0C4 \uD53C\uD574 +35%, \uC5F0\uC0AC \uC18D\uB3C4 -15%"
+  description: "\uD0C4 \uD53C\uD574 +50%, \uC5F0\uC0AC \uC18D\uB3C4 -10%"
   rarity: 0
   maxStacks: 3
   color: {r: 0.85, g: 0.3, b: 0.5, a: 1}
   tags: 00000000
   modifiers:
   - stat: 0
-    value: 0.35
+    value: 0.5
   - stat: 1
-    value: -0.15
+    value: -0.1

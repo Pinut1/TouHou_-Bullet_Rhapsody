@@ -51,7 +51,7 @@ public class BulletController : MonoBehaviour
         if (Time.time >= nextRetarget)
         {
             nextRetarget = Time.time + 0.15f;
-            homingTarget = FindNearestEnemy(6f);
+            homingTarget = FindNearestEnemy(8f);
         }
         if (homingTarget == null) return;
 
@@ -111,7 +111,7 @@ public class BulletController : MonoBehaviour
             var bullet = frag.GetComponent<BulletController>();
             bullet.isFragment = true;
             bullet.alreadyHit.Add(hitTarget);
-            bullet.Init(bulletSpeed * 0.8f, 0.4f, Mathf.Max(1, damage / 2));
+            bullet.Init(bulletSpeed * 0.8f, 0.5f, Mathf.Max(1, damage * 2 / 3));
         }
     }
 }

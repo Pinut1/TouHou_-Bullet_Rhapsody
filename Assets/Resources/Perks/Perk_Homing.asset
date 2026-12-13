@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Homing
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC720\uB3C4\uD0C4"
-  description: "\uD0C4\uC774 \uAC00\uAE4C\uC6B4 \uC801 \uCABD\uC73C\uB85C \uD718\uC5B4\uC9D1\uB2C8\uB2E4"
+  description: "\uD0C4\uC774 \uAC00\uAE4C\uC6B4 \uC801\uC744 \uCAD3\uC544\uAC11\uB2C8\uB2E4"
   rarity: 1
   maxStacks: 2
   color: {r: 0.75, g: 1, b: 0.4, a: 1}
   tags: 01000000
   modifiers:
   - stat: 9
-    value: 1
+    value: 2.5

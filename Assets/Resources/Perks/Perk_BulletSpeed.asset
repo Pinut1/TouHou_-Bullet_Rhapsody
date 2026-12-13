@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_BulletSpeed
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uACE0\uC18D\uD0C4"
-  description: "\uD0C4\uC18D +25%"
+  description: "\uD0C4\uC18D +35%"
   rarity: 0
   maxStacks: 3
   color: {r: 0.4, g: 0.85, b: 0.95, a: 1}
   tags: 01000000
   modifiers:
   - stat: 3
-    value: 0.25
+    value: 0.35

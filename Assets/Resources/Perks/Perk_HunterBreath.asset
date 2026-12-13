@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC0AC\uB0E5\uAFBC\uC758 \uD638\uD761"
   description: "\uC801\uC744 \uCC98\uCE58\uD558\uBA74 \uBD88\uB9BF \uD0C0\uC784 \uAC8C\uC774\uC9C0
-    +8"
+    +12"
   rarity: 0
   maxStacks: 3
   color: {r: 0.5, g: 0.6, b: 1, a: 1}
   tags: 04000000
   modifiers:
   - stat: 14
-    value: 8
+    value: 12

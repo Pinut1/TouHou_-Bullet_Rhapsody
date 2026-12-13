@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "\uBC29\uC744 \uC815\uB9AC\uD560 \uB54C\uB9C8\uB2E4 \uCCB4\uB825 1
     \uD68C\uBCF5"
   rarity: 1
-  maxStacks: 1
+  maxStacks: 2
   color: {r: 0.55, g: 1, b: 0.7, a: 1}
   tags: 03000000
   modifiers:

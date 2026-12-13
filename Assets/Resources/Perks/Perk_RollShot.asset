@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Perk_RollShot
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uB3CC\uC9C4 \uC0AC\uACA9"
-  description: "\uAD6C\uB974\uAE30 \uC9C1\uD6C4 1.5\uCD08\uAC04 \uD0C4 \uD53C\uD574
-    +40%"
+  description: "\uAD6C\uB974\uAE30 \uC9C1\uD6C4 2\uCD08\uAC04 \uD0C4 \uD53C\uD574
+    +60%"
   rarity: 0
   maxStacks: 3
   color: {r: 1, g: 0.75, b: 0.55, a: 1}
   tags: 0200000000000000
   modifiers:
   - stat: 18
-    value: 0.4
+    value: 0.6

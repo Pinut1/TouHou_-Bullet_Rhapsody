@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_FireRate
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC18D\uC0AC"
-  description: "\uC5F0\uC0AC \uC18D\uB3C4 +15%"
+  description: "\uC5F0\uC0AC \uC18D\uB3C4 +25%"
   rarity: 0
   maxStacks: 5
   color: {r: 1, g: 0.6, b: 0.25, a: 1}
   tags: 00000000
   modifiers:
   - stat: 1
-    value: 0.15
+    value: 0.25

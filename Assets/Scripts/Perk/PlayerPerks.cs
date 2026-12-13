@@ -27,11 +27,11 @@ public class PlayerPerks : MonoBehaviour
     /// <summary>태그별 시너지: (필요 개수, 보너스)</summary>
     public static readonly Dictionary<PerkTag, (int need, StatModifier bonus)[]> Synergies = new Dictionary<PerkTag, (int, StatModifier)[]>
     {
-        [PerkTag.Firepower] = new[] { (2, Mod(StatType.DamagePercent, 0.1f)),       (4, Mod(StatType.DamagePercent, 0.15f)) },
-        [PerkTag.Barrage]   = new[] { (2, Mod(StatType.BulletSpeedPercent, 0.15f)),  (4, Mod(StatType.Pierce, 1f)) },
-        [PerkTag.Mobility]  = new[] { (2, Mod(StatType.RollCooldownPercent, -0.15f)), (4, Mod(StatType.MoveSpeedPercent, 0.1f)) },
+        [PerkTag.Firepower] = new[] { (2, Mod(StatType.DamagePercent, 0.15f)),      (4, Mod(StatType.DamagePercent, 0.25f)) },
+        [PerkTag.Barrage]   = new[] { (2, Mod(StatType.BulletSpeedPercent, 0.2f)),   (4, Mod(StatType.Pierce, 1f)) },
+        [PerkTag.Mobility]  = new[] { (2, Mod(StatType.RollCooldownPercent, -0.2f)),  (4, Mod(StatType.MoveSpeedPercent, 0.15f)) },
         [PerkTag.Survival]  = new[] { (2, Mod(StatType.MaxHP, 1f)),                  (4, Mod(StatType.HitClearRadius, 2f)) },
-        [PerkTag.Hunt]      = new[] { (2, Mod(StatType.KillGauge, 5f)),              (4, Mod(StatType.KillHealChance, 0.05f)) },
+        [PerkTag.Hunt]      = new[] { (2, Mod(StatType.KillGauge, 8f)),              (4, Mod(StatType.KillHealChance, 0.05f)) },
     };
 
     static StatModifier Mod(StatType stat, float value) => new StatModifier { stat = stat, value = value };
@@ -170,14 +170,14 @@ public class PlayerPerks : MonoBehaviour
         if (blasts > 0) Explode(position, blasts);
     }
 
-    // 연쇄 폭발: 처치 지점 주변 적에게 무기 피해의 60% × 중첩 수
+    // 연쇄 폭발: 처치 지점 주변 적에게 무기 피해 × 중첩 수
     void Explode(Vector3 position, int stack)
     {
         var weapon = GetComponent<WeaponInventory>()?.currentWeapon;
-        int damage = weapon != null ? Mathf.Max(1, Mathf.RoundToInt(WeaponController.PerkDamage(weapon) * 0.6f * stack)) : stack;
-        foreach (var hit in Physics2D.OverlapCircleAll(position, 1.8f, LayerMask.GetMask("Enemy")))
+        int damage = weapon != null ? Mathf.Max(1, Mathf.RoundToInt(WeaponController.PerkDamage(weapon) * stack)) : stack;
+        foreach (var hit in Physics2D.OverlapCircleAll(position, 2.2f, LayerMask.GetMask("Enemy")))
             hit.GetComponentInParent<IDamageable>()?.TakeDamage(damage);
-        PerkFx.Ring(position, 1.8f, new Color(1f, 0.55f, 0.2f));
+        PerkFx.Ring(position, 2.2f, new Color(1f, 0.55f, 0.2f));
     }
 
     void OnPlayerHit()
@@ -200,7 +200,7 @@ public class PlayerPerks : MonoBehaviour
 
     void OnRolled()
     {
-        if (Get(StatType.RollDamagePercent) > 0) rollBoostUntil = Time.time + 1.5f;
+        if (Get(StatType.RollDamagePercent) > 0) rollBoostUntil = Time.time + 2f;
     }
 
     /// <summary>아직 더 받을 수 있는 퍽 중에서 서로 다른 count개를 고른다. 희귀 퍽은 덜 나온다.</summary>

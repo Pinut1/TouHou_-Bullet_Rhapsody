@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Perk_Roll
   m_EditorClassIdentifier: Assembly-CSharp::PerkData
   displayName: "\uC7AC\uBE60\uB978 \uAD6C\uB974\uAE30"
-  description: "\uAD6C\uB974\uAE30 \uCFE8\uD0C0\uC784 -25%"
+  description: "\uAD6C\uB974\uAE30 \uCFE8\uD0C0\uC784 -35%"
   rarity: 0
   maxStacks: 2
   color: {r: 0.9, g: 0.9, b: 0.9, a: 1}
   tags: 02000000
   modifiers:
   - stat: 4
-    value: -0.25
+    value: -0.35
