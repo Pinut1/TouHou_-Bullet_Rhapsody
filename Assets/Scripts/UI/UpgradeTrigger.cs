@@ -29,10 +29,8 @@ public class UpgradeTrigger : MonoBehaviour
         if (!_inRange) return;
         if (!Input.GetKeyDown(KeyCode.E)) return;
 
-        if (upgradePanel == null) return;
-
-        bool isOpen = upgradePanel.activeSelf;
-        upgradePanel.SetActive(!isOpen);
+        // 퍽 메타 성장까지 들어간 새 강화 창 (기존 3칸 패널은 열지 않음)
+        MetaUpgradeUI.Toggle();
     }
 
     // ─────────────────────────────────────────────
@@ -50,5 +48,6 @@ public class UpgradeTrigger : MonoBehaviour
         _inRange = false;
         if (interactPrompt  != null) interactPrompt.SetActive(false);
         if (upgradePanel    != null) upgradePanel.SetActive(false);
+        MetaUpgradeUI.Close();
     }
 }

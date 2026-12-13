@@ -54,30 +54,18 @@ public class MapGenerator : MonoBehaviour
         int targetRooms = normalRoomCount + shopRoomCount + gambleRoomCount + secretRoomCount + 2;
 
         // ── 1. while 루프 기반 BSP 분할 ───────────────────────
-        // 가장 큰 잎 노드를 targetRooms개가 될 때까지 반복 분할
+        // 큰 잎부터 targetRooms개가 될 때까지 반복 분할
         // → Inspector 값이 실제 방 개수를 정확히 제어함
-        var leaves = new List<BSPNode>
+        // 가장 큰 잎이 가늘어서 못 나누면 다음으로 큰 잎을 나눈다 (예전에는 여기서 멈춰
+        // 맵의 절반이 목표보다 방이 적었음). 그래도 모자라면 처음부터 다시 나눈다.
+        List<BSPNode> leaves = null;
+        for (int attempt = 0; attempt < 20; attempt++)
         {
-            new BSPNode(new RectInt(0, 0, mapWidth, mapHeight))
-        };
-
-        while (leaves.Count < targetRooms)
-        {
-            // 가장 큰 잎 선택 (면적 기준)
-            BSPNode biggest = leaves
-                .OrderByDescending(l => l.Rect.width * l.Rect.height)
-                .First();
-
-            if (!TrySplit(biggest, out var left, out var right))
-            {
-                Debug.LogWarning("[MapGenerator] 더 이상 분할 불가 — 맵 크기 또는 방 크기 파라미터 확인");
-                break;
-            }
-
-            leaves.Remove(biggest);
-            leaves.Add(left);
-            leaves.Add(right);
+            leaves = SplitLeaves(targetRooms);
+            if (leaves.Count >= targetRooms) break;
         }
+        if (leaves.Count < targetRooms)
+            Debug.LogWarning($"[MapGenerator] 목표 {targetRooms}개 중 {leaves.Count}개만 분할 — 맵 크기 또는 방 크기 파라미터 확인");
 
         if (leaves.Count < 2)
         {
@@ -106,6 +94,30 @@ public class MapGenerator : MonoBehaviour
 
         Debug.Log($"[MapGenerator] 생성 완료: 방 {Rooms.Count}개 (목표 {targetRooms}), 복도 {Corridors.Count}개");
         return Rooms;
+    }
+
+    List<BSPNode> SplitLeaves(int targetRooms)
+    {
+        var leaves = new List<BSPNode>
+        {
+            new BSPNode(new RectInt(0, 0, mapWidth, mapHeight))
+        };
+
+        while (leaves.Count < targetRooms)
+        {
+            bool split = false;
+            foreach (var leaf in leaves.OrderByDescending(l => l.Rect.width * l.Rect.height).ToList())
+            {
+                if (!TrySplit(leaf, out var left, out var right)) continue;
+                leaves.Remove(leaf);
+                leaves.Add(left);
+                leaves.Add(right);
+                split = true;
+                break;
+            }
+            if (!split) break;
+        }
+        return leaves;
     }
 
     // ── BSP 분할 시도 ──────────────────────────────────────────

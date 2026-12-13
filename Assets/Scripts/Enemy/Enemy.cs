@@ -222,6 +222,7 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
 
     public virtual void TakeDamage(int damage)
     {
+        if (isDying) return;
         currentHealth -= damage;
         if (currentHealth <= 0)
         {
@@ -229,9 +230,15 @@ public class Enemy : MonoBehaviour, IDamageable, ITrackableEnemy
         }
     }
 
+    // 같은 프레임에 여러 번 맞아도(관통·분열·폭발) 처치는 한 번만 — Destroy는 프레임 끝에 일어난다
+    protected bool isDying;
+
     protected virtual void Die()
     {
+        if (isDying) return;
+        isDying = true;
         StopAllCoroutines();
+        RunEvents.RaiseEnemyKilled(transform.position);
 
         // ── 집계 호출 ──────────────────────────────
         // EnemyData.scoreValue 기준으로 점수 누적

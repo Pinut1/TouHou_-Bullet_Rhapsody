@@ -37,11 +37,16 @@ public static class PermanentData
     private static string KEY_HP_UPGRADE    => $"s{_activeSlot}_hp_up";
     private static string KEY_GAUGE_UPGRADE => $"s{_activeSlot}_gauge_up";
     private static string KEY_GOLD_UPGRADE  => $"s{_activeSlot}_gold_up";
+    // 퍽 관련 메타 성장 (2026-12-09)
+    private static string KEY_REROLL        => $"s{_activeSlot}_reroll_up";
+    private static string KEY_EXTRA_CHOICE  => $"s{_activeSlot}_choice_up";
+    private static string KEY_START_PERK    => $"s{_activeSlot}_startperk_up";
+    private static string KEY_RARE_CHANCE   => $"s{_activeSlot}_rare_up";
 
     // ─────────────────────────────────────────────
     //  업그레이드 종류
     // ─────────────────────────────────────────────
-    public enum UpgradeType { MaxHP, Gauge, StartGold }
+    public enum UpgradeType { MaxHP, Gauge, StartGold, Reroll, ExtraChoice, StartPerk, RareChance }
 
     // ─────────────────────────────────────────────
     //  업그레이드 설정 (레벨 0→1, 1→2, 2→3 비용 - 데모 기준)
@@ -49,11 +54,37 @@ public static class PermanentData
     public static readonly int[] MaxHPCost     = { 10, 20, 35 };
     public static readonly int[] GaugeCost     = { 15, 25, 40 };
     public static readonly int[] StartGoldCost = {  8, 15, 25 };
+    public static readonly int[] RerollCost      = { 12, 25, 40 };
+    public static readonly int[] ExtraChoiceCost = { 45 };
+    public static readonly int[] StartPerkCost   = { 20, 40 };
+    public static readonly int[] RareChanceCost  = { 15, 30, 50 };
 
     public const int MaxHPPerLevel     = 1;   // 레벨당 최대 HP +1
     public const int GaugePerLevel     = 10;  // 레벨당 게이지 +10
     public const int StartGoldPerLevel = 20;  // 레벨당 시작 골드 +20
-    public const int MaxUpgradeLevel   = 3;
+    public const int MaxUpgradeLevel   = 3;   // 기존 3종 기준 (UpgradeUI 호환)
+
+    /// <summary>종류별 최대 레벨 (비용 배열 길이)</summary>
+    public static int MaxLevel(UpgradeType type) => Costs(type).Length;
+
+    /// <summary>다음 레벨 비용 (최대 레벨이면 0)</summary>
+    public static int NextCost(UpgradeType type)
+    {
+        int level = GetUpgrade(type);
+        return level >= MaxLevel(type) ? 0 : Costs(type)[level];
+    }
+
+    static int[] Costs(UpgradeType type) => type switch
+    {
+        UpgradeType.MaxHP       => MaxHPCost,
+        UpgradeType.Gauge       => GaugeCost,
+        UpgradeType.StartGold   => StartGoldCost,
+        UpgradeType.Reroll      => RerollCost,
+        UpgradeType.ExtraChoice => ExtraChoiceCost,
+        UpgradeType.StartPerk   => StartPerkCost,
+        UpgradeType.RareChance  => RareChanceCost,
+        _                       => new int[0],
+    };
 
     // ─────────────────────────────────────────────
     //  영구 재화 (Shards)
@@ -79,7 +110,7 @@ public static class PermanentData
     public static bool PurchaseUpgrade(UpgradeType type)
     {
         int currentLevel = GetUpgrade(type);
-        if (currentLevel >= MaxUpgradeLevel)
+        if (currentLevel >= MaxLevel(type))
         {
             Debug.Log($"[PermanentData] {type} 이미 최대 레벨");
             return false;
@@ -117,6 +148,21 @@ public static class PermanentData
     public static int GetStartGoldBonus()
         => GetUpgrade(UpgradeType.StartGold) * StartGoldPerLevel;
 
+    /// <summary>런마다 퍽 선택지를 다시 뽑을 수 있는 횟수</summary>
+    public static int GetRerollsPerRun() => GetUpgrade(UpgradeType.Reroll);
+
+    /// <summary>퍽 선택지 장수 (기본 3)</summary>
+    public static int GetChoiceCount() => 3 + GetUpgrade(UpgradeType.ExtraChoice);
+
+    /// <summary>런 시작 시 받는 무작위 퍽 수</summary>
+    public static int GetStartPerks() => GetUpgrade(UpgradeType.StartPerk);
+
+    /// <summary>희귀 퍽 등장 가중치 (일반 = 1)</summary>
+    public static float GetRareWeight() => 0.4f + 0.2f * GetUpgrade(UpgradeType.RareChance);
+
+    /// <summary>테스트용: 레벨을 직접 지정 (점검 후 원래 값으로 되돌릴 때)</summary>
+    public static void SetUpgradeLevelForTest(UpgradeType type, int level) => SecureSetInt(GetKey(type), level);
+
     // ─────────────────────────────────────────────
     //  데이터 초기화 (디버그/테스트용)
     // ─────────────────────────────────────────────
@@ -126,6 +172,10 @@ public static class PermanentData
         DeleteSecure(KEY_HP_UPGRADE);
         DeleteSecure(KEY_GAUGE_UPGRADE);
         DeleteSecure(KEY_GOLD_UPGRADE);
+        DeleteSecure(KEY_REROLL);
+        DeleteSecure(KEY_EXTRA_CHOICE);
+        DeleteSecure(KEY_START_PERK);
+        DeleteSecure(KEY_RARE_CHANCE);
         PlayerPrefs.Save();
         Debug.Log("[PermanentData] 전체 초기화 완료");
     }
@@ -139,6 +189,10 @@ public static class PermanentData
         DeleteSecure(KEY_HP_UPGRADE);
         DeleteSecure(KEY_GAUGE_UPGRADE);
         DeleteSecure(KEY_GOLD_UPGRADE);
+        DeleteSecure(KEY_REROLL);
+        DeleteSecure(KEY_EXTRA_CHOICE);
+        DeleteSecure(KEY_START_PERK);
+        DeleteSecure(KEY_RARE_CHANCE);
         PlayerPrefs.Save();
         SetSlot(prev);
         Debug.Log($"[PermanentData] 슬롯 {slot} 초기화 완료");
@@ -214,15 +268,13 @@ public static class PermanentData
         UpgradeType.MaxHP     => KEY_HP_UPGRADE,
         UpgradeType.Gauge     => KEY_GAUGE_UPGRADE,
         UpgradeType.StartGold => KEY_GOLD_UPGRADE,
+        UpgradeType.Reroll      => KEY_REROLL,
+        UpgradeType.ExtraChoice => KEY_EXTRA_CHOICE,
+        UpgradeType.StartPerk   => KEY_START_PERK,
+        UpgradeType.RareChance  => KEY_RARE_CHANCE,
         _                     => ""
     };
 
-    private static int GetCost(UpgradeType type, int currentLevel) => type switch
-    {
-        UpgradeType.MaxHP     => MaxHPCost[currentLevel],
-        UpgradeType.Gauge     => GaugeCost[currentLevel],
-        UpgradeType.StartGold => StartGoldCost[currentLevel],
-        _                     => 9999
-    };
+    private static int GetCost(UpgradeType type, int currentLevel) => Costs(type)[currentLevel];
 
 }

@@ -14,11 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootTableData
   tableName: Stage1_LootTable
   lootTable:
-  - item: {fileID: 11400000, guid: 219668c6b366dca4eaa4a9ffa3b72117, type: 2}
-    weight: 5
   - item: {fileID: 11400000, guid: 228c734e5f9e56a4b9bd6adc3b26a4d5, type: 2}
     weight: 100
-  - item: {fileID: 11400000, guid: 08a70dea703bd364b908926a4b5fd3ba, type: 2}
-    weight: 5
-  - item: {fileID: 11400000, guid: a54130fde3fa13b439a322ef870d89d8, type: 2}
-    weight: 5
