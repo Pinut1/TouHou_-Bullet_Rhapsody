@@ -31,8 +31,10 @@ public static class PistolOnlyCleanup
         foreach (var scenePath in EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path))
         {
             var scene = EditorSceneManager.OpenScene(scenePath);
+            // 플레이어 프리팹 안의 시작 권총은 픽업이 아니다 — 지우면 플레이어째 사라진다 (허브 레이센 실종 버그)
             var pickups = Object.FindObjectsByType<ItemPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None)
-                .Where(p => p.itemData != null && p.itemData.itemType == ItemData.ItemType.Weapon).ToList();
+                .Where(p => p.itemData != null && p.itemData.itemType == ItemData.ItemType.Weapon)
+                .Where(p => p.GetComponentInParent<PlayerController>(true) == null).ToList();
             if (pickups.Count == 0) continue;
             foreach (var pickup in pickups)
             {
