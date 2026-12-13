@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275bba2db6c3a67489c7baa177911742, type: 3}
+  m_Name: Meiling_Data
+  m_EditorClassIdentifier: Assembly-CSharp::BossData
+  bossName: "\uD64D \uBA54\uC774\uB9C1"
+  bossSprite: {fileID: 21300000, guid: fcebc327dc64f424c8bf839f9b54629a, type: 3}
+  scoreValue: 80
+  bossBGM: {fileID: 8300000, guid: 86d97d84a3f7c1c48bf62982adbc6e83, type: 3}

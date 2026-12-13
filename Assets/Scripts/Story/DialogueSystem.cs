@@ -22,6 +22,9 @@ public class DialogueSystem : MonoBehaviour
 {
     public static DialogueSystem Instance { get; private set; }
 
+    /// <summary>대사 재생 중 — InputGate가 플레이어 조작을 막는 데 쓴다</summary>
+    public static bool IsPlaying { get; private set; }
+
     [Header("UI 참조")]
     [SerializeField] private GameObject     dialoguePanel;
     [SerializeField] private Image          characterLeft;   // 레이센 (플레이어)
@@ -57,6 +60,16 @@ public class DialogueSystem : MonoBehaviour
 
         dialoguePanel?.SetActive(false);
         skipButton?.onClick.AddListener(OnSkipClicked);
+        IsPlaying = false;
+    }
+
+    // 대사 도중 씬이 바뀌어 파괴되면 멈춤과 조작 차단을 풀어 둔다
+    void OnDestroy()
+    {
+        if (Instance != this) return;
+        if (IsPlaying && TimeManager.Instance != null) TimeManager.Instance.ResumeFromCutscene();
+        IsPlaying = false;
+        Instance = null;
     }
 
     void Update()
@@ -85,6 +98,7 @@ public class DialogueSystem : MonoBehaviour
     {
         if (lines == null || lines.Length == 0) yield break;
 
+        IsPlaying = true;
         dialoguePanel?.SetActive(true);
         // TimeManager를 통해 일시정지 — BulletTime 상태 보존
         if (TimeManager.Instance != null)
@@ -102,6 +116,7 @@ public class DialogueSystem : MonoBehaviour
         else
             Time.timeScale = 1f;
         dialoguePanel?.SetActive(false);
+        IsPlaying = false;
 
         // 스탠딩 초기화
         SetSprite(characterLeft,  null);

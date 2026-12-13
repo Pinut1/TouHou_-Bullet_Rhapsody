@@ -29,6 +29,10 @@ public class TimeManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // 컷신·대사·퍽 선택으로 멈춰 있는 동안은 불릿 타임을 켜고 끄지 않는다.
+        // 여기서 timeScale을 바꾸면 멈춤이 풀리거나, 복구 뒤 0.3배속이 남는다.
+        if (_cutscenePauseDepth > 0 || InputGate.Blocked) return;
+
         if(Input.GetMouseButton(1) && currentGauge > 0)
         {
             if(!isBulletTime) StartBulletTime();
@@ -60,6 +64,18 @@ public class TimeManager : MonoBehaviour
         Time.timeScale = 1f;
         Time.fixedDeltaTime = Time.timeScale * 0.02f;
     }   
+
+    // 불릿 타임 중에 씬이 바뀌면 물리 간격(0.006)과 배속이 다음 씬에 남지 않게 기본값으로 돌린다
+    void OnDestroy()
+    {
+        if (Instance != this) return;
+        if (isBulletTime || _cutscenePauseDepth > 0)
+        {
+            Time.timeScale = 1f;
+            Time.fixedDeltaTime = 0.02f;
+        }
+        Instance = null;
+    }
 
     public void AddGauge(float amount)
     {

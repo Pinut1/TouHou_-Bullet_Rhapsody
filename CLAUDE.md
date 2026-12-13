@@ -12,6 +12,51 @@
 
 ---
 
+## 🧭 작업 지침 (2026-12-13 확정 — 아래 다른 항목보다 우선)
+
+### 폴더
+| 폴더 | 용도 |
+|---|---|
+| `G:\Tohou\TouHou_Cirno` | **유일한 작업 폴더.** 개발자도 유니티 허브에서 이 폴더를 연다. 작업 브랜치(`Patch10_Meiling` 등)는 여기서 바꾼다 |
+| `G:\Tohou\TouHou_WebGL_Build` | 웹 빌드 전용 (detached). 빌드용 수정(WebGLBuild.cs·TitleRestyle.cs·타이틀 씬·텍스처 크기)은 **커밋하지 않는다** |
+| `C:\...\OneDrive\Documents\GitHub\TouHou_-Bullet_Rhapsody`, `G:\Tohou\TouHou_-Bullet_Rhapsody` | 쓰지 않는다 (옛 브랜치) |
+
+### 유니티 CLI 적극 활용 (2026-12-14 변경)
+열려 있는 에디터에는 **Unity CLI(`unity`)로 직접 명령**한다. 프로젝트에 `com.unity.pipeline` 패키지가 있어야 연결된다 (`Packages/manifest.json`).
+- 연결 확인: `unity status` → `G:\Tohou\TouHou_Cirno`가 `ready`로 보이면 연결됨. 명령은 `cd G:/Tohou/TouHou_Cirno` 후 `unity command <이름> --인자 값`
+- 자주 쓰는 명령
+  - 메뉴 실행(자동 점검·에셋 생성): `unity command invoke_menu --path "Tools/Smoke Test/Stage Flow"`
+  - 컴파일: `unity command recompile` → `unity command recompile_status` / 오류 확인: `unity command console.status`, `unity command get` (콘솔)
+  - 씬: `unity command list_open`, `unity command open --path Assets/Scenes/DebugScene.unity`
+  - 플레이 모드: `editor.playmode` 그룹의 `start` / `stop` / `pause`
+  - 화면 캡처: `capture` 그룹의 `game_view` / `scene_view` (결과를 직접 보고 확인)
+  - 전체 목록: `unity list`, 검색: `unity command --query <단어>`
+- **씬을 여는 명령 전에** `list_open`으로 `isDirty`를 확인한다. 저장 안 된 변경이 있으면 개발자에게 먼저 묻는다. 점검이 끝나면 원래 열려 있던 씬으로 되돌린다
+- **플레이 모드에 들어가는 점검**(Stage Flow·Cirno·Meiling·Perk·Meta)은 개발자가 에디터로 테스트하는 중이면 끊기므로, 돌리기 전에 한마디 하고 돌린다. 정적 점검(Hub Scene)과 Map Generation은 바로 돌려도 된다
+  - 에디터 창이 포커스를 잃으면 플레이 모드가 멈춰 게임 시간이 0에서 안 움직인다 → 먼저 `unity command set_run_in_background --enabled true`, 끝나면 `--enabled false` (에디터 전용 덮어쓰기라 빌드에는 안 들어감)
+  - 결과는 `Docs/Artifacts/*.txt` 수정 시각이 바뀌면 읽고, 중간에 `unity command game_view --output-path <png>`로 화면을 찍어 직접 본다
+- 코드를 고친 뒤에는 개발자가 창을 누르기를 기다리지 말고 `recompile` → `console.status`로 컴파일 오류부터 확인한다
+- 에디터가 **닫혀 있을 때만** 배치 모드(`Unity.exe -batchmode -executeMethod ...`)를 쓴다. `Temp/UnityLockfile`이 있거나 `unity status`에 프로젝트가 보이면 배치 모드 금지 (프로젝트 잠금)
+
+### 테스트 → 배포 순서
+1. **유니티 테스트 방(DebugScene)** 에서 개발자가 확인 — 보스는 디버그 패널로 바로 스폰, F1 치트 패널 · F3 무적 · F4 피해 100 · F5 보스방 이동
+2. 자동 점검 통과 (StageFlow · Cirno/Meiling · Perk · MapGen · Meta · HubSceneCheck) — 에디터가 열려 있으면 Unity CLI로 메뉴 실행
+3. 필요할 때만 WebGL 로컬 확인 (`python -m http.server 8765 -d G:\Tohou\TouHou_WebGL_Build\Builds\WebGL`)
+4. **개발자 OK를 받은 뒤에만** PR 병합 → 웹 빌드 → 포트폴리오 사이트 배포. OK는 그때그때 받는다 (이전 OK가 다음 배포를 허락하지 않음)
+
+### 빌드·배포 안전장치
+- 빌드 폴더 체크아웃은 `&&`로 묶고, 빌드 전에 `git rev-parse --short HEAD`가 배포할 커밋과 같은지 확인한다. 체크아웃이 실패했는데 빌드가 진행되면 안 된다 (2026-12-13 메이링 빌드가 잘못 배포된 사고)
+- 배포 뒤 실제 사이트에서 플레이 페이지의 커밋 표기와 `WebGL.data.unityweb` 크기가 로컬 빌드와 같은지 확인한다
+- `vercel rollback`을 한 뒤에는 새 배포가 자동으로 사이트 주소에 붙지 않는다 → `vercel promote <배포 URL>`
+
+### 일괄 수정 도구를 만들 때
+- 씬·프리팹을 지우는 도구는 지우기 전에 대상 이름을 로그로 남기고, 플레이어·매니저처럼 지우면 안 되는 루트는 제외 조건을 둔다 (2026-12-13 영원정 레이센 삭제 사고: 무기 픽업의 최상위 프리팹 루트가 플레이어였음)
+
+### 보고
+- 무엇을 바꿨는지, 무엇으로 확인했는지, **확인하지 못한 것**을 나눠서 말한다
+
+---
+
 ## ⚡ 작업 프로토콜 (자동화 핵심)
 
 > 개발자가 큰 목표를 던지면, Claude는 아래 순서를 **자율적으로** 실행한다.

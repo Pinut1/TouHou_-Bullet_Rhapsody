@@ -66,6 +66,8 @@ public class PerkChoiceUI : MonoBehaviour
     void Show(List<PerkData> choices)
     {
         Fill(choices);
+        // 이미 열려 있으면 카드만 바꾼다 — 멈춤을 두 번 걸면 고른 뒤에도 한 겹이 남아 시간이 멈춘다
+        if (IsOpen) return;
         panel.SetActive(true);
         IsOpen = true;
         if (TimeManager.Instance != null) TimeManager.Instance.PauseForCutscene();

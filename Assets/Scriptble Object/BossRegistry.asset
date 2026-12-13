@@ -79,6 +79,7 @@ MonoBehaviour:
     stage: 1
     bossPrefab: {fileID: 7802484708937965921, guid: 34d7fc2faeb5a994da48272822f7e82f, type: 3}
     bossData: {fileID: 11400000, guid: 74ada34702ad53c44a3456d23eeb8766, type: 2}
+    dialogueKey: 
   - dialogueByCharacter:
     - character: 0
       lines:
@@ -147,11 +148,45 @@ MonoBehaviour:
     stage: 2
     bossPrefab: {fileID: 7802484708937965921, guid: b1fe3e0b822ba5749be4e6f2532bb8b8, type: 3}
     bossData: {fileID: 11400000, guid: b45476587d5f3ce4eb1d3a75ad22b6d1, type: 2}
+    dialogueKey: 
   - dialogueByCharacter: []
-    defaultDialogue: []
+    defaultDialogue:
+    - speakerName: "\uBA54\uC774\uB9C1"
+      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      position: 1
+      text: "\uBA48\uCD94\uC138\uC694! \uC5EC\uAE30\uC11C\uBD80\uD130\uB294 \uD64D\uB9C8\uAD00\uC785\uB2C8\uB2E4.
+        \uC544\uAC00\uC528 \uD5C8\uB77D \uC5C6\uC774\uB294 \uC544\uBB34\uB3C4 \uBABB
+        \uC9C0\uB098\uAC00\uC694."
+    - speakerName: "\uB808\uC774\uC13C"
+      characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+      position: 0
+      text: "\uAE38 \uC880 \uBB3C\uC5B4\uBCF4\uB824\uB358 \uAC74\uB370... \uBB38\uC9C0\uAE30\uAC00
+        \uAE68\uC5B4 \uC788\uC5C8\uB124?"
+    - speakerName: "\uBA54\uC774\uB9C1"
+      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      position: 1
+      text: "\uC800, \uC800\uB294 \uD56D\uC0C1 \uAE68\uC5B4 \uC788\uAC70\uB4E0\uC694!
+        \uC874 \uAC70 \uC544\uB2C8\uC5D0\uC694!"
+    - speakerName: "\uB808\uC774\uC13C"
+      characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+      position: 0
+      text: "(\uBCFC\uC5D0 \uBCA0\uAC1C \uC790\uAD6D\uC774 \uC788\uB294\uB370...)"
+    - speakerName: "\uBA54\uC774\uB9C1"
+      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      position: 1
+      text: "\uC5B4\uCA0C\uB4E0! \uD64D \uBA54\uC774\uB9C1, \uC774 \uBB38\uC744 \uC9C0\uD0A4\uACA0\uC2B5\uB2C8\uB2E4!"
     defeatDialogueByCharacter: []
-    defaultDefeatDialogue: []
+    defaultDefeatDialogue:
+    - speakerName: "\uBA54\uC774\uB9C1"
+      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      position: 1
+      text: "\uC73C\uC73C... \uC0AC\uCFE0\uC57C \uC528\uD55C\uD14C \uB610 \uD63C\uB098\uACA0\uB124..."
+    - speakerName: "\uB808\uC774\uC13C"
+      characterSprite: {fileID: 2574533109950104779, guid: 669b55eca97dff040ac0cf2d4a8cd5a9, type: 3}
+      position: 0
+      text: "\uBB38\uC740 \uB0B4\uAC00 \uC54C\uC544\uC11C \uC5F4\uACE0 \uAC08\uAC8C."
     stage: 3
-    bossPrefab: {fileID: 7802484708937965921, guid: 9cd2182d6e4951440be45de54bd3f7d4, type: 3}
-    bossData: {fileID: 11400000, guid: 84652250d907aec45a6e527ec41ebdb4, type: 2}
+    bossPrefab: {fileID: 7802484708937965921, guid: e39840970c45483489a28c71c2954514, type: 3}
+    bossData: {fileID: 11400000, guid: c3a0262607e8da94cb73e5104323f210, type: 2}
+    dialogueKey: 
   rogueBossPool: []

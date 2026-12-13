@@ -11,14 +11,16 @@ using UnityEngine;
 /// <summary>
 /// 치르노 보스전 자동 점검 — Docs/TEST_PLAN_M0.md의 T1(스펠 전환 중첩)·T2(탄 풀 오염)·T3(DebugScene NRE) 대응.
 /// DebugScene에서 치르노를 소환해 노멀 패턴 도중 HP를 깎고, 스펠카드 2장을 깬 뒤 격파까지 진행한다.
-/// 메뉴: Tools > Smoke Test > Cirno / 배치: -executeMethod CirnoSmokeTest.Run
-/// 결과: Docs/Artifacts/cirno_smoke.txt
+/// 같은 흐름으로 메이링(3면)도 점검한다.
+/// 메뉴: Tools > Smoke Test > Cirno · Meiling / 배치: -executeMethod CirnoSmokeTest.Run · CirnoSmokeTest.RunMeiling
+/// 결과: Docs/Artifacts/cirno_smoke.txt · meiling_smoke.txt
 /// </summary>
 [InitializeOnLoad]
 public static class CirnoSmokeTest
 {
     const string RunningKey = "CirnoSmokeTest.Running";
     const string BatchKey   = "CirnoSmokeTest.Batch";
+    const string BossKey    = "CirnoSmokeTest.Boss";
 
     // 플레이 모드 진입 시 도메인 리로드로 정적 상태가 사라지므로, 리로드 뒤에 다시 이어 붙인다
     static CirnoSmokeTest()
@@ -31,7 +33,10 @@ public static class CirnoSmokeTest
     }
 
     const string ScenePath  = "Assets/Scenes/DebugScene.unity";
-    const string ReportPath = "Docs/Artifacts/cirno_smoke.txt";
+    // BossRegistry.storyBosses 순서: 0 루미아, 1 치르노, 2 메이링
+    static readonly (string name, string report)[] Bosses = { ("", ""), ("치르노", "Docs/Artifacts/cirno_smoke.txt"), ("메이링", "Docs/Artifacts/meiling_smoke.txt") };
+    static int BossIndex => SessionState.GetInt(BossKey, 1);
+    static string ReportPath => Bosses[BossIndex].report;
     const BindingFlags Any  = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
     static readonly List<string> log      = new List<string>();
@@ -44,12 +49,17 @@ public static class CirnoSmokeTest
     static bool isBatch;
 
     [MenuItem("Tools/Smoke Test/Cirno")]
-    public static void RunFromMenu() => Begin(false);
+    public static void RunFromMenu() => Begin(false, 1);
 
-    public static void Run() => Begin(true);
+    [MenuItem("Tools/Smoke Test/Meiling")]
+    public static void RunMeilingFromMenu() => Begin(false, 2);
 
-    static void Begin(bool batch)
+    public static void Run() => Begin(true, 1);
+    public static void RunMeiling() => Begin(true, 2);
+
+    static void Begin(bool batch, int bossIndex)
     {
+        SessionState.SetInt(BossKey, bossIndex);
         isBatch = batch;
         log.Clear();
         problems.Clear();
@@ -122,16 +132,17 @@ public static class CirnoSmokeTest
 
     static IEnumerator Steps()
     {
-        log.Add("치르노 보스전 자동 점검");
+        string bossName = Bosses[BossIndex].name;
+        log.Add($"{bossName} 보스전 자동 점검");
         var spawner = UnityEngine.Object.FindFirstObjectByType<DebugBossSpawner>();
         if (spawner == null) { problems.Add("DebugBossSpawner 없음"); yield break; }
         yield return Wait(2f);
 
-        // BossRegistry.storyBosses[1] = 치르노 (stage 2)
-        Set(spawner, "_bossIndex", 1);
+        Set(spawner, "_bossIndex", BossIndex);
         Call(spawner, "SpawnBoss");
-        Boss_Cirno boss = null;
-        yield return Until("치르노 소환", () => (boss = UnityEngine.Object.FindFirstObjectByType<Boss_Cirno>()) != null, 10f);
+        Boss boss = null;
+        Func<Boss> find = BossIndex == 2 ? () => UnityEngine.Object.FindFirstObjectByType<Boss_Meiling>() : () => UnityEngine.Object.FindFirstObjectByType<Boss_Cirno>();
+        yield return Until($"{bossName} 소환", () => (boss = find()) != null, 10f);
         if (boss == null) yield break;
 
         int deaths = 0;
@@ -155,7 +166,8 @@ public static class CirnoSmokeTest
         boss.TakeDamage(boss.CurrentHP);
         yield return Until("T1 스펠카드 1 시작 (멈추지 않음)", () => boss.IsSpellActive && Get<int>(boss, "currentSpellIndex") == 1, 15f);
         yield return Until("T1 스펠카드 1 선언 컷신 종료", () => GameDirector.Instance == null || !GameDirector.Instance.IsCutscenePlaying, 15f);
-        yield return Wait(4f);
+        // 치르노 스펠 1은 고리(약 3.6초) 뒤 레이저 경고 0.9초 → 레이저까지 보도록 6초 기다린다
+        yield return Wait(6f);
         CheckPool("스펠카드 1 진행 중");
 
         boss.TakeDamage(boss.CurrentSpellHP);

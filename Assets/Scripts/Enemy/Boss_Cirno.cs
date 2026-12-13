@@ -176,8 +176,7 @@ public class Boss_Cirno : Boss
         if (bgm != null && bossData?.bossBGM != null)
             bgm.PlayBGM(bossData.bossBGM);
 
-        RoomController room = FindFirstObjectByType<RoomController>();
-        if (room != null) room.RegisterBoss(this);
+        // 방 등록은 스폰한 RoomController가 한다 — 여기서 FindFirstObjectByType로 찾으면 보스방이 아닌 방이 잡혀 함께 클리어될 수 있다
         else Debug.LogWarning("[Boss_Cirno] RoomController를 찾지 못했습니다.");
 
         // 프리팹 필수 레퍼런스 검증
