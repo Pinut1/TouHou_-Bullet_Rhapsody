@@ -448,7 +448,7 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
     private IEnumerator DieSequence()
     {
         if (_defeatLines != null && _defeatLines.Length > 0 && DialogueSystem.Instance != null)
-            yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_defeatLines));
+            yield return DialogueSystem.Instance.StartCoroutine(DialogueSystem.Instance.PlayDialogue(_defeatLines));
 
         OnBossDeath?.Invoke();
         Destroy(gameObject, 0.5f);
@@ -494,17 +494,19 @@ public abstract class Boss : MonoBehaviour, IDamageable, ITrackableEnemy
         if (DialogueSystem.Instance == null)
             yield break;
 
+        // 대사는 DialogueSystem 위에서 돌린다 — 보스 위에서 돌리면 대사 도중 보스가 사라질 때
+        // 일시정지 복구가 끊겨 timeScale이 0에 고정된다 (스펠카드 컷신을 GameDirector로 옮긴 것과 같은 이유)
         if (!string.IsNullOrEmpty(_dialogueKey))
         {
             string characterKey = GameData.Instance != null
                 ? GameData.Instance.selectedCharacter.ToString().ToLowerInvariant()
                 : "default";
-            yield return StartCoroutine(
+            yield return DialogueSystem.Instance.StartCoroutine(
                 DialogueSystem.Instance.PlayDialogueFromJson(_dialogueKey, characterKey));
         }
         else if (_entranceLines != null && _entranceLines.Length > 0)
         {
-            yield return StartCoroutine(DialogueSystem.Instance.PlayDialogue(_entranceLines));
+            yield return DialogueSystem.Instance.StartCoroutine(DialogueSystem.Instance.PlayDialogue(_entranceLines));
         }
     }
 

@@ -56,12 +56,8 @@ public class WeaponController : MonoBehaviour
         // 씬 재로드 후 카메라 재캐싱 (DontDestroyOnLoad 플레이어 대응)
         if (mainCamera == null) mainCamera = Camera.main;
 
-        // 컷씬 연출 중에는 조준 및 사격 무시
-        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
-            return;
-
-        // 퍽 선택창이 떠 있으면 클릭이 사격으로 새지 않게
-        if (PerkChoiceUI.IsOpen || MetaUpgradeUI.IsOpen)
+        // 컷신·대사·퍽 선택·영구 강화 창 중에는 조준·사격 무시 (대사 넘기는 클릭이 사격으로 새지 않게)
+        if (InputGate.Blocked)
             return;
 
         RotateTowardsMouse();
@@ -173,6 +169,9 @@ public class WeaponController : MonoBehaviour
         StartCoroutine(LaserVisual(origin, endPoint, weapon.laserDuration));
     }
 
+    // 히트스캔 레이저 머티리얼은 하나를 같이 쓴다 — 발사마다 new Material을 만들면 해제되지 않고 쌓인다
+    static Material laserMaterial;
+
     IEnumerator LaserVisual(Vector2 start, Vector2 end, float duration)
     {
         // LineRenderer 생성
@@ -186,7 +185,12 @@ public class WeaponController : MonoBehaviour
         lr.SetPosition(1, end);
 
         // 빨간 레이저
-        lr.material = new Material(Shader.Find("Sprites/Default"));
+        if (laserMaterial == null)
+        {
+            var shader = Shader.Find("Sprites/Default");
+            if (shader != null) laserMaterial = new Material(shader);
+        }
+        if (laserMaterial != null) lr.sharedMaterial = laserMaterial;
         lr.startColor = Color.red;
         lr.endColor = Color.red;
 

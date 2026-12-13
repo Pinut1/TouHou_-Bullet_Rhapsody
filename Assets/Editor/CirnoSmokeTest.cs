@@ -166,7 +166,8 @@ public static class CirnoSmokeTest
         boss.TakeDamage(boss.CurrentHP);
         yield return Until("T1 스펠카드 1 시작 (멈추지 않음)", () => boss.IsSpellActive && Get<int>(boss, "currentSpellIndex") == 1, 15f);
         yield return Until("T1 스펠카드 1 선언 컷신 종료", () => GameDirector.Instance == null || !GameDirector.Instance.IsCutscenePlaying, 15f);
-        yield return Wait(4f);
+        // 치르노 스펠 1은 고리(약 3.6초) 뒤 레이저 경고 0.9초 → 레이저까지 보도록 6초 기다린다
+        yield return Wait(6f);
         CheckPool("스펠카드 1 진행 중");
 
         boss.TakeDamage(boss.CurrentSpellHP);

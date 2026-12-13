@@ -134,8 +134,7 @@ public class Boss_Rumia : Boss
 
         PlayerLightController.Instance?.Enable();
 
-        RoomController room = FindFirstObjectByType<RoomController>();
-        if (room != null) room.RegisterBoss(this);
+        // 방 등록은 스폰한 RoomController가 한다 — 여기서 FindFirstObjectByType로 찾으면 보스방이 아닌 방이 잡혀 함께 클리어될 수 있다
 
         // 마지막에 base.Start() 호출 — 모든 초기화 완료 후 BossLoop 시작 보장
         base.Start();

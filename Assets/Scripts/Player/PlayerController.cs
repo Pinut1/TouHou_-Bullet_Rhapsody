@@ -76,8 +76,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // 컷씬 연출 중에는 입력 무시
-        if (GameDirector.Instance != null && GameDirector.Instance.IsCutscenePlaying)
+        // 컷신·대사·퍽 선택·영구 강화 창이 떠 있으면 입력 무시 (대사 넘기는 Space가 구르기로 새지 않게)
+        if (InputGate.Blocked)
         {
             moveInput = Vector2.zero;
             UpdateAnimation();

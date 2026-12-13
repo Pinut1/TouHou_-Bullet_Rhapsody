@@ -101,8 +101,7 @@ public class Boss_Meiling : Boss
         if (bgm != null && bossData?.bossBGM != null)
             bgm.PlayBGM(bossData.bossBGM);
 
-        RoomController room = FindFirstObjectByType<RoomController>();
-        if (room != null) room.RegisterBoss(this);
+        // 방 등록은 스폰한 RoomController가 한다 — 여기서 FindFirstObjectByType로 찾으면 보스방이 아닌 방이 잡혀 함께 클리어될 수 있다
 
         // 마지막에 base.Start() 호출 — 모든 초기화 완료 후 BossLoop 시작 보장
         base.Start();
@@ -226,7 +225,8 @@ public class Boss_Meiling : Boss
         var dropped = new List<(GameObject bullet, int color)>();
         float elapsed = 0f, nextDrop = 0f;
         int color = 0;
-        while (elapsed < dashTime && !isDead)
+        // 스펠카드가 시작되면(노멀 HP 0) 돌진을 멈춘다 — 컷신 뒤에 남은 돌진이 이어지지 않게
+        while (elapsed < dashTime && !isDead && !isSpellActive)
         {
             rb.linearVelocity = dir * (dashDistance / dashTime);
             if (elapsed >= nextDrop)
@@ -244,6 +244,7 @@ public class Boss_Meiling : Boss
 
         // 잠시 뒤 남은 탄이 돌진 방향의 양옆으로 퍼진다
         yield return new WaitForSeconds(dashBurstDelay);
+        if (isSpellActive) yield break;
         float side = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f;
         for (int i = 0; i < dropped.Count; i++)
             Relaunch(dropped[i].bullet, side + (i % 2 == 0 ? 0f : 180f), dashBurstSpeed);
