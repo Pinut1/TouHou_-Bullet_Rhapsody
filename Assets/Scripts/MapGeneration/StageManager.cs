@@ -26,6 +26,8 @@ public class StageManager : MonoBehaviour
 
     [Header("스테이지 설정")]
     public int currentStage = 1;
+    [Tooltip("이 면의 보스를 잡으면 런 클리어 결산 (데모: 1면 루미아 → 2면 치르노 → 3면 메이링)")]
+    public int lastStage = 3;
 
     [Header("보스 포탈")]
     [Tooltip("BossPortal.cs 포함 프리팹 — 보스 처치 후 보스방 중앙에 스폰")]
@@ -210,8 +212,8 @@ public class StageManager : MonoBehaviour
         // 씬 전환 전에 플레이어 상태를 GameData에 저장
         SavePlayerState();
 
-        // 데모 기준: 스테이지 2(치르노) 클리어 후 → EternalScene 복귀 (엔딩 대체)
-        if (currentStage > 2)
+        // 마지막 면(lastStage) 보스를 잡으면 결산 — currentStage는 Start에서 이미 다음 면 번호로 올라가 있다
+        if (currentStage > lastStage)
         {
             Debug.Log("[StageManager] 데모 클리어! 결산 화면 표시");
             OnRunCleared?.Invoke();

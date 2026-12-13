@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// 데모 전체 흐름 자동 점검 — StageScene 1면 루미아 → 포탈 → 2면 치르노 → 포탈 → 런 클리어 결산.
+/// 데모 전체 흐름 자동 점검 — StageScene 1면 루미아 → 2면 치르노 → 3면 메이링 → 런 클리어 결산 (면 사이는 포탈).
 /// 플레이어를 무적으로 두고 보스방으로 옮긴 뒤, 보스 HP를 단계별로 깎아 실제 스테이지 전환 경로를 탄다.
 /// 메뉴: Tools > Smoke Test > Stage Flow / 배치: -executeMethod StageFlowSmokeTest.Run
 /// 결과: Docs/Artifacts/stage_flow_smoke.txt
@@ -133,8 +133,8 @@ public static class StageFlowSmokeTest
 
     static IEnumerator Steps()
     {
-        log.Add("데모 흐름 자동 점검 (1면 → 2면 → 결산)");
-        for (int stage = 1; stage <= 2; stage++)
+        log.Add("데모 흐름 자동 점검 (1면 → 2면 → 3면 → 결산)");
+        for (int stage = 1; stage <= 3; stage++)
         {
             int expected = stage;
             yield return Until($"{stage}면 맵 생성", () => StageManager.Instance != null && StageManager.Instance.currentStage == expected
@@ -150,6 +150,7 @@ public static class StageFlowSmokeTest
             if (boss == null) yield break;
             log.Add($"  {stage}면 보스: {boss.GetType().Name}");
             if (stage == 2 && !(boss is Boss_Cirno)) problems.Add($"[2면] 치르노가 아닌 {boss.GetType().Name} 등장");
+            if (stage == 3 && !(boss is Boss_Meiling)) problems.Add($"[3면] 메이링이 아닌 {boss.GetType().Name} 등장");
 
             // 노멀 → 스펠카드 → … 순서대로 HP를 깎아 격파까지
             // 컷신 도중이 아니라 패턴이 실제로 돌고 있을 때만 깎는다 (플레이어가 실제로 맞힐 수 있는 순간)
