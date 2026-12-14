@@ -155,8 +155,9 @@ public static class MeilingAssetBuilder
         so.FindProperty("bossData").objectReferenceValue = data;
         var cards = so.FindProperty("spellCards");
         cards.arraySize = 2;
-        SetCard(cards.GetArrayElementAtIndex(0), "화부「방화현란」", 1200, stand);
-        SetCard(cards.GetArrayElementAtIndex(1), "채부「극채태풍」", 1400, stand);
+        // 스펠카드 일러스트는 진짜 그림이 올 때까지 비워 둔다 — 비어 있으면 컷신은 오른쪽 아래 "Loading ..."만 띄움
+        SetCard(cards.GetArrayElementAtIndex(0), "화부「방화현란」", 1200, null);
+        SetCard(cards.GetArrayElementAtIndex(1), "채부「극채태풍」", 1400, null);
         SetArray(so.FindProperty("rainbowBullets"), rainbow);
         SetArray(so.FindProperty("orbBullets"), orbs);
         if (warning != null) so.FindProperty("warningCirclePrefab").objectReferenceValue = warning;
