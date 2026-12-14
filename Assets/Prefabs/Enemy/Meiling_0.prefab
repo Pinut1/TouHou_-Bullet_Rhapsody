@@ -191,11 +191,11 @@ MonoBehaviour:
   moveSpeed: 2.4
   spellCards:
   - spellCardName: "\uD654\uBD80\u300C\uBC29\uD654\uD604\uB780\u300D"
-    spellCardIllustration: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+    spellCardIllustration: {fileID: 0}
     displayTime: 2
     spellCardHP: 1200
   - spellCardName: "\uCC44\uBD80\u300C\uADF9\uCC44\uD0DC\uD48D\u300D"
-    spellCardIllustration: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+    spellCardIllustration: {fileID: 0}
     displayTime: 2
     spellCardHP: 1400
   bossData: {fileID: 11400000, guid: c3a0262607e8da94cb73e5104323f210, type: 2}
