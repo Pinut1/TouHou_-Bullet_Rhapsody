@@ -152,7 +152,7 @@ MonoBehaviour:
   - dialogueByCharacter: []
     defaultDialogue:
     - speakerName: "\uBA54\uC774\uB9C1"
-      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      characterSprite: {fileID: 21300000, guid: 636806959617fcf4291a954e321a0bdf, type: 3}
       position: 1
       text: "\uBA48\uCD94\uC138\uC694! \uC5EC\uAE30\uC11C\uBD80\uD130\uB294 \uD64D\uB9C8\uAD00\uC785\uB2C8\uB2E4.
         \uC544\uAC00\uC528 \uD5C8\uB77D \uC5C6\uC774\uB294 \uC544\uBB34\uB3C4 \uBABB
@@ -163,7 +163,7 @@ MonoBehaviour:
       text: "\uAE38 \uC880 \uBB3C\uC5B4\uBCF4\uB824\uB358 \uAC74\uB370... \uBB38\uC9C0\uAE30\uAC00
         \uAE68\uC5B4 \uC788\uC5C8\uB124?"
     - speakerName: "\uBA54\uC774\uB9C1"
-      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      characterSprite: {fileID: 21300000, guid: 5d29d25b36ec27b4fa18f3b670000076, type: 3}
       position: 1
       text: "\uC800, \uC800\uB294 \uD56D\uC0C1 \uAE68\uC5B4 \uC788\uAC70\uB4E0\uC694!
         \uC874 \uAC70 \uC544\uB2C8\uC5D0\uC694!"
@@ -172,13 +172,13 @@ MonoBehaviour:
       position: 0
       text: "(\uBCFC\uC5D0 \uBCA0\uAC1C \uC790\uAD6D\uC774 \uC788\uB294\uB370...)"
     - speakerName: "\uBA54\uC774\uB9C1"
-      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      characterSprite: {fileID: 21300000, guid: 636806959617fcf4291a954e321a0bdf, type: 3}
       position: 1
       text: "\uC5B4\uCA0C\uB4E0! \uD64D \uBA54\uC774\uB9C1, \uC774 \uBB38\uC744 \uC9C0\uD0A4\uACA0\uC2B5\uB2C8\uB2E4!"
     defeatDialogueByCharacter: []
     defaultDefeatDialogue:
     - speakerName: "\uBA54\uC774\uB9C1"
-      characterSprite: {fileID: 21300000, guid: b12f5058e4a6b3c468f289e3cf4843d2, type: 3}
+      characterSprite: {fileID: 21300000, guid: 5d29d25b36ec27b4fa18f3b670000076, type: 3}
       position: 1
       text: "\uC73C\uC73C... \uC0AC\uCFE0\uC57C \uC528\uD55C\uD14C \uB610 \uD63C\uB098\uACA0\uB124..."
     - speakerName: "\uB808\uC774\uC13C"
