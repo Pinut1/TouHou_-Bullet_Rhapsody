@@ -15,6 +15,11 @@ public static class MeilingAssetBuilder
     const string ArtDir      = "Assets/Image/Character/Meiling";
     const string SpritePath  = ArtDir + "/Meiling_Placeholder.png";
     const string StandPath   = ArtDir + "/Meiling_Standing_Placeholder.png";
+    // AI 생성 일러스트 (NovelAI V5, 배경 제거) — 없으면 임시 그림으로 대체
+    const string NormalPath  = ArtDir + "/Meiling_Normal.png";
+    const string PanicPath   = ArtDir + "/Meiling_Panic.png";
+    const string FlowerPath  = ArtDir + "/Meiling_Spell_Flower.png";
+    const string TyphoonPath = ArtDir + "/Meiling_Spell_Typhoon.png";
     const string BulletDir   = "Assets/Prefabs/EnemyBullet/Meiling";
     const string SheetPath   = "Assets/Prefabs/bulletNew1.png";
     const string EllipseBase = "Assets/Prefabs/EnemyBullet/Enemy_BlueBullet_01.prefab";
@@ -39,14 +44,18 @@ public static class MeilingAssetBuilder
 
         var sprite = PlaceholderSprite(SpritePath, 64, 96, 320f);
         var stand  = PlaceholderSprite(StandPath, 300, 450, 100f);
+        var normal  = IllustrationSprite(NormalPath)  ?? stand;
+        var panic   = IllustrationSprite(PanicPath)   ?? normal;
+        var flower  = IllustrationSprite(FlowerPath);
+        var typhoon = IllustrationSprite(TyphoonPath) ?? flower;
 
         var sheet = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>().ToDictionary(s => s.name);
         var rainbow = Enumerable.Range(0, 7).Select(i => BulletVariant(EllipseBase, $"Meiling_Rainbow_{i}_{ColorNames[i]}", sheet[EllipseCells[i]])).ToArray();
         var orbs    = Enumerable.Range(0, 7).Select(i => BulletVariant(OrbBase, $"Meiling_Orb_{i}_{ColorNames[i]}", sheet[OrbCells[i]])).ToArray();
 
         var data = BuildData(sprite);
-        var prefab = BuildPrefab(sprite, stand, data, rainbow, orbs);
-        RegisterStage(prefab, data, stand);
+        var prefab = BuildPrefab(sprite, flower, typhoon, data, rainbow, orbs);
+        RegisterStage(prefab, data, normal, panic);
 
         AssetDatabase.SaveAssets();
         Debug.Log($"[MeilingAssetBuilder] 메이링 에셋 생성 완료 (탄 {rainbow.Length + orbs.Length}종, 3면 등록)");
@@ -122,7 +131,21 @@ public static class MeilingAssetBuilder
     }
 
     // ── 보스 프리팹: 치르노 프리팹(충돌·물리·BGM 구성)을 복사해 컴포넌트만 바꾼다 ─
-    static GameObject BuildPrefab(Sprite sprite, Sprite stand, BossData data, GameObject[] rainbow, GameObject[] orbs)
+    // 1024x1024 일러스트를 스프라이트로 가져온다 (기존 치르노·루미아 일러스트와 같은 설정)
+    static Sprite IllustrationSprite(string path)
+    {
+        if (!File.Exists(path)) return null;
+        AssetDatabase.ImportAsset(path);
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        importer.textureType = TextureImporterType.Sprite;
+        importer.spriteImportMode = SpriteImportMode.Single;
+        importer.alphaIsTransparency = true;
+        importer.mipmapEnabled = false;
+        importer.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    }
+
+    static GameObject BuildPrefab(Sprite sprite, Sprite flower, Sprite typhoon, BossData data, GameObject[] rainbow, GameObject[] orbs)
     {
         if (AssetDatabase.LoadAssetAtPath<GameObject>(BossPrefab) == null) AssetDatabase.CopyAsset(CirnoPrefab, BossPrefab);
         var root = PrefabUtility.LoadPrefabContents(BossPrefab);
@@ -155,9 +178,9 @@ public static class MeilingAssetBuilder
         so.FindProperty("bossData").objectReferenceValue = data;
         var cards = so.FindProperty("spellCards");
         cards.arraySize = 2;
-        // 스펠카드 일러스트는 진짜 그림이 올 때까지 비워 둔다 — 비어 있으면 컷신은 오른쪽 아래 "Loading ..."만 띄움
-        SetCard(cards.GetArrayElementAtIndex(0), "화부「방화현란」", 1200, null);
-        SetCard(cards.GetArrayElementAtIndex(1), "채부「극채태풍」", 1400, null);
+        // 일러스트가 없으면 null → 컷신은 오른쪽 아래 "Loading ..."만 띄움
+        SetCard(cards.GetArrayElementAtIndex(0), "화부「방화현란」", 1200, flower);
+        SetCard(cards.GetArrayElementAtIndex(1), "채부「극채태풍」", 1400, typhoon);
         SetArray(so.FindProperty("rainbowBullets"), rainbow);
         SetArray(so.FindProperty("orbBullets"), orbs);
         if (warning != null) so.FindProperty("warningCirclePrefab").objectReferenceValue = warning;
@@ -183,7 +206,7 @@ public static class MeilingAssetBuilder
     }
 
     // ── BossRegistry 3면: 대요정 임시 항목을 메이링으로 바꾸고 기본 대사를 넣는다 ─
-    static void RegisterStage(GameObject prefab, BossData data, Sprite stand)
+    static void RegisterStage(GameObject prefab, BossData data, Sprite normal, Sprite panic)
     {
         var registry = AssetDatabase.LoadAssetAtPath<BossRegistry>(Registry);
         var entry = registry.storyBosses.FirstOrDefault(e => e.stage == Stage);
@@ -200,7 +223,7 @@ public static class MeilingAssetBuilder
             .SelectMany(e => (e.dialogueByCharacter ?? new BossRegistry.CharacterDialogueSet[0]).SelectMany(set => set.lines ?? new DialogueLine[0]).Concat(e.defaultDialogue ?? new DialogueLine[0]))
             .FirstOrDefault(l => l.speakerName == "레이센" && l.characterSprite != null)?.characterSprite;
 
-        DialogueLine M(string text) => new DialogueLine { speakerName = "메이링", characterSprite = stand, position = CharacterPosition.Right, text = text };
+        DialogueLine M(string text, Sprite face = null) => new DialogueLine { speakerName = "메이링", characterSprite = face ?? normal, position = CharacterPosition.Right, text = text };
         DialogueLine R(string text) => new DialogueLine { speakerName = "레이센", characterSprite = reisen, position = CharacterPosition.Left, text = text };
 
         entry.dialogueByCharacter = new BossRegistry.CharacterDialogueSet[0];
@@ -208,14 +231,14 @@ public static class MeilingAssetBuilder
         {
             M("멈추세요! 여기서부터는 홍마관입니다. 아가씨 허락 없이는 아무도 못 지나가요."),
             R("길 좀 물어보려던 건데... 문지기가 깨어 있었네?"),
-            M("저, 저는 항상 깨어 있거든요! 존 거 아니에요!"),
+            M("저, 저는 항상 깨어 있거든요! 존 거 아니에요!", panic),
             R("(볼에 베개 자국이 있는데...)"),
             M("어쨌든! 홍 메이링, 이 문을 지키겠습니다!"),
         };
         entry.defeatDialogueByCharacter = new BossRegistry.CharacterDialogueSet[0];
         entry.defaultDefeatDialogue = new[]
         {
-            M("으으... 사쿠야 씨한테 또 혼나겠네..."),
+            M("으으... 사쿠야 씨한테 또 혼나겠네...", panic),
             R("문은 내가 알아서 열고 갈게."),
         };
         EditorUtility.SetDirty(registry);
