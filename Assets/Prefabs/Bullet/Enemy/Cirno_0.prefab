@@ -293,6 +293,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBGMController
   bgmClip: {fileID: 8300000, guid: 79493ca567ef4a644abff72d9e62b105, type: 3}
-  targetVolume: 0.209
+  targetVolume: 0.14
   fadeInTime: 1
   fadeOutTime: 2
