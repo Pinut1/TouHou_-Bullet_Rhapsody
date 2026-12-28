@@ -184,10 +184,12 @@ public class MapGenerator : MonoBehaviour
         var startRoom = Rooms.OrderBy(r => r.depth).First();
         startRoom.RoomType = RoomType.Start;
 
-        // 보스방: 시작방에서 물리적으로 가장 먼 방
+        // 보스방: 시작방에서 복도를 가장 많이 거쳐야 닿는 방 (depth가 가장 큰 방)
+        // 직선거리로 고르면 화면에서는 멀어도 복도 몇 개 만에 닿는 맵이 나온다. 깊이가 같으면 더 먼 방
         var bossRoom = Rooms
             .Where(r => r.RoomType == RoomType.Normal)
-            .OrderByDescending(r => Vector2Int.Distance(r.Center, startRoom.Center))
+            .OrderByDescending(r => r.depth)
+            .ThenByDescending(r => Vector2Int.Distance(r.Center, startRoom.Center))
             .First();
         bossRoom.RoomType = RoomType.Boss;
 
